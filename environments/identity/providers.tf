@@ -3,9 +3,12 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "aws-architect-project"
-      Environment = "Identity"
-      ManagedBy   = "Terraform"
+      Project   = "bootcamp"
+      Owner     = var.owner
+      Env       = "lab"
+      ManagedBy = "Terraform"
     }
   }
 }
+
+data "aws_caller_identity" "current" {}

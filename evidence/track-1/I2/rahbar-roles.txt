@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------------
+|                                     ListRoles                                     |
++--------------------------------------------------------+--------------------------+
+|                           Arn                          |          Role            |
++--------------------------------------------------------+--------------------------+
+|  arn:aws:iam::036033293082:role/Rahbar-Auditor-Role    |  Rahbar-Auditor-Role     |
+|  arn:aws:iam::036033293082:role/Rahbar-Contractor-Role |  Rahbar-Contractor-Role  |
+|  arn:aws:iam::036033293082:role/Rahbar-CTO-Role        |  Rahbar-CTO-Role         |
+|  arn:aws:iam::036033293082:role/Rahbar-Developer-Role  |  Rahbar-Developer-Role   |
+|  arn:aws:iam::036033293082:role/Rahbar-Finance-Role    |  Rahbar-Finance-Role     |
++--------------------------------------------------------+--------------------------+

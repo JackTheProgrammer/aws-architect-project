@@ -1,0 +1,22 @@
+flowchart TB
+    EC2A["EC2: notes-api"]
+    EC2B["EC2: tasks-api"]
+    EC2C["EC2: nightly reconciliation"]
+
+    ROLEA["Rahbar-I3-notes-api-Role"]
+    ROLEB["Rahbar-I3-tasks-api-Role"]
+    ROLEC["Rahbar-I3-nightly-reconciliation-Role"]
+
+    PROFILEA["notes-api instance profile"]
+    PROFILEB["tasks-api instance profile"]
+    PROFILEC["reconciliation instance profile"]
+
+    S3[("Dedicated private S3 bucket")]
+
+    EC2A --> PROFILEA --> ROLEA
+    EC2B --> PROFILEB --> ROLEB
+    EC2C --> PROFILEC --> ROLEC
+
+    ROLEA -->|"Read / Write photos/"| S3
+    ROLEB -->|"Read / Write pod/"| S3
+    ROLEC -->|"Read photos/ and pod/; Write reports/"| S3

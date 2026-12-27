@@ -1,4 +1,4 @@
-cat > .gitignore <<'EOF'
+
 # Local project setup and machine-specific information
 /setup-structure.ps1
 /sys_info_for_prompt.txt
@@ -9,6 +9,9 @@ cat > .gitignore <<'EOF'
 # Terraform state files
 *.tfstate
 *.tfstate.*
+
+# Terraform plan files
+*.tfplan
 
 # Terraform crash logs
 crash.log
@@ -36,3 +39,12 @@ terraform.rc
 .DS_Store
 Thumbs.db
 EOF
+/terraform-plan-problem-prompt.md
+/scripts/mfa_devops_session_cli.sh
+/scripts/terraform_track_1_current_code_inspection.sh
+/environments/identity/.main.tf.swp
+/environments/identity/tfplan
+/tasks/track-1-iam/I2/design-questions.md.backup-20261226124734
+/tasks/track-1-iam/I2/design-questions.md.backup-20261226143709
+/docs/track-1-I2-design-decisions.md.backup-20261226124735
+/docs/track-1-I2-design-decisions.md.backup-20261226143709

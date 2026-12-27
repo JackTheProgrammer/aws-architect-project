@@ -1,0 +1,3 @@
+## Account Architecture & Free Plan SCP Notes (Account `036033293082`)
+1. **Root vs. IAM Admin (`get-account-summary`):** `AccountAccessKeysPresent = 0` confirms zero root access keys exist. `AccountMFAEnabled = 0` reflects that AWS's no-credit-card Free Plan organization (`o-f3iv7refvu`, management account `954932574203`) restricts direct upstream root login; therefore, virtual MFA (`arn:aws:iam::036033293082:mfa/devops-admin`) and `DevOpsAdmin-MFA-Guardrail` are enforced on the primary administrative identity (`devops-admin`).
+2. **IAM Access Analyzer:** Explicitly denied at the organization level by AWS Free Plan SCP `p-1ok9f07m` (`access-analyzer:ListAnalyzers`).

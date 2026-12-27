@@ -1,0 +1,17 @@
+bucket_arn = "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2"
+bucket_name = "rahbar-workload-data-036033293082-ap-southeast-2"
+instance_profiles = {
+  "nightly-reconciliation" = "Rahbar-I3-nightly-reconciliation-Profile"
+  "notes-api" = "Rahbar-I3-notes-api-Profile"
+  "tasks-api" = "Rahbar-I3-tasks-api-Profile"
+}
+policy_names = {
+  "nightly-reconciliation" = "Rahbar-I3-nightly-reconciliation-S3-Prefix-Access"
+  "notes-api" = "Rahbar-I3-notes-api-S3-Prefix-Access"
+  "tasks-api" = "Rahbar-I3-tasks-api-S3-Prefix-Access"
+}
+workload_roles = {
+  "nightly-reconciliation" = "arn:aws:iam::036033293082:role/Rahbar-I3-nightly-reconciliation-Role"
+  "notes-api" = "arn:aws:iam::036033293082:role/Rahbar-I3-notes-api-Role"
+  "tasks-api" = "arn:aws:iam::036033293082:role/Rahbar-I3-tasks-api-Role"
+}

@@ -1,0 +1,41 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Condition": {
+                "StringLike": {
+                    "s3:prefix": [
+                        "photos/",
+                        "photos/*"
+                    ]
+                }
+            },
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2",
+            "Sid": "ListOnlyAssignedPrefixes"
+        },
+        {
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/photos/*"
+            ],
+            "Sid": "ReadOnlyAssignedObjects"
+        },
+        {
+            "Action": [
+                "s3:PutObject"
+            ],
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/photos/*"
+            ],
+            "Sid": "WriteOnlyAssignedObjects"
+        }
+    ]
+}

@@ -1,0 +1,69 @@
+
+========== notes-api ==========
+{
+    "EvaluationResults": [
+        {
+            "EvalActionName": "s3:GetObject",
+            "EvalResourceName": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/photos/i3-acceptance-test.txt",
+            "EvalDecision": "explicitDeny",
+            "MatchedStatements": [],
+            "MissingContextValues": [],
+            "OrganizationsDecisionDetail": {
+                "AllowedByOrganizations": false
+            },
+            "EvalDecisionDetails": {},
+            "ResourceSpecificResults": [
+                {
+                    "EvalResourceName": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/photos/i3-acceptance-test.txt",
+                    "EvalResourceDecision": "explicitDeny"
+                }
+            ]
+        }
+    ]
+}
+
+========== tasks-api ==========
+{
+    "EvaluationResults": [
+        {
+            "EvalActionName": "s3:GetObject",
+            "EvalResourceName": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/pod/i3-acceptance-test.txt",
+            "EvalDecision": "explicitDeny",
+            "MatchedStatements": [],
+            "MissingContextValues": [],
+            "OrganizationsDecisionDetail": {
+                "AllowedByOrganizations": false
+            },
+            "EvalDecisionDetails": {},
+            "ResourceSpecificResults": [
+                {
+                    "EvalResourceName": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/pod/i3-acceptance-test.txt",
+                    "EvalResourceDecision": "explicitDeny"
+                }
+            ]
+        }
+    ]
+}
+
+========== nightly-reconciliation ==========
+{
+    "EvaluationResults": [
+        {
+            "EvalActionName": "s3:GetObject",
+            "EvalResourceName": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/photos/i3-acceptance-test.txt",
+            "EvalDecision": "explicitDeny",
+            "MatchedStatements": [],
+            "MissingContextValues": [],
+            "OrganizationsDecisionDetail": {
+                "AllowedByOrganizations": false
+            },
+            "EvalDecisionDetails": {},
+            "ResourceSpecificResults": [
+                {
+                    "EvalResourceName": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/photos/i3-acceptance-test.txt",
+                    "EvalResourceDecision": "explicitDeny"
+                }
+            ]
+        }
+    ]
+}

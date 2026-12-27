@@ -1,0 +1,142 @@
+Rahbar Logistics - Track 1 / I2 Permission Matrix
+Account: 036033293082 | Region: ap-southeast-2
+Timestamp: 2026-12-26T14:38:13Z
+
+ROLE                       ACTION                           ENV       DECISION        RESULT  
+------------------------------------------------------------------------------------------------
+
+>>> Rahbar-CTO-Role
+Rahbar-CTO-Role            iam:CreateUser                   none      allowed         PASS    
+Rahbar-CTO-Role            ec2:DescribeInstances            none      allowed         PASS    
+Rahbar-CTO-Role            ec2:DescribeSecurityGroups       none      allowed         PASS    
+Rahbar-CTO-Role            ec2:StartInstances               none      allowed         PASS    
+Rahbar-CTO-Role            ec2:StopInstances                none      allowed         PASS    
+Rahbar-CTO-Role            ec2:RebootInstances              none      allowed         PASS    
+Rahbar-CTO-Role            ec2:TerminateInstances           none      allowed         PASS    
+Rahbar-CTO-Role            ec2:ModifyInstanceAttribute      none      allowed         PASS    
+Rahbar-CTO-Role            s3:ListAllMyBuckets              none      allowed         PASS    
+Rahbar-CTO-Role            s3:GetBucketLocation             none      allowed         PASS    
+Rahbar-CTO-Role            s3:GetBucketPolicy               none      allowed         PASS    
+Rahbar-CTO-Role            s3:GetBucketEncryption           none      allowed         PASS    
+Rahbar-CTO-Role            s3:GetBucketVersioning           none      allowed         PASS    
+Rahbar-CTO-Role            s3:GetLifecycleConfiguration     none      allowed         PASS    
+Rahbar-CTO-Role            s3:GetPublicAccessBlock          none      allowed         PASS    
+Rahbar-CTO-Role            s3:GetObject                     none      allowed         PASS    
+Rahbar-CTO-Role            ce:GetCostAndUsage               none      allowed         PASS    
+Rahbar-CTO-Role            budgets:DescribeBudgets          none      allowed         PASS    
+Rahbar-CTO-Role            budgets:ViewBudget               none      allowed         PASS    
+Rahbar-CTO-Role            ce:GetCostForecast               none      allowed         PASS    
+
+>>> Rahbar-Developer-Role
+Rahbar-Developer-Role      iam:CreateUser                   none      implicitDeny    PASS    
+Rahbar-Developer-Role      ec2:DescribeInstances            none      allowed         PASS    
+Rahbar-Developer-Role      ec2:DescribeSecurityGroups       none      allowed         PASS    
+Rahbar-Developer-Role      ec2:StartInstances               dev       allowed         PASS    
+Rahbar-Developer-Role      ec2:StartInstances               staging   allowed         PASS    
+Rahbar-Developer-Role      ec2:StartInstances               prod      explicitDeny    PASS    
+Rahbar-Developer-Role      ec2:StopInstances                dev       allowed         PASS    
+Rahbar-Developer-Role      ec2:StopInstances                staging   allowed         PASS    
+Rahbar-Developer-Role      ec2:StopInstances                prod      explicitDeny    PASS    
+Rahbar-Developer-Role      ec2:RebootInstances              dev       allowed         PASS    
+Rahbar-Developer-Role      ec2:RebootInstances              staging   allowed         PASS    
+Rahbar-Developer-Role      ec2:RebootInstances              prod      explicitDeny    PASS    
+Rahbar-Developer-Role      ec2:TerminateInstances           dev       allowed         PASS    
+Rahbar-Developer-Role      ec2:TerminateInstances           staging   allowed         PASS    
+Rahbar-Developer-Role      ec2:TerminateInstances           prod      explicitDeny    PASS    
+Rahbar-Developer-Role      ec2:ModifyInstanceAttribute      dev       allowed         PASS    
+Rahbar-Developer-Role      ec2:ModifyInstanceAttribute      staging   allowed         PASS    
+Rahbar-Developer-Role      ec2:ModifyInstanceAttribute      prod      explicitDeny    PASS    
+Rahbar-Developer-Role      s3:ListAllMyBuckets              none      implicitDeny    PASS    
+Rahbar-Developer-Role      s3:GetBucketLocation             none      implicitDeny    PASS    
+Rahbar-Developer-Role      s3:GetBucketPolicy               none      implicitDeny    PASS    
+Rahbar-Developer-Role      s3:GetBucketEncryption           none      implicitDeny    PASS    
+Rahbar-Developer-Role      s3:GetBucketVersioning           none      implicitDeny    PASS    
+Rahbar-Developer-Role      s3:GetLifecycleConfiguration     none      implicitDeny    PASS    
+Rahbar-Developer-Role      s3:GetPublicAccessBlock          none      implicitDeny    PASS    
+Rahbar-Developer-Role      s3:GetObject                     none      implicitDeny    PASS    
+Rahbar-Developer-Role      ce:GetCostAndUsage               none      implicitDeny    PASS    
+Rahbar-Developer-Role      budgets:DescribeBudgets          none      implicitDeny    PASS    
+Rahbar-Developer-Role      budgets:ViewBudget               none      implicitDeny    PASS    
+Rahbar-Developer-Role      ce:GetCostForecast               none      implicitDeny    PASS    
+
+>>> Rahbar-Contractor-Role
+Rahbar-Contractor-Role     iam:CreateUser                   none      implicitDeny    PASS    
+Rahbar-Contractor-Role     ec2:DescribeInstances            none      allowed         PASS    
+Rahbar-Contractor-Role     ec2:DescribeSecurityGroups       none      allowed         PASS    
+Rahbar-Contractor-Role     ec2:StartInstances               dev       allowed         PASS    
+Rahbar-Contractor-Role     ec2:StartInstances               staging   allowed         PASS    
+Rahbar-Contractor-Role     ec2:StartInstances               prod      explicitDeny    PASS    
+Rahbar-Contractor-Role     ec2:StopInstances                dev       allowed         PASS    
+Rahbar-Contractor-Role     ec2:StopInstances                staging   allowed         PASS    
+Rahbar-Contractor-Role     ec2:StopInstances                prod      explicitDeny    PASS    
+Rahbar-Contractor-Role     ec2:RebootInstances              dev       allowed         PASS    
+Rahbar-Contractor-Role     ec2:RebootInstances              staging   allowed         PASS    
+Rahbar-Contractor-Role     ec2:RebootInstances              prod      explicitDeny    PASS    
+Rahbar-Contractor-Role     ec2:TerminateInstances           dev       allowed         PASS    
+Rahbar-Contractor-Role     ec2:TerminateInstances           staging   allowed         PASS    
+Rahbar-Contractor-Role     ec2:TerminateInstances           prod      explicitDeny    PASS    
+Rahbar-Contractor-Role     ec2:ModifyInstanceAttribute      dev       allowed         PASS    
+Rahbar-Contractor-Role     ec2:ModifyInstanceAttribute      staging   allowed         PASS    
+Rahbar-Contractor-Role     ec2:ModifyInstanceAttribute      prod      explicitDeny    PASS    
+Rahbar-Contractor-Role     s3:ListAllMyBuckets              none      implicitDeny    PASS    
+Rahbar-Contractor-Role     s3:GetBucketLocation             none      implicitDeny    PASS    
+Rahbar-Contractor-Role     s3:GetBucketPolicy               none      implicitDeny    PASS    
+Rahbar-Contractor-Role     s3:GetBucketEncryption           none      implicitDeny    PASS    
+Rahbar-Contractor-Role     s3:GetBucketVersioning           none      implicitDeny    PASS    
+Rahbar-Contractor-Role     s3:GetLifecycleConfiguration     none      implicitDeny    PASS    
+Rahbar-Contractor-Role     s3:GetPublicAccessBlock          none      implicitDeny    PASS    
+Rahbar-Contractor-Role     s3:GetObject                     none      implicitDeny    PASS    
+Rahbar-Contractor-Role     ce:GetCostAndUsage               none      implicitDeny    PASS    
+Rahbar-Contractor-Role     budgets:DescribeBudgets          none      implicitDeny    PASS    
+Rahbar-Contractor-Role     budgets:ViewBudget               none      implicitDeny    PASS    
+Rahbar-Contractor-Role     ce:GetCostForecast               none      implicitDeny    PASS    
+
+>>> Rahbar-Finance-Role
+Rahbar-Finance-Role        iam:CreateUser                   none      implicitDeny    PASS    
+Rahbar-Finance-Role        ec2:DescribeInstances            none      implicitDeny    PASS    
+Rahbar-Finance-Role        ec2:DescribeSecurityGroups       none      implicitDeny    PASS    
+Rahbar-Finance-Role        ec2:StartInstances               none      implicitDeny    PASS    
+Rahbar-Finance-Role        ec2:StopInstances                none      implicitDeny    PASS    
+Rahbar-Finance-Role        ec2:RebootInstances              none      implicitDeny    PASS    
+Rahbar-Finance-Role        ec2:TerminateInstances           none      implicitDeny    PASS    
+Rahbar-Finance-Role        ec2:ModifyInstanceAttribute      none      implicitDeny    PASS    
+Rahbar-Finance-Role        s3:ListAllMyBuckets              none      implicitDeny    PASS    
+Rahbar-Finance-Role        s3:GetBucketLocation             none      implicitDeny    PASS    
+Rahbar-Finance-Role        s3:GetBucketPolicy               none      implicitDeny    PASS    
+Rahbar-Finance-Role        s3:GetBucketEncryption           none      implicitDeny    PASS    
+Rahbar-Finance-Role        s3:GetBucketVersioning           none      implicitDeny    PASS    
+Rahbar-Finance-Role        s3:GetLifecycleConfiguration     none      implicitDeny    PASS    
+Rahbar-Finance-Role        s3:GetPublicAccessBlock          none      implicitDeny    PASS    
+Rahbar-Finance-Role        s3:GetObject                     none      implicitDeny    PASS    
+Rahbar-Finance-Role        ce:GetCostAndUsage               none      allowed         PASS    
+Rahbar-Finance-Role        budgets:DescribeBudgets          none      allowed         PASS    
+Rahbar-Finance-Role        budgets:ViewBudget               none      allowed         PASS    
+Rahbar-Finance-Role        ce:GetCostForecast               none      allowed         PASS    
+
+>>> Rahbar-Auditor-Role
+Rahbar-Auditor-Role        iam:CreateUser                   none      implicitDeny    PASS    
+Rahbar-Auditor-Role        ec2:DescribeInstances            none      allowed         PASS    
+Rahbar-Auditor-Role        ec2:DescribeSecurityGroups       none      allowed         PASS    
+Rahbar-Auditor-Role        ec2:StartInstances               none      implicitDeny    PASS    
+Rahbar-Auditor-Role        ec2:StopInstances                none      implicitDeny    PASS    
+Rahbar-Auditor-Role        ec2:RebootInstances              none      implicitDeny    PASS    
+Rahbar-Auditor-Role        ec2:TerminateInstances           none      implicitDeny    PASS    
+Rahbar-Auditor-Role        ec2:ModifyInstanceAttribute      none      implicitDeny    PASS    
+Rahbar-Auditor-Role        s3:ListAllMyBuckets              none      allowed         PASS    
+Rahbar-Auditor-Role        s3:GetBucketLocation             none      allowed         PASS    
+Rahbar-Auditor-Role        s3:GetBucketPolicy               none      allowed         PASS    
+Rahbar-Auditor-Role        s3:GetBucketEncryption           none      allowed         PASS    
+Rahbar-Auditor-Role        s3:GetBucketVersioning           none      allowed         PASS    
+Rahbar-Auditor-Role        s3:GetLifecycleConfiguration     none      allowed         PASS    
+Rahbar-Auditor-Role        s3:GetPublicAccessBlock          none      allowed         PASS    
+Rahbar-Auditor-Role        s3:GetObject                     none      implicitDeny    PASS    
+Rahbar-Auditor-Role        ce:GetCostAndUsage               none      implicitDeny    PASS    
+Rahbar-Auditor-Role        budgets:DescribeBudgets          none      implicitDeny    PASS    
+Rahbar-Auditor-Role        budgets:ViewBudget               none      implicitDeny    PASS    
+Rahbar-Auditor-Role        ce:GetCostForecast               none      implicitDeny    PASS    
+
+============================================================
+TOTAL TESTS : 120
+PASSED      : 120
+FAILED      : 0
+============================================================

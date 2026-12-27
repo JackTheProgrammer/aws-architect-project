@@ -3,3 +3,9 @@ variable "aws_region" {
   type        = string
   default     = "ap-southeast-2"
 }
+
+variable "owner" {
+  description = "Owner of the resources"
+  type        = string
+  default     = "Fawad"
+}

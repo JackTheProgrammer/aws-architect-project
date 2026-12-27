@@ -1,0 +1,211 @@
+======================================================
+RAHBAR I3 — WORKLOAD IDENTITY IMPLEMENTATION
+======================================================
+Account: 036033293082
+Caller:  arn:aws:iam::036033293082:user/devops-admin
+Region:  ap-southeast-2
+Bucket:  rahbar-workload-data-036033293082-ap-southeast-2
+
+Using IAM user credentials to administer this deployment.
+Terraform v1.17.3
+aws-cli/2.43.6 Python/3.14.10 Linux/6.18.58.1-microsoft-standard-WSL2 exe/x86_64.ubuntu.24
+
+Checking whether the dedicated bucket name already exists...
+{
+    "BucketArn": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2",
+    "BucketRegion": "ap-southeast-2",
+    "AccessPointAlias": false
+}
+The dedicated bucket already exists and is accessible.
+Terraform will attempt to manage it only if it is already in this environment's state.
+
+Initialising isolated I3 Terraform environment...
+[0m[1mInitializing the backend...[0m
+
+[0m[1mInitializing modules...[0m
+
+[0m[1mInitializing provider plugins...[0m
+- Reusing version 5.100.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+
+Terraform validation...
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+
+Generating Terraform plan...
+[0m[1mmodule.workload_identity.aws_iam_role.workload["nightly-reconciliation"]: Refreshing state... [id=Rahbar-I3-nightly-reconciliation-Role][0m
+[0m[1mmodule.workload_identity.aws_s3_bucket.workload_data: Refreshing state... [id=rahbar-workload-data-036033293082-ap-southeast-2][0m
+[0m[1mmodule.workload_identity.aws_iam_role.workload["notes-api"]: Refreshing state... [id=Rahbar-I3-notes-api-Role][0m
+[0m[1mmodule.workload_identity.aws_iam_role.workload["tasks-api"]: Refreshing state... [id=Rahbar-I3-tasks-api-Role][0m
+[0m[1mmodule.workload_identity.aws_iam_instance_profile.workload["nightly-reconciliation"]: Refreshing state... [id=Rahbar-I3-nightly-reconciliation-Profile][0m
+[0m[1mmodule.workload_identity.aws_iam_instance_profile.workload["tasks-api"]: Refreshing state... [id=Rahbar-I3-tasks-api-Profile][0m
+[0m[1mmodule.workload_identity.aws_iam_instance_profile.workload["notes-api"]: Refreshing state... [id=Rahbar-I3-notes-api-Profile][0m
+[0m[1mmodule.workload_identity.aws_iam_role_policy.workload_s3["nightly-reconciliation"]: Refreshing state... [id=Rahbar-I3-nightly-reconciliation-Role:Rahbar-I3-nightly-reconciliation-S3-Prefix-Access][0m
+[0m[1mmodule.workload_identity.aws_iam_role_policy.workload_s3["notes-api"]: Refreshing state... [id=Rahbar-I3-notes-api-Role:Rahbar-I3-notes-api-S3-Prefix-Access][0m
+[0m[1mmodule.workload_identity.aws_iam_role_policy.workload_s3["tasks-api"]: Refreshing state... [id=Rahbar-I3-tasks-api-Role:Rahbar-I3-tasks-api-S3-Prefix-Access][0m
+[0m[1mmodule.workload_identity.aws_s3_bucket_public_access_block.workload_data: Refreshing state... [id=rahbar-workload-data-036033293082-ap-southeast-2][0m
+[0m[1mmodule.workload_identity.aws_s3_bucket_versioning.workload_data: Refreshing state... [id=rahbar-workload-data-036033293082-ap-southeast-2][0m
+[0m[1mmodule.workload_identity.aws_s3_bucket_server_side_encryption_configuration.workload_data: Refreshing state... [id=rahbar-workload-data-036033293082-ap-southeast-2][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [33m~[0m update in-place[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.workload_identity.aws_s3_bucket.workload_data[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_s3_bucket" "workload_data" {
+      [33m~[0m[0m force_destroy               = false [33m->[0m[0m true
+        id                          = "rahbar-workload-data-036033293082-ap-southeast-2"
+        tags                        = {
+            "Project" = "aws-architect-project"
+            "Task"    = "I3"
+            "Track"   = "track-1"
+        }
+        [90m# (12 unchanged attributes hidden)[0m[0m
+
+        [90m# (3 unchanged blocks hidden)[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 1 to change, 0 to destroy.
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Saved the plan to: i3.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "i3.tfplan"
+
+======================================================
+PLAN REVIEW
+======================================================
+This plan is isolated to environments/workload-identity.
+It creates one S3 bucket, three IAM roles, three instance profiles,
+and three inline IAM policies.
+It does not modify environments/identity or existing EC2 instances.
+
+Type APPLY-I3 to deploy these resources: 
+Applying I3 Terraform plan...
+[0m[1mmodule.workload_identity.aws_s3_bucket.workload_data: Modifying... [id=rahbar-workload-data-036033293082-ap-southeast-2][0m[0m
+[0m[1mmodule.workload_identity.aws_s3_bucket.workload_data: Modifications complete after 5s [id=rahbar-workload-data-036033293082-ap-southeast-2][0m
+[0m[1m[32m
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mbucket_arn = "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2"
+bucket_name = "rahbar-workload-data-036033293082-ap-southeast-2"
+instance_profiles = {
+  "nightly-reconciliation" = "Rahbar-I3-nightly-reconciliation-Profile"
+  "notes-api" = "Rahbar-I3-notes-api-Profile"
+  "tasks-api" = "Rahbar-I3-tasks-api-Profile"
+}
+policy_names = {
+  "nightly-reconciliation" = "Rahbar-I3-nightly-reconciliation-S3-Prefix-Access"
+  "notes-api" = "Rahbar-I3-notes-api-S3-Prefix-Access"
+  "tasks-api" = "Rahbar-I3-tasks-api-S3-Prefix-Access"
+}
+workload_roles = {
+  "nightly-reconciliation" = "arn:aws:iam::036033293082:role/Rahbar-I3-nightly-reconciliation-Role"
+  "notes-api" = "arn:aws:iam::036033293082:role/Rahbar-I3-notes-api-Role"
+  "tasks-api" = "arn:aws:iam::036033293082:role/Rahbar-I3-tasks-api-Role"
+}
+
+Collecting infrastructure evidence...
+Evidence collection completed.
+
+Validating all three IAM policies with IAM Access Analyzer...
+Validating Rahbar-I3-notes-api-Role / Rahbar-I3-notes-api-S3-Prefix-Access
+Total findings: 0
+Errors/security warnings: 0
+Warnings: 0
+Validating Rahbar-I3-tasks-api-Role / Rahbar-I3-tasks-api-S3-Prefix-Access
+Total findings: 0
+Errors/security warnings: 0
+Warnings: 0
+Validating Rahbar-I3-nightly-reconciliation-Role / Rahbar-I3-nightly-reconciliation-S3-Prefix-Access
+Total findings: 0
+Errors/security warnings: 0
+Warnings: 0
+All three policies passed the ERROR and SECURITY_WARNING checks.
+
+Running the workload permission matrix...
+Reading Terraform outputs...
+Bucket: rahbar-workload-data-036033293082-ap-southeast-2
+
+============================================================
+WORKLOAD: notes-api
+ROLE: arn:aws:iam::036033293082:role/Rahbar-I3-notes-api-Role
+============================================================
+notes-api                | READ         | photos     | allowed         | PASS
+notes-api                | WRITE        | photos     | allowed         | PASS
+notes-api                | LIST_PREFIX  | photos     | allowed         | PASS
+notes-api                | READ         | pod        | implicitDeny    | PASS
+notes-api                | WRITE        | pod        | implicitDeny    | PASS
+notes-api                | LIST_PREFIX  | pod        | implicitDeny    | PASS
+notes-api                | READ         | reports    | implicitDeny    | PASS
+notes-api                | WRITE        | reports    | implicitDeny    | PASS
+notes-api                | LIST_PREFIX  | reports    | implicitDeny    | PASS
+notes-api                | LIST_ALL_BUCKETS | *          | implicitDeny    | PASS
+
+============================================================
+WORKLOAD: tasks-api
+ROLE: arn:aws:iam::036033293082:role/Rahbar-I3-tasks-api-Role
+============================================================
+tasks-api                | READ         | photos     | implicitDeny    | PASS
+tasks-api                | WRITE        | photos     | implicitDeny    | PASS
+tasks-api                | LIST_PREFIX  | photos     | implicitDeny    | PASS
+tasks-api                | READ         | pod        | allowed         | PASS
+tasks-api                | WRITE        | pod        | allowed         | PASS
+tasks-api                | LIST_PREFIX  | pod        | allowed         | PASS
+tasks-api                | READ         | reports    | implicitDeny    | PASS
+tasks-api                | WRITE        | reports    | implicitDeny    | PASS
+tasks-api                | LIST_PREFIX  | reports    | implicitDeny    | PASS
+tasks-api                | LIST_ALL_BUCKETS | *          | implicitDeny    | PASS
+
+============================================================
+WORKLOAD: nightly-reconciliation
+ROLE: arn:aws:iam::036033293082:role/Rahbar-I3-nightly-reconciliation-Role
+============================================================
+nightly-reconciliation   | READ         | photos     | allowed         | PASS
+nightly-reconciliation   | WRITE        | photos     | implicitDeny    | PASS
+nightly-reconciliation   | LIST_PREFIX  | photos     | allowed         | PASS
+nightly-reconciliation   | READ         | pod        | allowed         | PASS
+nightly-reconciliation   | WRITE        | pod        | implicitDeny    | PASS
+nightly-reconciliation   | LIST_PREFIX  | pod        | allowed         | PASS
+nightly-reconciliation   | READ         | reports    | implicitDeny    | PASS
+nightly-reconciliation   | WRITE        | reports    | allowed         | PASS
+nightly-reconciliation   | LIST_PREFIX  | reports    | allowed         | PASS
+nightly-reconciliation   | LIST_ALL_BUCKETS | *          | implicitDeny    | PASS
+
+============================================================
+I3 POLICY ACCESS MATRIX SUMMARY
+============================================================
+Total tests : 30
+Failures    : 0
+Passed      : 30
+Evidence    : /mnt/d/DevOps-Projects/aws-architect-project/evidence/track-1/I3/policy-access-matrix.csv
+============================================================
+RESULT: ALL TESTS PASSED
+
+======================================================
+I3 WORKFLOW FINISHED
+======================================================
+Terraform environment: environments/workload-identity
+Module:                modules/workload-identity
+Task documentation:    tasks/track-1-iam/I3
+Evidence:              evidence/track-1/I3
+Architecture:          diagrams/track-1-I3-workload-identity.mmd
+
+Review the I3 completion report:
+  evidence/track-1/I3/I3-completion-report.md

@@ -1,0 +1,36 @@
+===== rahbar-auditor-01 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+
+===== rahbar-auditor-02 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+
+===== rahbar-contractor-01 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+
+===== rahbar-cto-01 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+
+===== rahbar-dev-01 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+
+===== rahbar-dev-02 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+
+===== rahbar-dev-03 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+
+===== rahbar-dev-04 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+
+===== rahbar-finance-01 =====
+--------------------------
+|ListAttachedUserPolicies|
++------------------------+

@@ -1,0 +1,170 @@
+Rahbar Logistics - I2 Structural Verification
+Account: 036033293082
+Region: ap-southeast-2
+Timestamp: 2026-12-26T14:37:09Z
+
+=== Rahbar IAM users ===
+--------------------------
+|        ListUsers       |
++------------------------+
+|  rahbar-auditor-01     |
+|  rahbar-auditor-02     |
+|  rahbar-contractor-01  |
+|  rahbar-cto-01         |
+|  rahbar-dev-01         |
+|  rahbar-dev-02         |
+|  rahbar-dev-03         |
+|  rahbar-dev-04         |
+|  rahbar-finance-01     |
++------------------------+
+
+=== Rahbar IAM roles ===
+----------------------------
+|         ListRoles        |
++--------------------------+
+|  Rahbar-Auditor-Role     |
+|  Rahbar-Contractor-Role  |
+|  Rahbar-CTO-Role         |
+|  Rahbar-Developer-Role   |
+|  Rahbar-Finance-Role     |
++--------------------------+
+
+=== Direct user policy verification ===
+rahbar-cto-01                managed=0 inline=0
+rahbar-dev-01                managed=0 inline=0
+rahbar-dev-02                managed=0 inline=0
+rahbar-dev-03                managed=0 inline=0
+rahbar-dev-04                managed=0 inline=0
+rahbar-contractor-01         managed=0 inline=0
+rahbar-finance-01            managed=0 inline=0
+rahbar-auditor-01            managed=0 inline=0
+rahbar-auditor-02            managed=0 inline=0
+
+=== Role policy attachments ===
+
+--- Rahbar-CTO-Role ---
+---------------------------------------------------------------------------
+|                        ListAttachedRolePolicies                         |
++-------------------------------------------------------------------------+
+||                           AttachedPolicies                            ||
+|+-----------------------------------------------+-----------------------+|
+||                   PolicyArn                   |      PolicyName       ||
+|+-----------------------------------------------+-----------------------+|
+||  arn:aws:iam::aws:policy/AdministratorAccess  |  AdministratorAccess  ||
+||  arn:aws:iam::aws:policy/job-function/Billing |  Billing              ||
+|+-----------------------------------------------+-----------------------+|
+Trust policy:
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::036033293082:user/rahbar-cto-01"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
+--- Rahbar-Developer-Role ---
+------------------------------------------------------------------------------
+|                          ListAttachedRolePolicies                          |
++----------------------------------------------------------------------------+
+||                             AttachedPolicies                             ||
+|+------------+-------------------------------------------------------------+|
+||  PolicyArn |  arn:aws:iam::036033293082:policy/Rahbar-I2-developer_ec2   ||
+||  PolicyName|  Rahbar-I2-developer_ec2                                    ||
+|+------------+-------------------------------------------------------------+|
+Trust policy:
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": [
+                    "arn:aws:iam::036033293082:user/rahbar-dev-04",
+                    "arn:aws:iam::036033293082:user/rahbar-dev-03",
+                    "arn:aws:iam::036033293082:user/rahbar-dev-02",
+                    "arn:aws:iam::036033293082:user/rahbar-dev-01"
+                ]
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
+--- Rahbar-Contractor-Role ---
+------------------------------------------------------------------------------
+|                          ListAttachedRolePolicies                          |
++----------------------------------------------------------------------------+
+||                             AttachedPolicies                             ||
+|+------------+-------------------------------------------------------------+|
+||  PolicyArn |  arn:aws:iam::036033293082:policy/Rahbar-I2-developer_ec2   ||
+||  PolicyName|  Rahbar-I2-developer_ec2                                    ||
+|+------------+-------------------------------------------------------------+|
+Trust policy:
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::036033293082:user/rahbar-contractor-01"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
+--- Rahbar-Finance-Role ---
+--------------------------------------------------------------------------------
+|                           ListAttachedRolePolicies                           |
++------------------------------------------------------------------------------+
+||                              AttachedPolicies                              ||
+|+------------+---------------------------------------------------------------+|
+||  PolicyArn |  arn:aws:iam::036033293082:policy/Rahbar-I2-finance_billing   ||
+||  PolicyName|  Rahbar-I2-finance_billing                                    ||
+|+------------+---------------------------------------------------------------+|
+Trust policy:
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::036033293082:user/rahbar-finance-01"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
+--- Rahbar-Auditor-Role ---
+-------------------------------------------------------------------------------------
+|                             ListAttachedRolePolicies                              |
++-----------------------------------------------------------------------------------+
+||                                AttachedPolicies                                 ||
+|+--------------------------------------------------------+------------------------+|
+||                        PolicyArn                       |      PolicyName        ||
+|+--------------------------------------------------------+------------------------+|
+||  arn:aws:iam::036033293082:policy/Rahbar-I2-auditor_s3 |  Rahbar-I2-auditor_s3  ||
+||  arn:aws:iam::aws:policy/SecurityAudit                 |  SecurityAudit         ||
+|+--------------------------------------------------------+------------------------+|
+Trust policy:
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": [
+                    "arn:aws:iam::036033293082:user/rahbar-auditor-01",
+                    "arn:aws:iam::036033293082:user/rahbar-auditor-02"
+                ]
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}

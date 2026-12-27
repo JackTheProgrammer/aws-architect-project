@@ -1,0 +1,13 @@
+module.workload_identity.aws_iam_instance_profile.workload["nightly-reconciliation"]
+module.workload_identity.aws_iam_instance_profile.workload["notes-api"]
+module.workload_identity.aws_iam_instance_profile.workload["tasks-api"]
+module.workload_identity.aws_iam_role.workload["nightly-reconciliation"]
+module.workload_identity.aws_iam_role.workload["notes-api"]
+module.workload_identity.aws_iam_role.workload["tasks-api"]
+module.workload_identity.aws_iam_role_policy.workload_s3["nightly-reconciliation"]
+module.workload_identity.aws_iam_role_policy.workload_s3["notes-api"]
+module.workload_identity.aws_iam_role_policy.workload_s3["tasks-api"]
+module.workload_identity.aws_s3_bucket.workload_data
+module.workload_identity.aws_s3_bucket_public_access_block.workload_data
+module.workload_identity.aws_s3_bucket_server_side_encryption_configuration.workload_data
+module.workload_identity.aws_s3_bucket_versioning.workload_data
