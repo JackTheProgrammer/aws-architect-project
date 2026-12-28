@@ -1,0 +1,8 @@
+abac_policy_arn = "arn:aws:iam::036033293082:policy/Rahbar-I5-Squad-ABAC-SelfService"
+squad_role_arn = "arn:aws:iam::036033293082:role/Rahbar-I5-Squad-Developer-Role"
+tagged_developers = {
+  "rahbar-dev-01" = "tracking"
+  "rahbar-dev-02" = "tracking"
+  "rahbar-dev-03" = "pickups"
+  "rahbar-dev-04" = "pickups"
+}

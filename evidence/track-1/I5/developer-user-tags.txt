@@ -1,0 +1,60 @@
+=== Tags for rahbar-dev-01 ===
+------------------------------------------
+|              ListUserTags              |
++----------------------------------------+
+||                 Tags                 ||
+|+------------+-------------------------+|
+||     Key    |          Value          ||
+|+------------+-------------------------+|
+||  Squad     |  tracking               ||
+||  Role      |  Rahbar-Developer-Role  ||
+||  ManagedBy |  Terraform              ||
+||  Owner     |  Fawad                  ||
+||  Project   |  bootcamp               ||
+||  Env       |  lab                    ||
+|+------------+-------------------------+|
+=== Tags for rahbar-dev-02 ===
+------------------------------------------
+|              ListUserTags              |
++----------------------------------------+
+||                 Tags                 ||
+|+------------+-------------------------+|
+||     Key    |          Value          ||
+|+------------+-------------------------+|
+||  Squad     |  tracking               ||
+||  Role      |  Rahbar-Developer-Role  ||
+||  ManagedBy |  Terraform              ||
+||  Owner     |  Fawad                  ||
+||  Project   |  bootcamp               ||
+||  Env       |  lab                    ||
+|+------------+-------------------------+|
+=== Tags for rahbar-dev-03 ===
+------------------------------------------
+|              ListUserTags              |
++----------------------------------------+
+||                 Tags                 ||
+|+------------+-------------------------+|
+||     Key    |          Value          ||
+|+------------+-------------------------+|
+||  Squad     |  pickups                ||
+||  Role      |  Rahbar-Developer-Role  ||
+||  Project   |  bootcamp               ||
+||  Env       |  lab                    ||
+||  ManagedBy |  Terraform              ||
+||  Owner     |  Fawad                  ||
+|+------------+-------------------------+|
+=== Tags for rahbar-dev-04 ===
+------------------------------------------
+|              ListUserTags              |
++----------------------------------------+
+||                 Tags                 ||
+|+------------+-------------------------+|
+||     Key    |          Value          ||
+|+------------+-------------------------+|
+||  Squad     |  pickups                ||
+||  Role      |  Rahbar-Developer-Role  ||
+||  Owner     |  Fawad                  ||
+||  Project   |  bootcamp               ||
+||  Env       |  lab                    ||
+||  ManagedBy |  Terraform              ||
+|+------------+-------------------------+|

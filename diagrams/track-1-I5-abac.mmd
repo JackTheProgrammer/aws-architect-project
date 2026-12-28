@@ -1,0 +1,6 @@
+flowchart LR
+    DEV1["rahbar-dev-01/02\n(PrincipalTag: Squad=tracking)"] --> ROLE["Rahbar-I5-Squad-Developer-Role\n(Single Shared ABAC Policy)"]
+    DEV3["rahbar-dev-03/04\n(PrincipalTag: Squad=pickups)"] --> ROLE
+    ROLE -->|"Match: tracking == tracking"| EC2T["EC2 Instances\n(ResourceTag: Squad=tracking)"]
+    ROLE -->|"Match: pickups == pickups"| EC2P["EC2 Instances\n(ResourceTag: Squad=pickups)"]
+    ROLE -.->|"Blocked: Tag Tampering"| DENY["Explicit Deny: iam:TagUser / ec2:CreateTags (Squad)"]

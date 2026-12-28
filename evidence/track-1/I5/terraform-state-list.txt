@@ -1,0 +1,8 @@
+module.squad_abac.data.aws_caller_identity.current
+module.squad_abac.aws_iam_policy.squad_abac
+module.squad_abac.aws_iam_role.squad_developer
+module.squad_abac.aws_iam_role_policy_attachment.squad_abac_attach
+module.squad_abac.terraform_data.developer_squad["rahbar-dev-01"]
+module.squad_abac.terraform_data.developer_squad["rahbar-dev-02"]
+module.squad_abac.terraform_data.developer_squad["rahbar-dev-03"]
+module.squad_abac.terraform_data.developer_squad["rahbar-dev-04"]

@@ -1,0 +1,17 @@
+=========================================================================================================
+Rahbar Logistics - Track 1 / Task I5 ABAC Squad Isolation Matrix
+Account: 036033293082 | Region: ap-southeast-2 | Timestamp: 2026-12-28T04:57:49Z
+=========================================================================================================
+TEST SCENARIO                              | PRINCIPAL  | ACTION                 | DECISION       | RESULT
+---------------------------------------------------------------------------------------------------------
+Tracking dev stops Tracking EC2            | tracking   | ec2:StopInstances      | allowed        | PASS
+Tracking dev terminates Tracking EC2       | tracking   | ec2:TerminateInstances | allowed        | PASS
+Tracking dev stops Pickups EC2 (Blocked)   | tracking   | ec2:StopInstances      | implicitDeny   | PASS
+Tracking dev terminates Pickups EC2 (Blocked) | tracking   | ec2:TerminateInstances | implicitDeny   | PASS
+Pickups dev stops Pickups EC2              | pickups    | ec2:StopInstances      | allowed        | PASS
+Pickups dev stops Tracking EC2 (Blocked)   | pickups    | ec2:StopInstances      | implicitDeny   | PASS
+Dev tries to re-tag own IAM Squad tag      | tracking   | iam:TagUser            | explicitDeny   | PASS
+Dev tries to re-tag EC2 Squad tag          | tracking   | ec2:CreateTags         | explicitDeny   | PASS
+=========================================================================================================
+TOTAL TESTS: 8 | PASSED: 8 | FAILED: 0
+=========================================================================================================
