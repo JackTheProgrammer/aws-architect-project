@@ -1,0 +1,127 @@
+======================================================================
+Rahbar Logistics - Track 2 / Task N4 Defense-in-Depth Verification
+Account: 036033293082 | Region: ap-southeast-2 | VPC ID: vpc-0155b01cb79f28b39
+Timestamp: 2026-12-28T11:29:40Z
+======================================================================
+
+1. Chained Security Groups (SG-to-SG Referencing):
+[
+    {
+        "Name": "rahbar-sg-alb",
+        "Id": "sg-008e0293f4a9421f3",
+        "Ingress": [
+            {
+                "From": 80,
+                "To": 80,
+                "Proto": "tcp",
+                "SourceSG": null,
+                "SourceCIDR": "0.0.0.0/0"
+            },
+            {
+                "From": 443,
+                "To": 443,
+                "Proto": "tcp",
+                "SourceSG": null,
+                "SourceCIDR": "0.0.0.0/0"
+            }
+        ]
+    },
+    {
+        "Name": "rahbar-sg-db",
+        "Id": "sg-0b539c32905248a74",
+        "Ingress": [
+            {
+                "From": 5432,
+                "To": 5432,
+                "Proto": "tcp",
+                "SourceSG": "sg-0b8f1fc0a5c529100",
+                "SourceCIDR": null
+            }
+        ]
+    },
+    {
+        "Name": "rahbar-sg-app",
+        "Id": "sg-0b8f1fc0a5c529100",
+        "Ingress": [
+            {
+                "From": 8080,
+                "To": 8080,
+                "Proto": "tcp",
+                "SourceSG": "sg-008e0293f4a9421f3",
+                "SourceCIDR": null
+            }
+        ]
+    }
+]
+
+2. Isolated DB Subnet NACL Rules (acl-09fb297c8ceddd174):
+-------------------------------------------
+|           DescribeNetworkAcls           |
++--------+--------------------------------+
+|  Action|  allow                         |
+|  CIDR  |  10.20.8.0/21                  |
+|  Egress|  True                          |
+|  Ports |  {'From': 1024, 'To': 65535}   |
+|  Proto |  6                             |
+|  Rule  |  100                           |
++--------+--------------------------------+
+||                 Ports                 ||
+|+-----------------+---------------------+|
+||  From           |  1024               ||
+||  To             |  65535              ||
+|+-----------------+---------------------+|
+|           DescribeNetworkAcls           |
++-----------------+-----------------------+
+|  Action         |  deny                 |
+|  CIDR           |  0.0.0.0/0            |
+|  Egress         |  True                 |
+|  Ports          |  None                 |
+|  Proto          |  -1                   |
+|  Rule           |  200                  |
++-----------------+-----------------------+
+|           DescribeNetworkAcls           |
++---------+-------------------------------+
+|  Action |  allow                        |
+|  CIDR   |  10.20.8.0/21                 |
+|  Egress |  False                        |
+|  Ports  |  {'From': 5432, 'To': 5432}   |
+|  Proto  |  6                            |
+|  Rule   |  100                          |
++---------+-------------------------------+
+||                 Ports                 ||
+|+------------------+--------------------+|
+||  From            |  5432              ||
+||  To              |  5432              ||
+|+------------------+--------------------+|
+|           DescribeNetworkAcls           |
++--------+--------------------------------+
+|  Action|  allow                         |
+|  CIDR  |  10.20.8.0/21                  |
+|  Egress|  False                         |
+|  Ports |  {'From': 1024, 'To': 65535}   |
+|  Proto |  6                             |
+|  Rule  |  110                           |
++--------+--------------------------------+
+||                 Ports                 ||
+|+-----------------+---------------------+|
+||  From           |  1024               ||
+||  To             |  65535              ||
+|+-----------------+---------------------+|
+|           DescribeNetworkAcls           |
++-----------------+-----------------------+
+|  Action         |  deny                 |
+|  CIDR           |  0.0.0.0/0            |
+|  Egress         |  False                |
+|  Ports          |  None                 |
+|  Proto          |  -1                   |
+|  Rule           |  200                  |
++-----------------+-----------------------+
+
+3. VPC Flow Logs Status (fl-0694d8e31efe3f4d1):
+--------------------------------------------------------------------------------
+|                               DescribeFlowLogs                               |
++----------------------------+------------------------+---------+--------------+
+|         Destination        |       FlowLogId        | Status  | TrafficType  |
++----------------------------+------------------------+---------+--------------+
+|  /aws/vpc/rahbar-flow-logs |  fl-0694d8e31efe3f4d1  |  ACTIVE |  ALL         |
++----------------------------+------------------------+---------+--------------+

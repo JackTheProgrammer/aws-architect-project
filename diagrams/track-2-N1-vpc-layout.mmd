@@ -1,0 +1,19 @@
+flowchart TB
+    IGW["Internet Gateway (rahbar-igw)"] --- VPC["VPC: 10.20.0.0/16 (ap-southeast-2)"]
+    subgraph VPC
+        subgraph AZ1["AZ-1 (a)"]
+            PUB1["Public: 10.20.0.0/24"]
+            APP1["App: 10.20.10.0/24"]
+            DB1["DB: 10.20.20.0/24"]
+        end
+        subgraph AZ2["AZ-2 (b)"]
+            PUB2["Public: 10.20.1.0/24"]
+            APP2["App: 10.20.11.0/24"]
+            DB2["DB: 10.20.21.0/24"]
+        end
+        subgraph AZ3["AZ-3 (c)"]
+            PUB3["Public: 10.20.2.0/24"]
+            APP3["App: 10.20.12.0/24"]
+            DB3["DB: 10.20.22.0/24"]
+        end
+    end

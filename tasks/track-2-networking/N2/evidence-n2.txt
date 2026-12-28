@@ -1,0 +1,96 @@
+======================================================================
+Rahbar Logistics - Track 2 / Task N2 Route Table Verification
+Account: 036033293082 | Region: ap-southeast-2 | VPC ID: vpc-0155b01cb79f28b39
+Timestamp: 2026-12-28T10:55:34Z
+======================================================================
+
+1. Custom Route Tables & Routes:
+[
+    {
+        "Name": "rahbar-rt-public",
+        "RouteTableId": "rtb-0586b770f66fea053",
+        "Routes": [
+            {
+                "Dest": "10.20.0.0/16",
+                "Target": "local"
+            },
+            {
+                "Dest": "0.0.0.0/0",
+                "Target": "igw-00a180384e4cb4e5f"
+            }
+        ],
+        "AssocCount": 3
+    },
+    {
+        "Name": "rahbar-rt-isolated-db",
+        "RouteTableId": "rtb-08e1fd5d2ac928c8f",
+        "Routes": [
+            {
+                "Dest": "10.20.0.0/16",
+                "Target": "local"
+            }
+        ],
+        "AssocCount": 3
+    },
+    {
+        "Name": null,
+        "RouteTableId": "rtb-0d19478e96caeffac",
+        "Routes": [
+            {
+                "Dest": "10.20.0.0/16",
+                "Target": "local"
+            }
+        ],
+        "AssocCount": 1
+    },
+    {
+        "Name": "rahbar-rt-private-app",
+        "RouteTableId": "rtb-00b4ffca032c65d1b",
+        "Routes": [
+            {
+                "Dest": "10.20.0.0/16",
+                "Target": "local"
+            }
+        ],
+        "AssocCount": 3
+    }
+]
+
+2. Subnet-to-Route-Table Association Summary:
+------------------------------------------
+|           DescribeRouteTables          |
++--------------------------+-------------+
+|        RouteTable        |    Tier     |
++--------------------------+-------------+
+|  rahbar-rt-public        |  public     |
++--------------------------+-------------+
+||                Subnets               ||
+|+--------------------------------------+|
+||  subnet-083ee87aadf02eecd            ||
+||  subnet-027e9f4810a9acf11            ||
+||  subnet-0ba17389ed1531d8f            ||
+|+--------------------------------------+|
+|           DescribeRouteTables          |
++------------------------+---------------+
+|       RouteTable       |     Tier      |
++------------------------+---------------+
+|  rahbar-rt-isolated-db |  isolated-db  |
++------------------------+---------------+
+||                Subnets               ||
+|+--------------------------------------+|
+||  subnet-04d5738a35e3d2514            ||
+||  subnet-01632cffbff342b3e            ||
+||  subnet-0d7f089fa796974d1            ||
+|+--------------------------------------+|
+|           DescribeRouteTables          |
++------------------------+---------------+
+|       RouteTable       |     Tier      |
++------------------------+---------------+
+|  rahbar-rt-private-app |  private-app  |
++------------------------+---------------+
+||                Subnets               ||
+|+--------------------------------------+|
+||  subnet-03c912d17a24e668c            ||
+||  subnet-07aac19f59cd71f37            ||
+||  subnet-0ed42c2be7a291f26            ||
+|+--------------------------------------+|

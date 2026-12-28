@@ -1,0 +1,7 @@
+flowchart LR
+    PUB["Public Subnets (3 AZs)"] --> RTPUB["rahbar-rt-public
+(10.20.0.0/16 -> local, 0.0.0.0/0 -> IGW)"]
+    APP["Private App Subnets (3 AZs)"] --> RTAPP["rahbar-rt-private-app
+(10.20.0.0/16 -> local)"]
+    DB["Isolated DB Subnets (3 AZs)"] --> RTDB["rahbar-rt-isolated-db
+(10.20.0.0/16 -> local ONLY)"]

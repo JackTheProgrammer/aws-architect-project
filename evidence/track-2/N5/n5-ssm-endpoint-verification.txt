@@ -1,0 +1,43 @@
+======================================================================
+Rahbar Logistics - Track 2 / Task N5 Bastion-Free SSM & Endpoint Proof
+Account: 036033293082 | Region: ap-southeast-2 | Endpoint ID: vpce-0c49214804567802d
+Timestamp: 2026-12-28T11:58:06Z
+======================================================================
+
+1. S3 Gateway VPC Endpoint Details:
+[
+    {
+        "EndpointId": "vpce-0c49214804567802d",
+        "Service": "com.amazonaws.ap-southeast-2.s3",
+        "Type": "Gateway",
+        "State": "available",
+        "RouteTables": [
+            "rtb-08e1fd5d2ac928c8f",
+            "rtb-00b4ffca032c65d1b"
+        ]
+    }
+]
+
+2. Private App Route Table (rtb-00b4ffca032c65d1b) — Confirming S3 Prefix-List Route (pl-*) -> vpce-*:
+------------------------------------------------------------------------
+|                          DescribeRouteTables                         |
++--------------+------------------+---------+--------------------------+
+|   DestCIDR   | DestPrefixList   |  State  |         Target           |
++--------------+------------------+---------+--------------------------+
+|  10.20.0.0/16|  None            |  active |  local                   |
+|  0.0.0.0/0   |  None            |  active |  nat-054480a3bb2a128c5   |
+|  None        |  pl-6ca54005     |  active |  vpce-0c49214804567802d  |
++--------------+------------------+---------+--------------------------+
+
+3. Bastion-Free SSM Role & Attached Policy:
+--------------------------------------------------------------------------
+|                        ListAttachedRolePolicies                        |
++------------------------------------------------------------------------+
+||                           AttachedPolicies                           ||
+|+------------+---------------------------------------------------------+|
+||  PolicyArn |  arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore   ||
+||  PolicyName|  AmazonSSMManagedInstanceCore                           ||
+|+------------+---------------------------------------------------------+|
+
+4. Zero SSH Port 22 Exposure Verification Across All VPC Security Groups:
+[]

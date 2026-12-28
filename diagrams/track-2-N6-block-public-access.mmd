@@ -1,0 +1,8 @@
+flowchart TB
+    BPA["Regional VPC Block Public Access
+(Mode: block-bidirectional)"]
+    BPA -->|"Blocked by Default"| UNAPPROVED["Any New / Unapproved VPC or Subnet"]
+    BPA -->|"Explicit Exclusion
+(allow-bidirectional)"| VPC["rahbar-vpc-main (Public ALB & NAT Tier)"]
+    VPC -->|"Route Table + SG + NACL Isolation"| PRIV["Private App & Isolated DB Subnets
+(MapPublicIpOnLaunch = false)"]

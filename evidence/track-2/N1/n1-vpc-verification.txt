@@ -1,0 +1,52 @@
+======================================================================
+Rahbar Logistics - Track 2 / Task N1 VPC & Subnet Verification
+Account: 036033293082 | Region: ap-southeast-2 | VPC ID: vpc-0155b01cb79f28b39
+Timestamp: 2026-12-28T10:52:16Z
+======================================================================
+
+1. VPC Details (DNS Hostnames & DNS Support Enabled):
+---------------------------------------------------------------------
+|                           DescribeVpcs                            |
++--------------+------------+------------+--------------------------+
+|   CidrBlock  | IsDefault  |   State    |          VpcId           |
++--------------+------------+------------+--------------------------+
+|  10.20.0.0/16|  False     |  available |  vpc-0155b01cb79f28b39   |
++--------------+------------+------------+--------------------------+
+{
+    "EnableDnsHostnames": {
+        "Value": true
+    },
+    "VpcId": "vpc-0155b01cb79f28b39"
+}
+{
+    "EnableDnsSupport": {
+        "Value": true
+    },
+    "VpcId": "vpc-0155b01cb79f28b39"
+}
+
+2. Internet Gateway Attachment:
+-----------------------------------------------------------------
+|                   DescribeInternetGateways                    |
++------------------------+-------------------------+------------+
+|       AttachedVpc      |           IGW           |   State    |
++------------------------+-------------------------+------------+
+|  vpc-0155b01cb79f28b39 |  igw-00a180384e4cb4e5f  |  available |
++------------------------+-------------------------+------------+
+
+3. All 9 Subnets Across 3 Availability Zones:
+------------------------------------------------------------------------------------------------------------------
+|                                                 DescribeSubnets                                                |
++-----------------+---------------+----------------+---------------------------------+-----------+---------------+
+|       AZ        | AvailableIPs  |     CIDR       |              Name               | PublicIP  |     Tier      |
++-----------------+---------------+----------------+---------------------------------+-----------+---------------+
+|  ap-southeast-2a|  251          |  10.20.0.0/24  |  rahbar-public-ap-southeast-2a  |  True     |  public       |
+|  ap-southeast-2b|  251          |  10.20.1.0/24  |  rahbar-public-ap-southeast-2b  |  True     |  public       |
+|  ap-southeast-2a|  251          |  10.20.10.0/24 |  rahbar-app-ap-southeast-2a     |  False    |  private-app  |
+|  ap-southeast-2b|  251          |  10.20.11.0/24 |  rahbar-app-ap-southeast-2b     |  False    |  private-app  |
+|  ap-southeast-2c|  251          |  10.20.12.0/24 |  rahbar-app-ap-southeast-2c     |  False    |  private-app  |
+|  ap-southeast-2c|  251          |  10.20.2.0/24  |  rahbar-public-ap-southeast-2c  |  True     |  public       |
+|  ap-southeast-2a|  251          |  10.20.20.0/24 |  rahbar-db-ap-southeast-2a      |  False    |  isolated-db  |
+|  ap-southeast-2b|  251          |  10.20.21.0/24 |  rahbar-db-ap-southeast-2b      |  False    |  isolated-db  |
+|  ap-southeast-2c|  251          |  10.20.22.0/24 |  rahbar-db-ap-southeast-2c      |  False    |  isolated-db  |
++-----------------+---------------+----------------+---------------------------------+-----------+---------------+

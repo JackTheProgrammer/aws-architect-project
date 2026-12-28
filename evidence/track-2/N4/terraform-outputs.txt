@@ -1,0 +1,30 @@
+app_route_table_id = "rtb-00b4ffca032c65d1b"
+app_subnet_ids = [
+  "subnet-07aac19f59cd71f37",
+  "subnet-03c912d17a24e668c",
+  "subnet-0ed42c2be7a291f26",
+]
+db_nacl_id = "acl-09fb297c8ceddd174"
+db_route_table_id = "rtb-08e1fd5d2ac928c8f"
+db_subnet_ids = [
+  "subnet-04d5738a35e3d2514",
+  "subnet-01632cffbff342b3e",
+  "subnet-0d7f089fa796974d1",
+]
+internet_gateway_id = "igw-00a180384e4cb4e5f"
+nat_gateway_id = "nat-054480a3bb2a128c5"
+nat_public_ip = "13.210.160.189"
+public_route_table_id = "rtb-0586b770f66fea053"
+public_subnet_ids = [
+  "subnet-027e9f4810a9acf11",
+  "subnet-083ee87aadf02eecd",
+  "subnet-0ba17389ed1531d8f",
+]
+security_group_ids = {
+  "alb" = "sg-008e0293f4a9421f3"
+  "app" = "sg-0b8f1fc0a5c529100"
+  "db" = "sg-0b539c32905248a74"
+}
+vpc_cidr = "10.20.0.0/16"
+vpc_flow_log_id = "fl-0694d8e31efe3f4d1"
+vpc_id = "vpc-0155b01cb79f28b39"

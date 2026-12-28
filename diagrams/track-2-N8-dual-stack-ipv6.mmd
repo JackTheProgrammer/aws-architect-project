@@ -1,0 +1,5 @@
+flowchart LR
+    PUB["Public Subnets (Dual-Stack IPv4/IPv6)"] -->|"0.0.0.0/0 & ::/0"| IGW["Internet Gateway (Bidirectional)"]
+    APP["Private App Subnets (Dual-Stack)"] -->|"0.0.0.0/0"| NAT["NAT Gateway (IPv4 Outbound)"]
+    APP -->|"::/0"| EIGW["Egress-Only IGW ($0/hr IPv6 Outbound)"]
+    DB["Isolated DB Subnets"] -.->|"Local VPC Only"| LOCAL["10.20.0.0/16 Local"]

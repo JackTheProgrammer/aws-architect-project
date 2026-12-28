@@ -1,0 +1,9 @@
+flowchart LR
+    OPS["Admin / Operator
+(IAM + CloudTrail Audited)"] -->|"aws ssm start-session
+(No Port 22 / No SSH Keys)"| SSM["AWS Systems Manager"]
+    SSM --> APP["Private App EC2
+(Rahbar-N5-BastionFree-SSM-Profile)"]
+    APP -->|"Prefix List pl-* -> vpce-*"| VPCE["S3 Gateway Endpoint
+($0/hr Private Backbone)"]
+    VPCE --> S3[("Rahbar S3 Buckets")]

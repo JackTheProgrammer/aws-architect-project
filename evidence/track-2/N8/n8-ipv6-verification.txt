@@ -1,0 +1,80 @@
+======================================================================
+Rahbar Logistics - Track 2 / Task N8 Dual-Stack IPv6 & EIGW Proof
+Account: 036033293082 | Region: ap-southeast-2 | VPC ID: vpc-0155b01cb79f28b39
+Assigned IPv6 /56 CIDR: 2406:da1c:1431:eb00::/56 | EIGW ID: eigw-06d05b43689813c1d
+Timestamp: 2026-12-28T12:19:24Z
+======================================================================
+
+1. VPC IPv6 CIDR Association:
+--------------------------------------------------------------------------------
+|                                 DescribeVpcs                                 |
++-----------------------------------+----------------------------+-------------+
+|              AssocId              |         Ipv6Cidr           |    State    |
++-----------------------------------+----------------------------+-------------+
+|  vpc-cidr-assoc-03c4e233470f531e9 |  2406:da1c:1431:eb00::/56  |  associated |
++-----------------------------------+----------------------------+-------------+
+
+2. Egress-Only Internet Gateway Details:
+{
+    "EgressOnlyInternetGateways": [
+        {
+            "Attachments": [
+                {
+                    "State": "attached",
+                    "VpcId": "vpc-0155b01cb79f28b39"
+                }
+            ],
+            "EgressOnlyInternetGatewayId": "eigw-06d05b43689813c1d",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "aws-architect-project"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "lab"
+                },
+                {
+                    "Key": "Task",
+                    "Value": "N1"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Track",
+                    "Value": "track-2"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "rahbar-eigw"
+                }
+            ]
+        }
+    ]
+}
+
+3. Private App Route Table (rtb-00b4ffca032c65d1b) — Confirming ::/0 -> EIGW:
+----------------------------------------------------------------------------------
+|                               DescribeRouteTables                              |
++--------------+----------------------------+---------+--------------------------+
+|   IPv4Dest   |         IPv6Dest           |  State  |         Target           |
++--------------+----------------------------+---------+--------------------------+
+|  10.20.0.0/16|  None                      |  active |  local                   |
+|  0.0.0.0/0   |  None                      |  active |  nat-054480a3bb2a128c5   |
+|  None        |  2406:da1c:1431:eb00::/56  |  active |  local                   |
+|  None        |  ::/0                      |  active |  eigw-06d05b43689813c1d  |
+|  None        |  None                      |  active |  vpce-0c49214804567802d  |
++--------------+----------------------------+---------+--------------------------+
+
+4. Isolated DB Route Table (rtb-08e1fd5d2ac928c8f) — Confirming ZERO IPv4 or IPv6 Internet Routes:
+----------------------------------------------------------------------------------
+|                               DescribeRouteTables                              |
++--------------+----------------------------+---------+--------------------------+
+|   IPv4Dest   |         IPv6Dest           |  State  |         Target           |
++--------------+----------------------------+---------+--------------------------+
+|  10.20.0.0/16|  None                      |  active |  local                   |
+|  None        |  2406:da1c:1431:eb00::/56  |  active |  local                   |
+|  None        |  None                      |  active |  vpce-0c49214804567802d  |
++--------------+----------------------------+---------+--------------------------+

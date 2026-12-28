@@ -1,0 +1,8 @@
+flowchart LR
+    APP["Private App Subnets
+(10.20.10-12.0/24)"] -->|"0.0.0.0/0"| NAT["NAT Gateway + EIP
+(Public Subnet A)"]
+    NAT --> IGW["Internet Gateway"] --> INET(("Public Internet
+(Outbound Only)"))
+    DB["Isolated DB Subnets
+(10.20.20-22.0/24)"] -.->|"Blocked (Local Only)"| NAT

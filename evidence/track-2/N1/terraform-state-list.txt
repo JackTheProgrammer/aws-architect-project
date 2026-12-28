@@ -1,0 +1,12 @@
+data.aws_availability_zones.available
+module.networking.aws_internet_gateway.this
+module.networking.aws_subnet.app[0]
+module.networking.aws_subnet.app[1]
+module.networking.aws_subnet.app[2]
+module.networking.aws_subnet.db[0]
+module.networking.aws_subnet.db[1]
+module.networking.aws_subnet.db[2]
+module.networking.aws_subnet.public[0]
+module.networking.aws_subnet.public[1]
+module.networking.aws_subnet.public[2]
+module.networking.aws_vpc.this

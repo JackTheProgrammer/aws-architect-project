@@ -1,0 +1,1748 @@
+======================================================
+RAHBAR N8 — DUAL-STACK IPV6, EIGW & TRACK 2 WRAP-UP
+======================================================
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mmodule.networking.aws_cloudwatch_log_group.vpc_flow_logs: Refreshing state... [id=/aws/vpc/rahbar-flow-logs][0m
+[0m[1mmodule.networking.aws_vpc.this: Refreshing state... [id=vpc-0155b01cb79f28b39][0m
+[0m[1mmodule.networking.aws_iam_role.flow_logs_role: Refreshing state... [id=Rahbar-N4-VPC-FlowLogs-Role][0m
+[0m[1mmodule.networking.aws_iam_role.ssm_ec2: Refreshing state... [id=Rahbar-N5-BastionFree-SSM-Role][0m
+[0m[1mmodule.networking.data.aws_region.current: Reading...[0m[0m
+[0m[1mmodule.networking.aws_eip.nat: Refreshing state... [id=eipalloc-08a3ae7060e2e8e08][0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Refreshing state... [id=ap-southeast-2][0m
+[0m[1mmodule.networking.data.aws_region.current: Read complete after 0s [id=ap-southeast-2][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2][0m
+[0m[1mmodule.networking.aws_iam_role_policy_attachment.ssm_core: Refreshing state... [id=Rahbar-N5-BastionFree-SSM-Role-20261228115723408600000001][0m
+[0m[1mmodule.networking.aws_iam_instance_profile.ssm_ec2: Refreshing state... [id=Rahbar-N5-BastionFree-SSM-Profile][0m
+[0m[1mmodule.networking.aws_iam_role_policy.flow_logs_policy: Refreshing state... [id=Rahbar-N4-VPC-FlowLogs-Role:Rahbar-N4-VPC-FlowLogs-Policy][0m
+[0m[1mmodule.networking.aws_internet_gateway.this: Refreshing state... [id=igw-00a180384e4cb4e5f][0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Refreshing state... [id=vpcbpa-exclude-0e8c038fb7d255f2c][0m
+[0m[1mmodule.networking.aws_subnet.db[1]: Refreshing state... [id=subnet-01632cffbff342b3e][0m
+[0m[1mmodule.networking.aws_subnet.public[0]: Refreshing state... [id=subnet-027e9f4810a9acf11][0m
+[0m[1mmodule.networking.aws_flow_log.this: Refreshing state... [id=fl-0694d8e31efe3f4d1][0m
+[0m[1mmodule.networking.aws_security_group.alb: Refreshing state... [id=sg-008e0293f4a9421f3][0m
+[0m[1mmodule.networking.aws_route_table.app: Refreshing state... [id=rtb-00b4ffca032c65d1b][0m
+[0m[1mmodule.networking.aws_subnet.app[2]: Refreshing state... [id=subnet-0ed42c2be7a291f26][0m
+[0m[1mmodule.networking.aws_route_table.db: Refreshing state... [id=rtb-08e1fd5d2ac928c8f][0m
+[0m[1mmodule.networking.aws_subnet.db[2]: Refreshing state... [id=subnet-0d7f089fa796974d1][0m
+[0m[1mmodule.networking.aws_subnet.db[0]: Refreshing state... [id=subnet-04d5738a35e3d2514][0m
+[0m[1mmodule.networking.aws_subnet.app[0]: Refreshing state... [id=subnet-07aac19f59cd71f37][0m
+[0m[1mmodule.networking.aws_subnet.app[1]: Refreshing state... [id=subnet-03c912d17a24e668c][0m
+[0m[1mmodule.networking.aws_subnet.public[1]: Refreshing state... [id=subnet-083ee87aadf02eecd][0m
+[0m[1mmodule.networking.aws_subnet.public[2]: Refreshing state... [id=subnet-0ba17389ed1531d8f][0m
+[0m[1mmodule.networking.aws_vpc_endpoint.s3: Refreshing state... [id=vpce-0c49214804567802d][0m
+[0m[1mmodule.networking.aws_security_group.app: Refreshing state... [id=sg-0b8f1fc0a5c529100][0m
+[0m[1mmodule.networking.aws_route_table.public: Refreshing state... [id=rtb-0586b770f66fea053][0m
+[0m[1mmodule.networking.aws_route_table_association.db[0]: Refreshing state... [id=rtbassoc-0a093031be040c48d][0m
+[0m[1mmodule.networking.aws_route_table_association.db[1]: Refreshing state... [id=rtbassoc-0fa57040e646d5224][0m
+[0m[1mmodule.networking.aws_route_table_association.db[2]: Refreshing state... [id=rtbassoc-0ab560e3632288458][0m
+[0m[1mmodule.networking.aws_network_acl.db: Refreshing state... [id=acl-09fb297c8ceddd174][0m
+[0m[1mmodule.networking.aws_route_table_association.app[0]: Refreshing state... [id=rtbassoc-0ae01aee7e3c5372c][0m
+[0m[1mmodule.networking.aws_route_table_association.app[1]: Refreshing state... [id=rtbassoc-06daa50a6fd428ce7][0m
+[0m[1mmodule.networking.aws_route_table_association.app[2]: Refreshing state... [id=rtbassoc-00e751b747ad6792a][0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Refreshing state... [id=nat-054480a3bb2a128c5][0m
+[0m[1mmodule.networking.aws_security_group.db: Refreshing state... [id=sg-0b539c32905248a74][0m
+[0m[1mmodule.networking.aws_route_table_association.public[2]: Refreshing state... [id=rtbassoc-001861beba4ecdac0][0m
+[0m[1mmodule.networking.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-06a6d2a98d26eaf34][0m
+[0m[1mmodule.networking.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-00305d6e86a299551][0m
+[0m[1mmodule.networking.aws_route.app_nat_egress: Refreshing state... [id=r-rtb-00b4ffca032c65d1b1080289494][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+  [33m~[0m update in-place[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.networking.aws_egress_only_internet_gateway.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_egress_only_internet_gateway" "this" {
+      [32m+[0m[0m id       = (known after apply)
+      [32m+[0m[0m tags     = {
+          [32m+[0m[0m "Name"    = "rahbar-eigw"
+          [32m+[0m[0m "Project" = "aws-architect-project"
+          [32m+[0m[0m "Task"    = "N1"
+          [32m+[0m[0m "Track"   = "track-2"
+        }
+      [32m+[0m[0m tags_all = {
+          [32m+[0m[0m "Environment" = "lab"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Name"        = "rahbar-eigw"
+          [32m+[0m[0m "Project"     = "aws-architect-project"
+          [32m+[0m[0m "Task"        = "N1"
+          [32m+[0m[0m "Track"       = "track-2"
+        }
+      [32m+[0m[0m vpc_id   = "vpc-0155b01cb79f28b39"
+    }
+
+[1m  # module.networking.aws_route.app_ipv6_egress[0m will be created
+[0m  [32m+[0m[0m resource "aws_route" "app_ipv6_egress" {
+      [32m+[0m[0m destination_ipv6_cidr_block = "::/0"
+      [32m+[0m[0m egress_only_gateway_id      = (known after apply)
+      [32m+[0m[0m id                          = (known after apply)
+      [32m+[0m[0m instance_id                 = (known after apply)
+      [32m+[0m[0m instance_owner_id           = (known after apply)
+      [32m+[0m[0m network_interface_id        = (known after apply)
+      [32m+[0m[0m origin                      = (known after apply)
+      [32m+[0m[0m route_table_id              = "rtb-00b4ffca032c65d1b"
+      [32m+[0m[0m state                       = (known after apply)
+    }
+
+[1m  # module.networking.aws_route.public_ipv6_default[0m will be created
+[0m  [32m+[0m[0m resource "aws_route" "public_ipv6_default" {
+      [32m+[0m[0m destination_ipv6_cidr_block = "::/0"
+      [32m+[0m[0m gateway_id                  = "igw-00a180384e4cb4e5f"
+      [32m+[0m[0m id                          = (known after apply)
+      [32m+[0m[0m instance_id                 = (known after apply)
+      [32m+[0m[0m instance_owner_id           = (known after apply)
+      [32m+[0m[0m network_interface_id        = (known after apply)
+      [32m+[0m[0m origin                      = (known after apply)
+      [32m+[0m[0m route_table_id              = "rtb-0586b770f66fea053"
+      [32m+[0m[0m state                       = (known after apply)
+    }
+
+[1m  # module.networking.aws_vpc.this[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_vpc" "this" {
+      [33m~[0m[0m assign_generated_ipv6_cidr_block     = false [33m->[0m[0m true
+        id                                   = "vpc-0155b01cb79f28b39"
+      [32m+[0m[0m ipv6_association_id                  = (known after apply)
+      [32m+[0m[0m ipv6_cidr_block                      = (known after apply)
+        tags                                 = {
+            "Name"    = "rahbar-vpc-main"
+            "Project" = "aws-architect-project"
+            "Task"    = "N1"
+            "Track"   = "track-2"
+        }
+        [90m# (16 unchanged attributes hidden)[0m[0m
+    }
+
+[1mPlan:[0m [0m3 to add, 1 to change, 0 to destroy.
+
+Changes to Outputs:
+  [32m+[0m[0m egress_only_igw_id       = (known after apply)
+  [32m+[0m[0m vpc_ipv6_cidr            = (known after apply)
+[0m[1mmodule.networking.aws_vpc.this: Modifying... [id=vpc-0155b01cb79f28b39][0m[0m
+[0m[1mmodule.networking.aws_vpc.this: Still modifying... [id=vpc-0155b01cb79f28b39, 00m10s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc.this: Modifications complete after 14s [id=vpc-0155b01cb79f28b39][0m
+[0m[1mmodule.networking.aws_egress_only_internet_gateway.this: Creating...[0m[0m
+[0m[1mmodule.networking.aws_route.public_ipv6_default: Creating...[0m[0m
+[0m[1mmodule.networking.aws_egress_only_internet_gateway.this: Creation complete after 0s [id=eigw-06d05b43689813c1d][0m
+[0m[1mmodule.networking.aws_route.app_ipv6_egress: Creating...[0m[0m
+[0m[1mmodule.networking.aws_route.public_ipv6_default: Creation complete after 1s [id=r-rtb-0586b770f66fea0532750132062][0m
+[0m[1mmodule.networking.aws_route.app_ipv6_egress: Creation complete after 2s [id=r-rtb-00b4ffca032c65d1b2750132062][0m
+[0m[1m[32m
+Apply complete! Resources: 3 added, 1 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mapp_route_table_id = "rtb-00b4ffca032c65d1b"
+app_subnet_ids = [
+  "subnet-07aac19f59cd71f37",
+  "subnet-03c912d17a24e668c",
+  "subnet-0ed42c2be7a291f26",
+]
+db_nacl_id = "acl-09fb297c8ceddd174"
+db_route_table_id = "rtb-08e1fd5d2ac928c8f"
+db_subnet_ids = [
+  "subnet-04d5738a35e3d2514",
+  "subnet-01632cffbff342b3e",
+  "subnet-0d7f089fa796974d1",
+]
+egress_only_igw_id = "eigw-06d05b43689813c1d"
+internet_gateway_id = "igw-00a180384e4cb4e5f"
+nat_gateway_id = "nat-054480a3bb2a128c5"
+nat_public_ip = "13.210.160.189"
+public_route_table_id = "rtb-0586b770f66fea053"
+public_subnet_ids = [
+  "subnet-027e9f4810a9acf11",
+  "subnet-083ee87aadf02eecd",
+  "subnet-0ba17389ed1531d8f",
+]
+s3_endpoint_id = "vpce-0c49214804567802d"
+security_group_ids = {
+  "alb" = "sg-008e0293f4a9421f3"
+  "app" = "sg-0b8f1fc0a5c529100"
+  "db" = "sg-0b539c32905248a74"
+}
+ssm_instance_profile_arn = "arn:aws:iam::036033293082:instance-profile/Rahbar-N5-BastionFree-SSM-Profile"
+vpc_bpa_exclusion_id = "vpcbpa-exclude-0e8c038fb7d255f2c"
+vpc_cidr = "10.20.0.0/16"
+vpc_flow_log_id = "fl-0694d8e31efe3f4d1"
+vpc_id = "vpc-0155b01cb79f28b39"
+vpc_ipv6_cidr = "2406:da1c:1431:eb00::/56"
+======================================================================
+Rahbar Logistics - Track 2 / Task N8 Dual-Stack IPv6 & EIGW Proof
+Account: 036033293082 | Region: ap-southeast-2 | VPC ID: vpc-0155b01cb79f28b39
+Assigned IPv6 /56 CIDR: 2406:da1c:1431:eb00::/56 | EIGW ID: eigw-06d05b43689813c1d
+Timestamp: 2026-12-28T12:19:24Z
+======================================================================
+
+1. VPC IPv6 CIDR Association:
+--------------------------------------------------------------------------------
+|                                 DescribeVpcs                                 |
++-----------------------------------+----------------------------+-------------+
+|              AssocId              |         Ipv6Cidr           |    State    |
++-----------------------------------+----------------------------+-------------+
+|  vpc-cidr-assoc-03c4e233470f531e9 |  2406:da1c:1431:eb00::/56  |  associated |
++-----------------------------------+----------------------------+-------------+
+
+2. Egress-Only Internet Gateway Details:
+{
+    "EgressOnlyInternetGateways": [
+        {
+            "Attachments": [
+                {
+                    "State": "attached",
+                    "VpcId": "vpc-0155b01cb79f28b39"
+                }
+            ],
+            "EgressOnlyInternetGatewayId": "eigw-06d05b43689813c1d",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "aws-architect-project"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "lab"
+                },
+                {
+                    "Key": "Task",
+                    "Value": "N1"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Track",
+                    "Value": "track-2"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "rahbar-eigw"
+                }
+            ]
+        }
+    ]
+}
+
+3. Private App Route Table (rtb-00b4ffca032c65d1b) — Confirming ::/0 -> EIGW:
+----------------------------------------------------------------------------------
+|                               DescribeRouteTables                              |
++--------------+----------------------------+---------+--------------------------+
+|   IPv4Dest   |         IPv6Dest           |  State  |         Target           |
++--------------+----------------------------+---------+--------------------------+
+|  10.20.0.0/16|  None                      |  active |  local                   |
+|  0.0.0.0/0   |  None                      |  active |  nat-054480a3bb2a128c5   |
+|  None        |  2406:da1c:1431:eb00::/56  |  active |  local                   |
+|  None        |  ::/0                      |  active |  eigw-06d05b43689813c1d  |
+|  None        |  None                      |  active |  vpce-0c49214804567802d  |
++--------------+----------------------------+---------+--------------------------+
+
+4. Isolated DB Route Table (rtb-08e1fd5d2ac928c8f) — Confirming ZERO IPv4 or IPv6 Internet Routes:
+----------------------------------------------------------------------------------
+|                               DescribeRouteTables                              |
++--------------+----------------------------+---------+--------------------------+
+|   IPv4Dest   |         IPv6Dest           |  State  |         Target           |
++--------------+----------------------------+---------+--------------------------+
+|  10.20.0.0/16|  None                      |  active |  local                   |
+|  None        |  2406:da1c:1431:eb00::/56  |  active |  local                   |
+|  None        |  None                      |  active |  vpce-0c49214804567802d  |
++--------------+----------------------------+---------+--------------------------+
+
+3. Tearing down Track 2 Networking resources (stopping NAT Gateway hourly billing)...
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mmodule.networking.aws_cloudwatch_log_group.vpc_flow_logs: Refreshing state... [id=/aws/vpc/rahbar-flow-logs][0m
+[0m[1mmodule.networking.aws_iam_role.flow_logs_role: Refreshing state... [id=Rahbar-N4-VPC-FlowLogs-Role][0m
+[0m[1mmodule.networking.aws_vpc.this: Refreshing state... [id=vpc-0155b01cb79f28b39][0m
+[0m[1mmodule.networking.aws_eip.nat: Refreshing state... [id=eipalloc-08a3ae7060e2e8e08][0m
+[0m[1mmodule.networking.aws_iam_role.ssm_ec2: Refreshing state... [id=Rahbar-N5-BastionFree-SSM-Role][0m
+[0m[1mmodule.networking.data.aws_region.current: Reading...[0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Refreshing state... [id=ap-southeast-2][0m
+[0m[1mmodule.networking.data.aws_region.current: Read complete after 0s [id=ap-southeast-2][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2][0m
+[0m[1mmodule.networking.aws_iam_role_policy_attachment.ssm_core: Refreshing state... [id=Rahbar-N5-BastionFree-SSM-Role-20261228115723408600000001][0m
+[0m[1mmodule.networking.aws_iam_instance_profile.ssm_ec2: Refreshing state... [id=Rahbar-N5-BastionFree-SSM-Profile][0m
+[0m[1mmodule.networking.aws_iam_role_policy.flow_logs_policy: Refreshing state... [id=Rahbar-N4-VPC-FlowLogs-Role:Rahbar-N4-VPC-FlowLogs-Policy][0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Refreshing state... [id=vpcbpa-exclude-0e8c038fb7d255f2c][0m
+[0m[1mmodule.networking.aws_flow_log.this: Refreshing state... [id=fl-0694d8e31efe3f4d1][0m
+[0m[1mmodule.networking.aws_route_table.app: Refreshing state... [id=rtb-00b4ffca032c65d1b][0m
+[0m[1mmodule.networking.aws_subnet.db[0]: Refreshing state... [id=subnet-04d5738a35e3d2514][0m
+[0m[1mmodule.networking.aws_subnet.public[0]: Refreshing state... [id=subnet-027e9f4810a9acf11][0m
+[0m[1mmodule.networking.aws_route_table.db: Refreshing state... [id=rtb-08e1fd5d2ac928c8f][0m
+[0m[1mmodule.networking.aws_subnet.db[2]: Refreshing state... [id=subnet-0d7f089fa796974d1][0m
+[0m[1mmodule.networking.aws_subnet.public[2]: Refreshing state... [id=subnet-0ba17389ed1531d8f][0m
+[0m[1mmodule.networking.aws_subnet.public[1]: Refreshing state... [id=subnet-083ee87aadf02eecd][0m
+[0m[1mmodule.networking.aws_subnet.db[1]: Refreshing state... [id=subnet-01632cffbff342b3e][0m
+[0m[1mmodule.networking.aws_subnet.app[0]: Refreshing state... [id=subnet-07aac19f59cd71f37][0m
+[0m[1mmodule.networking.aws_subnet.app[2]: Refreshing state... [id=subnet-0ed42c2be7a291f26][0m
+[0m[1mmodule.networking.aws_subnet.app[1]: Refreshing state... [id=subnet-03c912d17a24e668c][0m
+[0m[1mmodule.networking.aws_internet_gateway.this: Refreshing state... [id=igw-00a180384e4cb4e5f][0m
+[0m[1mmodule.networking.aws_egress_only_internet_gateway.this: Refreshing state... [id=eigw-06d05b43689813c1d][0m
+[0m[1mmodule.networking.aws_security_group.alb: Refreshing state... [id=sg-008e0293f4a9421f3][0m
+[0m[1mmodule.networking.aws_vpc_endpoint.s3: Refreshing state... [id=vpce-0c49214804567802d][0m
+[0m[1mmodule.networking.aws_route_table_association.db[0]: Refreshing state... [id=rtbassoc-0a093031be040c48d][0m
+[0m[1mmodule.networking.aws_route_table_association.db[1]: Refreshing state... [id=rtbassoc-0fa57040e646d5224][0m
+[0m[1mmodule.networking.aws_network_acl.db: Refreshing state... [id=acl-09fb297c8ceddd174][0m
+[0m[1mmodule.networking.aws_route_table_association.db[2]: Refreshing state... [id=rtbassoc-0ab560e3632288458][0m
+[0m[1mmodule.networking.aws_route.app_ipv6_egress: Refreshing state... [id=r-rtb-00b4ffca032c65d1b2750132062][0m
+[0m[1mmodule.networking.aws_route_table.public: Refreshing state... [id=rtb-0586b770f66fea053][0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Refreshing state... [id=nat-054480a3bb2a128c5][0m
+[0m[1mmodule.networking.aws_route_table_association.app[2]: Refreshing state... [id=rtbassoc-00e751b747ad6792a][0m
+[0m[1mmodule.networking.aws_route_table_association.app[0]: Refreshing state... [id=rtbassoc-0ae01aee7e3c5372c][0m
+[0m[1mmodule.networking.aws_route_table_association.app[1]: Refreshing state... [id=rtbassoc-06daa50a6fd428ce7][0m
+[0m[1mmodule.networking.aws_security_group.app: Refreshing state... [id=sg-0b8f1fc0a5c529100][0m
+[0m[1mmodule.networking.aws_route.public_ipv6_default: Refreshing state... [id=r-rtb-0586b770f66fea0532750132062][0m
+[0m[1mmodule.networking.aws_route_table_association.public[2]: Refreshing state... [id=rtbassoc-001861beba4ecdac0][0m
+[0m[1mmodule.networking.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-06a6d2a98d26eaf34][0m
+[0m[1mmodule.networking.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-00305d6e86a299551][0m
+[0m[1mmodule.networking.aws_route.app_nat_egress: Refreshing state... [id=r-rtb-00b4ffca032c65d1b1080289494][0m
+[0m[1mmodule.networking.aws_security_group.db: Refreshing state... [id=sg-0b539c32905248a74][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.networking.aws_cloudwatch_log_group.vpc_flow_logs[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_cloudwatch_log_group" "vpc_flow_logs" {
+      [31m-[0m[0m arn               = "arn:aws:logs:ap-southeast-2:036033293082:log-group:/aws/vpc/rahbar-flow-logs" [90m-> null[0m[0m
+      [31m-[0m[0m id                = "/aws/vpc/rahbar-flow-logs" [90m-> null[0m[0m
+      [31m-[0m[0m log_group_class   = "STANDARD" [90m-> null[0m[0m
+      [31m-[0m[0m name              = "/aws/vpc/rahbar-flow-logs" [90m-> null[0m[0m
+      [31m-[0m[0m retention_in_days = 7 [90m-> null[0m[0m
+      [31m-[0m[0m skip_destroy      = false [90m-> null[0m[0m
+      [31m-[0m[0m tags              = {
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all          = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+        [90m# (2 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_egress_only_internet_gateway.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_egress_only_internet_gateway" "this" {
+      [31m-[0m[0m id       = "eigw-06d05b43689813c1d" [90m-> null[0m[0m
+      [31m-[0m[0m tags     = {
+          [31m-[0m[0m "Name"    = "rahbar-eigw"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-eigw"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id   = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_eip.nat[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_eip" "nat" {
+      [31m-[0m[0m allocation_id            = "eipalloc-08a3ae7060e2e8e08" [90m-> null[0m[0m
+      [31m-[0m[0m arn                      = "arn:aws:ec2:ap-southeast-2:036033293082:elastic-ip/eipalloc-08a3ae7060e2e8e08" [90m-> null[0m[0m
+      [31m-[0m[0m association_id           = "eipassoc-0e9411f75eb0ce195" [90m-> null[0m[0m
+      [31m-[0m[0m domain                   = "vpc" [90m-> null[0m[0m
+      [31m-[0m[0m id                       = "eipalloc-08a3ae7060e2e8e08" [90m-> null[0m[0m
+      [31m-[0m[0m network_border_group     = "ap-southeast-2" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface        = "eni-0c5f5d756aa3adb7d" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns              = "ip-10-20-0-158.ap-southeast-2.compute.internal" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip               = "10.20.0.158" [90m-> null[0m[0m
+      [31m-[0m[0m public_dns               = "ec2-13-210-160-189.ap-southeast-2.compute.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m public_ip                = "13.210.160.189" [90m-> null[0m[0m
+      [31m-[0m[0m public_ipv4_pool         = "amazon" [90m-> null[0m[0m
+      [31m-[0m[0m tags                     = {
+          [31m-[0m[0m "Name"    = "rahbar-nat-eip"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                 = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-nat-eip"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc                      = true [90m-> null[0m[0m
+        [90m# (5 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_flow_log.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_flow_log" "this" {
+      [31m-[0m[0m arn                        = "arn:aws:ec2:ap-southeast-2:036033293082:vpc-flow-log/fl-0694d8e31efe3f4d1" [90m-> null[0m[0m
+      [31m-[0m[0m iam_role_arn               = "arn:aws:iam::036033293082:role/Rahbar-N4-VPC-FlowLogs-Role" [90m-> null[0m[0m
+      [31m-[0m[0m id                         = "fl-0694d8e31efe3f4d1" [90m-> null[0m[0m
+      [31m-[0m[0m log_destination            = "arn:aws:logs:ap-southeast-2:036033293082:log-group:/aws/vpc/rahbar-flow-logs" [90m-> null[0m[0m
+      [31m-[0m[0m log_destination_type       = "cloud-watch-logs" [90m-> null[0m[0m
+      [31m-[0m[0m log_format                 = "${version} ${account-id} ${interface-id} ${srcaddr} ${dstaddr} ${srcport} ${dstport} ${protocol} ${packets} ${bytes} ${start} ${end} ${action} ${log-status}" [90m-> null[0m[0m
+      [31m-[0m[0m log_group_name             = "/aws/vpc/rahbar-flow-logs" [90m-> null[0m[0m
+      [31m-[0m[0m max_aggregation_interval   = 600 [90m-> null[0m[0m
+      [31m-[0m[0m tags                       = {
+          [31m-[0m[0m "Name"    = "rahbar-vpc-flow-log"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                   = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-vpc-flow-log"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m traffic_type               = "ALL" [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                     = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_iam_instance_profile.ssm_ec2[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_instance_profile" "ssm_ec2" {
+      [31m-[0m[0m arn         = "arn:aws:iam::036033293082:instance-profile/Rahbar-N5-BastionFree-SSM-Profile" [90m-> null[0m[0m
+      [31m-[0m[0m create_date = "2026-12-28T11:57:24Z" [90m-> null[0m[0m
+      [31m-[0m[0m id          = "Rahbar-N5-BastionFree-SSM-Profile" [90m-> null[0m[0m
+      [31m-[0m[0m name        = "Rahbar-N5-BastionFree-SSM-Profile" [90m-> null[0m[0m
+      [31m-[0m[0m path        = "/" [90m-> null[0m[0m
+      [31m-[0m[0m role        = "Rahbar-N5-BastionFree-SSM-Role" [90m-> null[0m[0m
+      [31m-[0m[0m tags        = {
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all    = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m unique_id   = "AIPAQQY6ANMNIT3IYEHPI" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_iam_role.flow_logs_role[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role" "flow_logs_role" {
+      [31m-[0m[0m arn                   = "arn:aws:iam::036033293082:role/Rahbar-N4-VPC-FlowLogs-Role" [90m-> null[0m[0m
+      [31m-[0m[0m assume_role_policy    = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action    = "sts:AssumeRole"
+                      [31m-[0m[0m Effect    = "Allow"
+                      [31m-[0m[0m Principal = {
+                          [31m-[0m[0m Service = "vpc-flow-logs.amazonaws.com"
+                        }
+                    },
+                ]
+              [31m-[0m[0m Version   = "2012-10-17"
+            }
+        ) [90m-> null[0m[0m
+      [31m-[0m[0m create_date           = "2026-12-28T11:28:48Z" [90m-> null[0m[0m
+      [31m-[0m[0m force_detach_policies = false [90m-> null[0m[0m
+      [31m-[0m[0m id                    = "Rahbar-N4-VPC-FlowLogs-Role" [90m-> null[0m[0m
+      [31m-[0m[0m managed_policy_arns   = [] [90m-> null[0m[0m
+      [31m-[0m[0m max_session_duration  = 3600 [90m-> null[0m[0m
+      [31m-[0m[0m name                  = "Rahbar-N4-VPC-FlowLogs-Role" [90m-> null[0m[0m
+      [31m-[0m[0m path                  = "/" [90m-> null[0m[0m
+      [31m-[0m[0m tags                  = {
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all              = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m unique_id             = "AROAQQY6ANMNLLUCS7ABB" [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m inline_policy {
+          [31m-[0m[0m name   = "Rahbar-N4-VPC-FlowLogs-Policy" [90m-> null[0m[0m
+          [31m-[0m[0m policy = jsonencode(
+                {
+                  [31m-[0m[0m Statement = [
+                      [31m-[0m[0m {
+                          [31m-[0m[0m Action   = [
+                              [31m-[0m[0m "logs:CreateLogGroup",
+                              [31m-[0m[0m "logs:CreateLogStream",
+                              [31m-[0m[0m "logs:PutLogEvents",
+                              [31m-[0m[0m "logs:DescribeLogGroups",
+                              [31m-[0m[0m "logs:DescribeLogStreams",
+                            ]
+                          [31m-[0m[0m Effect   = "Allow"
+                          [31m-[0m[0m Resource = "*"
+                        },
+                    ]
+                  [31m-[0m[0m Version   = "2012-10-17"
+                }
+            ) [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.networking.aws_iam_role.ssm_ec2[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role" "ssm_ec2" {
+      [31m-[0m[0m arn                   = "arn:aws:iam::036033293082:role/Rahbar-N5-BastionFree-SSM-Role" [90m-> null[0m[0m
+      [31m-[0m[0m assume_role_policy    = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action    = "sts:AssumeRole"
+                      [31m-[0m[0m Effect    = "Allow"
+                      [31m-[0m[0m Principal = {
+                          [31m-[0m[0m Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              [31m-[0m[0m Version   = "2012-10-17"
+            }
+        ) [90m-> null[0m[0m
+      [31m-[0m[0m create_date           = "2026-12-28T11:57:22Z" [90m-> null[0m[0m
+      [31m-[0m[0m force_detach_policies = false [90m-> null[0m[0m
+      [31m-[0m[0m id                    = "Rahbar-N5-BastionFree-SSM-Role" [90m-> null[0m[0m
+      [31m-[0m[0m managed_policy_arns   = [
+          [31m-[0m[0m "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m max_session_duration  = 3600 [90m-> null[0m[0m
+      [31m-[0m[0m name                  = "Rahbar-N5-BastionFree-SSM-Role" [90m-> null[0m[0m
+      [31m-[0m[0m path                  = "/" [90m-> null[0m[0m
+      [31m-[0m[0m tags                  = {
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all              = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m unique_id             = "AROAQQY6ANMNC5Z7OJZVL" [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_iam_role_policy.flow_logs_policy[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role_policy" "flow_logs_policy" {
+      [31m-[0m[0m id          = "Rahbar-N4-VPC-FlowLogs-Role:Rahbar-N4-VPC-FlowLogs-Policy" [90m-> null[0m[0m
+      [31m-[0m[0m name        = "Rahbar-N4-VPC-FlowLogs-Policy" [90m-> null[0m[0m
+      [31m-[0m[0m policy      = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action   = [
+                          [31m-[0m[0m "logs:CreateLogGroup",
+                          [31m-[0m[0m "logs:CreateLogStream",
+                          [31m-[0m[0m "logs:PutLogEvents",
+                          [31m-[0m[0m "logs:DescribeLogGroups",
+                          [31m-[0m[0m "logs:DescribeLogStreams",
+                        ]
+                      [31m-[0m[0m Effect   = "Allow"
+                      [31m-[0m[0m Resource = "*"
+                    },
+                ]
+              [31m-[0m[0m Version   = "2012-10-17"
+            }
+        ) [90m-> null[0m[0m
+      [31m-[0m[0m role        = "Rahbar-N4-VPC-FlowLogs-Role" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_iam_role_policy_attachment.ssm_core[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role_policy_attachment" "ssm_core" {
+      [31m-[0m[0m id         = "Rahbar-N5-BastionFree-SSM-Role-20261228115723408600000001" [90m-> null[0m[0m
+      [31m-[0m[0m policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" [90m-> null[0m[0m
+      [31m-[0m[0m role       = "Rahbar-N5-BastionFree-SSM-Role" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_internet_gateway.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_internet_gateway" "this" {
+      [31m-[0m[0m arn      = "arn:aws:ec2:ap-southeast-2:036033293082:internet-gateway/igw-00a180384e4cb4e5f" [90m-> null[0m[0m
+      [31m-[0m[0m id       = "igw-00a180384e4cb4e5f" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m tags     = {
+          [31m-[0m[0m "Name"    = "rahbar-igw"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-igw"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id   = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_nat_gateway.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_nat_gateway" "this" {
+      [31m-[0m[0m allocation_id                      = "eipalloc-08a3ae7060e2e8e08" [90m-> null[0m[0m
+      [31m-[0m[0m association_id                     = "eipassoc-0e9411f75eb0ce195" [90m-> null[0m[0m
+      [31m-[0m[0m connectivity_type                  = "public" [90m-> null[0m[0m
+      [31m-[0m[0m id                                 = "nat-054480a3bb2a128c5" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_id               = "eni-0c5f5d756aa3adb7d" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip                         = "10.20.0.158" [90m-> null[0m[0m
+      [31m-[0m[0m public_ip                          = "13.210.160.189" [90m-> null[0m[0m
+      [31m-[0m[0m secondary_allocation_ids           = [] [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ip_address_count = 0 [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ip_addresses     = [] [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id                          = "subnet-027e9f4810a9acf11" [90m-> null[0m[0m
+      [31m-[0m[0m tags                               = {
+          [31m-[0m[0m "Name"    = "rahbar-nat-gw"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                           = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-nat-gw"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_network_acl.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_network_acl" "db" {
+      [31m-[0m[0m arn        = "arn:aws:ec2:ap-southeast-2:036033293082:network-acl/acl-09fb297c8ceddd174" [90m-> null[0m[0m
+      [31m-[0m[0m egress     = [
+          [31m-[0m[0m {
+              [31m-[0m[0m action          = "allow"
+              [31m-[0m[0m cidr_block      = "10.20.8.0/21"
+              [31m-[0m[0m from_port       = 1024
+              [31m-[0m[0m icmp_code       = 0
+              [31m-[0m[0m icmp_type       = 0
+              [31m-[0m[0m protocol        = "6"
+              [31m-[0m[0m rule_no         = 100
+              [31m-[0m[0m to_port         = 65535
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m action          = "deny"
+              [31m-[0m[0m cidr_block      = "0.0.0.0/0"
+              [31m-[0m[0m from_port       = 0
+              [31m-[0m[0m icmp_code       = 0
+              [31m-[0m[0m icmp_type       = 0
+              [31m-[0m[0m protocol        = "-1"
+              [31m-[0m[0m rule_no         = 200
+              [31m-[0m[0m to_port         = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id         = "acl-09fb297c8ceddd174" [90m-> null[0m[0m
+      [31m-[0m[0m ingress    = [
+          [31m-[0m[0m {
+              [31m-[0m[0m action          = "allow"
+              [31m-[0m[0m cidr_block      = "10.20.8.0/21"
+              [31m-[0m[0m from_port       = 1024
+              [31m-[0m[0m icmp_code       = 0
+              [31m-[0m[0m icmp_type       = 0
+              [31m-[0m[0m protocol        = "6"
+              [31m-[0m[0m rule_no         = 110
+              [31m-[0m[0m to_port         = 65535
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m action          = "allow"
+              [31m-[0m[0m cidr_block      = "10.20.8.0/21"
+              [31m-[0m[0m from_port       = 5432
+              [31m-[0m[0m icmp_code       = 0
+              [31m-[0m[0m icmp_type       = 0
+              [31m-[0m[0m protocol        = "6"
+              [31m-[0m[0m rule_no         = 100
+              [31m-[0m[0m to_port         = 5432
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m action          = "deny"
+              [31m-[0m[0m cidr_block      = "0.0.0.0/0"
+              [31m-[0m[0m from_port       = 0
+              [31m-[0m[0m icmp_code       = 0
+              [31m-[0m[0m icmp_type       = 0
+              [31m-[0m[0m protocol        = "-1"
+              [31m-[0m[0m rule_no         = 200
+              [31m-[0m[0m to_port         = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m owner_id   = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_ids = [
+          [31m-[0m[0m "subnet-01632cffbff342b3e",
+          [31m-[0m[0m "subnet-04d5738a35e3d2514",
+          [31m-[0m[0m "subnet-0d7f089fa796974d1",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags       = {
+          [31m-[0m[0m "Name"    = "rahbar-nacl-isolated-db"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all   = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-nacl-isolated-db"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id     = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_route.app_ipv6_egress[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route" "app_ipv6_egress" {
+      [31m-[0m[0m destination_ipv6_cidr_block = "::/0" [90m-> null[0m[0m
+      [31m-[0m[0m egress_only_gateway_id      = "eigw-06d05b43689813c1d" [90m-> null[0m[0m
+      [31m-[0m[0m id                          = "r-rtb-00b4ffca032c65d1b2750132062" [90m-> null[0m[0m
+      [31m-[0m[0m origin                      = "CreateRoute" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id              = "rtb-00b4ffca032c65d1b" [90m-> null[0m[0m
+      [31m-[0m[0m state                       = "active" [90m-> null[0m[0m
+        [90m# (13 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route.app_nat_egress[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route" "app_nat_egress" {
+      [31m-[0m[0m destination_cidr_block      = "0.0.0.0/0" [90m-> null[0m[0m
+      [31m-[0m[0m id                          = "r-rtb-00b4ffca032c65d1b1080289494" [90m-> null[0m[0m
+      [31m-[0m[0m nat_gateway_id              = "nat-054480a3bb2a128c5" [90m-> null[0m[0m
+      [31m-[0m[0m origin                      = "CreateRoute" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id              = "rtb-00b4ffca032c65d1b" [90m-> null[0m[0m
+      [31m-[0m[0m state                       = "active" [90m-> null[0m[0m
+        [90m# (13 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route.public_ipv6_default[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route" "public_ipv6_default" {
+      [31m-[0m[0m destination_ipv6_cidr_block = "::/0" [90m-> null[0m[0m
+      [31m-[0m[0m gateway_id                  = "igw-00a180384e4cb4e5f" [90m-> null[0m[0m
+      [31m-[0m[0m id                          = "r-rtb-0586b770f66fea0532750132062" [90m-> null[0m[0m
+      [31m-[0m[0m origin                      = "CreateRoute" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id              = "rtb-0586b770f66fea053" [90m-> null[0m[0m
+      [31m-[0m[0m state                       = "active" [90m-> null[0m[0m
+        [90m# (13 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "app" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:ap-southeast-2:036033293082:route-table/rtb-00b4ffca032c65d1b" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-00b4ffca032c65d1b" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m route            = [
+          [31m-[0m[0m {
+              [31m-[0m[0m egress_only_gateway_id     = "eigw-06d05b43689813c1d"
+              [31m-[0m[0m ipv6_cidr_block            = "::/0"
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_block                 = "0.0.0.0/0"
+              [31m-[0m[0m nat_gateway_id             = "nat-054480a3bb2a128c5"
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {
+          [31m-[0m[0m "Name"    = "rahbar-rt-private-app"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "private-app"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-rt-private-app"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "private-app"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "db" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:ap-southeast-2:036033293082:route-table/rtb-08e1fd5d2ac928c8f" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-08e1fd5d2ac928c8f" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m route            = [] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {
+          [31m-[0m[0m "Name"    = "rahbar-rt-isolated-db"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "isolated-db"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-rt-isolated-db"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "isolated-db"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table.public[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "public" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:ap-southeast-2:036033293082:route-table/rtb-0586b770f66fea053" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-0586b770f66fea053" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m route            = [
+          [31m-[0m[0m {
+              [31m-[0m[0m gateway_id                 = "igw-00a180384e4cb4e5f"
+              [31m-[0m[0m ipv6_cidr_block            = "::/0"
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_block                 = "0.0.0.0/0"
+              [31m-[0m[0m gateway_id                 = "igw-00a180384e4cb4e5f"
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {
+          [31m-[0m[0m "Name"    = "rahbar-rt-public"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "public"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-rt-public"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "public"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.app[0][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "app" {
+      [31m-[0m[0m id             = "rtbassoc-0ae01aee7e3c5372c" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-00b4ffca032c65d1b" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-07aac19f59cd71f37" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.app[1][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "app" {
+      [31m-[0m[0m id             = "rtbassoc-06daa50a6fd428ce7" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-00b4ffca032c65d1b" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-03c912d17a24e668c" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.app[2][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "app" {
+      [31m-[0m[0m id             = "rtbassoc-00e751b747ad6792a" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-00b4ffca032c65d1b" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-0ed42c2be7a291f26" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.db[0][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "db" {
+      [31m-[0m[0m id             = "rtbassoc-0a093031be040c48d" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-08e1fd5d2ac928c8f" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-04d5738a35e3d2514" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.db[1][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "db" {
+      [31m-[0m[0m id             = "rtbassoc-0fa57040e646d5224" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-08e1fd5d2ac928c8f" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-01632cffbff342b3e" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.db[2][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "db" {
+      [31m-[0m[0m id             = "rtbassoc-0ab560e3632288458" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-08e1fd5d2ac928c8f" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-0d7f089fa796974d1" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.public[0][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "public" {
+      [31m-[0m[0m id             = "rtbassoc-00305d6e86a299551" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-0586b770f66fea053" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-027e9f4810a9acf11" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.public[1][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "public" {
+      [31m-[0m[0m id             = "rtbassoc-06a6d2a98d26eaf34" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-0586b770f66fea053" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-083ee87aadf02eecd" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_route_table_association.public[2][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "public" {
+      [31m-[0m[0m id             = "rtbassoc-001861beba4ecdac0" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-0586b770f66fea053" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-0ba17389ed1531d8f" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_security_group.alb[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "alb" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-southeast-2:036033293082:security-group/sg-008e0293f4a9421f3" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Allows inbound HTTP/HTTPS from internet to ALB" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = [
+                  [31m-[0m[0m "::/0",
+                ]
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-008e0293f4a9421f3" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m description      = "HTTP from Internet"
+              [31m-[0m[0m from_port        = 80
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 80
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m description      = "HTTPS from Internet"
+              [31m-[0m[0m from_port        = 443
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 443
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "rahbar-sg-alb" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name"    = "rahbar-sg-alb"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-sg-alb"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_security_group.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "app" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-southeast-2:036033293082:security-group/sg-0b8f1fc0a5c529100" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Allows inbound app traffic strictly from ALB SG" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = [
+                  [31m-[0m[0m "::/0",
+                ]
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0b8f1fc0a5c529100" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "App port 8080 from ALB SG only"
+              [31m-[0m[0m from_port        = 8080
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-008e0293f4a9421f3",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 8080
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "rahbar-sg-app" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name"    = "rahbar-sg-app"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-sg-app"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_security_group.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "db" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-southeast-2:036033293082:security-group/sg-0b539c32905248a74" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Allows inbound PostgreSQL 5432 strictly from App SG" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "10.20.0.0/16",
+                ]
+              [31m-[0m[0m description      = "Allow responses within VPC only"
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0b539c32905248a74" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "PostgreSQL 5432 from App SG only"
+              [31m-[0m[0m from_port        = 5432
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-0b8f1fc0a5c529100",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 5432
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "rahbar-sg-db" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name"    = "rahbar-sg-db"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-sg-db"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.app[0][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "app" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-07aac19f59cd71f37" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az1" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.10.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-07aac19f59cd71f37" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-app-ap-southeast-2a"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "private-app"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-app-ap-southeast-2a"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "private-app"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.app[1][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "app" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-03c912d17a24e668c" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2b" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az3" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.11.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-03c912d17a24e668c" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-app-ap-southeast-2b"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "private-app"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-app-ap-southeast-2b"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "private-app"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.app[2][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "app" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-0ed42c2be7a291f26" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2c" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az2" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.12.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-0ed42c2be7a291f26" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-app-ap-southeast-2c"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "private-app"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-app-ap-southeast-2c"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "private-app"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.db[0][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "db" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-04d5738a35e3d2514" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az1" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.20.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-04d5738a35e3d2514" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-db-ap-southeast-2a"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "isolated-db"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-db-ap-southeast-2a"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "isolated-db"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.db[1][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "db" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-01632cffbff342b3e" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2b" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az3" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.21.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-01632cffbff342b3e" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-db-ap-southeast-2b"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "isolated-db"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-db-ap-southeast-2b"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "isolated-db"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.db[2][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "db" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-0d7f089fa796974d1" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2c" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az2" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.22.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-0d7f089fa796974d1" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-db-ap-southeast-2c"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "isolated-db"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-db-ap-southeast-2c"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "isolated-db"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.public[0][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "public" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-027e9f4810a9acf11" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az1" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.0.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-027e9f4810a9acf11" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = true [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-public-ap-southeast-2a"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "public"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-public-ap-southeast-2a"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "public"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.public[1][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "public" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-083ee87aadf02eecd" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2b" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az3" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-083ee87aadf02eecd" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = true [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-public-ap-southeast-2b"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "public"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-public-ap-southeast-2b"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "public"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_subnet.public[2][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "public" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-southeast-2:036033293082:subnet/subnet-0ba17389ed1531d8f" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-southeast-2c" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "apse2-az2" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.2.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-0ba17389ed1531d8f" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = true [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name"    = "rahbar-public-ap-southeast-2c"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Tier"    = "public"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-public-ap-southeast-2c"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Tier"        = "public"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_vpc.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "this" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-southeast-2:036033293082:vpc/vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = true [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.20.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-008ad5a7f3932588f" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-0d19478e96caeffac" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-002efe894ddf0eeb4" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-0a8ea67f7cdb83295" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_association_id                  = "vpc-cidr-assoc-03c4e233470f531e9" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_cidr_block                      = "2406:da1c:1431:eb00::/56" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_cidr_block_network_border_group = "ap-southeast-2" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-0d19478e96caeffac" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name"    = "rahbar-vpc-main"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-vpc-main"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_block_public_access_exclusion" "public_ingress_tier" {
+      [31m-[0m[0m id                              = "vpcbpa-exclude-0e8c038fb7d255f2c" [90m-> null[0m[0m
+      [31m-[0m[0m internet_gateway_exclusion_mode = "allow-bidirectional" [90m-> null[0m[0m
+      [31m-[0m[0m resource_arn                    = "arn:aws:ec2:ap-southeast-2:036033293082:vpc/vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+      [31m-[0m[0m tags                            = {
+          [31m-[0m[0m "Name"    = "rahbar-vpc-bpa-exclusion"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Reason"  = "Permits Public ALB and NAT Gateway ingress/egress while blocking unapproved VPCs"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                        = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-vpc-bpa-exclusion"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Reason"      = "Permits Public ALB and NAT Gateway ingress/egress while blocking unapproved VPCs"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                          = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_vpc_block_public_access_options.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_block_public_access_options" "this" {
+      [31m-[0m[0m aws_account_id              = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m aws_region                  = "ap-southeast-2" [90m-> null[0m[0m
+      [31m-[0m[0m id                          = "ap-southeast-2" [90m-> null[0m[0m
+      [31m-[0m[0m internet_gateway_block_mode = "block-bidirectional" [90m-> null[0m[0m
+    }
+
+[1m  # module.networking.aws_vpc_endpoint.s3[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_endpoint" "s3" {
+      [31m-[0m[0m arn                        = "arn:aws:ec2:ap-southeast-2:036033293082:vpc-endpoint/vpce-0c49214804567802d" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_blocks                = [
+          [31m-[0m[0m "3.5.164.0/22",
+          [31m-[0m[0m "16.12.74.0/24",
+          [31m-[0m[0m "3.5.168.0/23",
+          [31m-[0m[0m "52.95.128.0/21",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m dns_entry                  = [] [90m-> null[0m[0m
+      [31m-[0m[0m id                         = "vpce-0c49214804567802d" [90m-> null[0m[0m
+      [31m-[0m[0m ip_address_type            = "ipv4" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_ids      = [] [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                   = "036033293082" [90m-> null[0m[0m
+      [31m-[0m[0m policy                     = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action    = "*"
+                      [31m-[0m[0m Effect    = "Allow"
+                      [31m-[0m[0m Principal = "*"
+                      [31m-[0m[0m Resource  = "*"
+                    },
+                ]
+              [31m-[0m[0m Version   = "2008-10-17"
+            }
+        ) [90m-> null[0m[0m
+      [31m-[0m[0m prefix_list_id             = "pl-6ca54005" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_enabled        = false [90m-> null[0m[0m
+      [31m-[0m[0m requester_managed          = false [90m-> null[0m[0m
+      [31m-[0m[0m route_table_ids            = [
+          [31m-[0m[0m "rtb-00b4ffca032c65d1b",
+          [31m-[0m[0m "rtb-08e1fd5d2ac928c8f",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m security_group_ids         = [] [90m-> null[0m[0m
+      [31m-[0m[0m service_name               = "com.amazonaws.ap-southeast-2.s3" [90m-> null[0m[0m
+      [31m-[0m[0m service_region             = "ap-southeast-2" [90m-> null[0m[0m
+      [31m-[0m[0m state                      = "available" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_ids                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m tags                       = {
+          [31m-[0m[0m "Name"    = "rahbar-vpce-s3-gateway"
+          [31m-[0m[0m "Project" = "aws-architect-project"
+          [31m-[0m[0m "Task"    = "N1"
+          [31m-[0m[0m "Track"   = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                   = {
+          [31m-[0m[0m "Environment" = "lab"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "rahbar-vpce-s3-gateway"
+          [31m-[0m[0m "Project"     = "aws-architect-project"
+          [31m-[0m[0m "Task"        = "N1"
+          [31m-[0m[0m "Track"       = "track-2"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_endpoint_type          = "Gateway" [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                     = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+        [90m# (2 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m dns_options {
+          [31m-[0m[0m dns_record_ip_type                             = "service-defined" [90m-> null[0m[0m
+          [31m-[0m[0m private_dns_only_for_inbound_resolver_endpoint = false [90m-> null[0m[0m
+        }
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 43 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m app_route_table_id       = "rtb-00b4ffca032c65d1b" [90m-> null[0m[0m
+  [31m-[0m[0m app_subnet_ids           = [
+      [31m-[0m[0m "subnet-07aac19f59cd71f37",
+      [31m-[0m[0m "subnet-03c912d17a24e668c",
+      [31m-[0m[0m "subnet-0ed42c2be7a291f26",
+    ] [90m-> null[0m[0m
+  [31m-[0m[0m db_nacl_id               = "acl-09fb297c8ceddd174" [90m-> null[0m[0m
+  [31m-[0m[0m db_route_table_id        = "rtb-08e1fd5d2ac928c8f" [90m-> null[0m[0m
+  [31m-[0m[0m db_subnet_ids            = [
+      [31m-[0m[0m "subnet-04d5738a35e3d2514",
+      [31m-[0m[0m "subnet-01632cffbff342b3e",
+      [31m-[0m[0m "subnet-0d7f089fa796974d1",
+    ] [90m-> null[0m[0m
+  [31m-[0m[0m egress_only_igw_id       = "eigw-06d05b43689813c1d" [90m-> null[0m[0m
+  [31m-[0m[0m internet_gateway_id      = "igw-00a180384e4cb4e5f" [90m-> null[0m[0m
+  [31m-[0m[0m nat_gateway_id           = "nat-054480a3bb2a128c5" [90m-> null[0m[0m
+  [31m-[0m[0m nat_public_ip            = "13.210.160.189" [90m-> null[0m[0m
+  [31m-[0m[0m public_route_table_id    = "rtb-0586b770f66fea053" [90m-> null[0m[0m
+  [31m-[0m[0m public_subnet_ids        = [
+      [31m-[0m[0m "subnet-027e9f4810a9acf11",
+      [31m-[0m[0m "subnet-083ee87aadf02eecd",
+      [31m-[0m[0m "subnet-0ba17389ed1531d8f",
+    ] [90m-> null[0m[0m
+  [31m-[0m[0m s3_endpoint_id           = "vpce-0c49214804567802d" [90m-> null[0m[0m
+  [31m-[0m[0m security_group_ids       = {
+      [31m-[0m[0m alb = "sg-008e0293f4a9421f3"
+      [31m-[0m[0m app = "sg-0b8f1fc0a5c529100"
+      [31m-[0m[0m db  = "sg-0b539c32905248a74"
+    } [90m-> null[0m[0m
+  [31m-[0m[0m ssm_instance_profile_arn = "arn:aws:iam::036033293082:instance-profile/Rahbar-N5-BastionFree-SSM-Profile" [90m-> null[0m[0m
+  [31m-[0m[0m vpc_bpa_exclusion_id     = "vpcbpa-exclude-0e8c038fb7d255f2c" [90m-> null[0m[0m
+  [31m-[0m[0m vpc_cidr                 = "10.20.0.0/16" [90m-> null[0m[0m
+  [31m-[0m[0m vpc_flow_log_id          = "fl-0694d8e31efe3f4d1" [90m-> null[0m[0m
+  [31m-[0m[0m vpc_id                   = "vpc-0155b01cb79f28b39" [90m-> null[0m[0m
+  [31m-[0m[0m vpc_ipv6_cidr            = "2406:da1c:1431:eb00::/56" [90m-> null[0m[0m
+[0m[1mmodule.networking.aws_vpc_endpoint.s3: Destroying... [id=vpce-0c49214804567802d][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.db[2]: Destroying... [id=rtbassoc-0ab560e3632288458][0m[0m
+[0m[1mmodule.networking.aws_route.app_nat_egress: Destroying... [id=r-rtb-00b4ffca032c65d1b1080289494][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-06a6d2a98d26eaf34][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.app[2]: Destroying... [id=rtbassoc-00e751b747ad6792a][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.db[0]: Destroying... [id=rtbassoc-0a093031be040c48d][0m[0m
+[0m[1mmodule.networking.aws_route.public_ipv6_default: Destroying... [id=r-rtb-0586b770f66fea0532750132062][0m[0m
+[0m[1mmodule.networking.aws_route.app_ipv6_egress: Destroying... [id=r-rtb-00b4ffca032c65d1b2750132062][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.public[2]: Destroying... [id=rtbassoc-001861beba4ecdac0][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.app[2]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_iam_role_policy.flow_logs_policy: Destroying... [id=Rahbar-N4-VPC-FlowLogs-Role:Rahbar-N4-VPC-FlowLogs-Policy][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.db[2]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_route_table_association.public[1]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_route_table_association.app[0]: Destroying... [id=rtbassoc-0ae01aee7e3c5372c][0m[0m
+[0m[1mmodule.networking.aws_flow_log.this: Destroying... [id=fl-0694d8e31efe3f4d1][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.public[2]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_route_table_association.db[0]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-00305d6e86a299551][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.app[1]: Destroying... [id=rtbassoc-06daa50a6fd428ce7][0m[0m
+[0m[1mmodule.networking.aws_route.app_ipv6_egress: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_security_group.db: Destroying... [id=sg-0b539c32905248a74][0m[0m
+[0m[1mmodule.networking.aws_route.app_nat_egress: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_iam_instance_profile.ssm_ec2: Destroying... [id=Rahbar-N5-BastionFree-SSM-Profile][0m[0m
+[0m[1mmodule.networking.aws_flow_log.this: Destruction complete after 0s[0m
+[0m[1mmodule.networking.aws_network_acl.db: Destroying... [id=acl-09fb297c8ceddd174][0m[0m
+[0m[1mmodule.networking.aws_route.public_ipv6_default: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_route_table_association.db[1]: Destroying... [id=rtbassoc-0fa57040e646d5224][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.app[0]: Destruction complete after 0s[0m
+[0m[1mmodule.networking.aws_iam_role_policy_attachment.ssm_core: Destroying... [id=Rahbar-N5-BastionFree-SSM-Role-20261228115723408600000001][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.public[0]: Destruction complete after 0s[0m
+[0m[1mmodule.networking.aws_egress_only_internet_gateway.this: Destroying... [id=eigw-06d05b43689813c1d][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.app[1]: Destruction complete after 0s[0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Destroying... [id=nat-054480a3bb2a128c5][0m[0m
+[0m[1mmodule.networking.aws_iam_role_policy.flow_logs_policy: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_cloudwatch_log_group.vpc_flow_logs: Destroying... [id=/aws/vpc/rahbar-flow-logs][0m[0m
+[0m[1mmodule.networking.aws_egress_only_internet_gateway.this: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_route_table.public: Destroying... [id=rtb-0586b770f66fea053][0m[0m
+[0m[1mmodule.networking.aws_route_table_association.db[1]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_subnet.app[0]: Destroying... [id=subnet-07aac19f59cd71f37][0m[0m
+[0m[1mmodule.networking.aws_iam_role_policy_attachment.ssm_core: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_subnet.app[1]: Destroying... [id=subnet-03c912d17a24e668c][0m[0m
+[0m[1mmodule.networking.aws_security_group.db: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_subnet.app[2]: Destroying... [id=subnet-0ed42c2be7a291f26][0m[0m
+[0m[1mmodule.networking.aws_iam_instance_profile.ssm_ec2: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_iam_role.flow_logs_role: Destroying... [id=Rahbar-N4-VPC-FlowLogs-Role][0m[0m
+[0m[1mmodule.networking.aws_cloudwatch_log_group.vpc_flow_logs: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_security_group.app: Destroying... [id=sg-0b8f1fc0a5c529100][0m[0m
+[0m[1mmodule.networking.aws_subnet.app[0]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_iam_role.ssm_ec2: Destroying... [id=Rahbar-N5-BastionFree-SSM-Role][0m[0m
+[0m[1mmodule.networking.aws_subnet.app[1]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_subnet.app[2]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_route_table.public: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_iam_role.flow_logs_role: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_iam_role.ssm_ec2: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_security_group.app: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_security_group.alb: Destroying... [id=sg-008e0293f4a9421f3][0m[0m
+[0m[1mmodule.networking.aws_network_acl.db: Destruction complete after 3s[0m
+[0m[1mmodule.networking.aws_subnet.db[2]: Destroying... [id=subnet-0d7f089fa796974d1][0m[0m
+[0m[1mmodule.networking.aws_subnet.db[0]: Destroying... [id=subnet-04d5738a35e3d2514][0m[0m
+[0m[1mmodule.networking.aws_subnet.db[1]: Destroying... [id=subnet-01632cffbff342b3e][0m[0m
+[0m[1mmodule.networking.aws_security_group.alb: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_subnet.db[1]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_subnet.db[0]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_subnet.db[2]: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_vpc_endpoint.s3: Destruction complete after 6s[0m
+[0m[1mmodule.networking.aws_route_table.db: Destroying... [id=rtb-08e1fd5d2ac928c8f][0m[0m
+[0m[1mmodule.networking.aws_route_table.app: Destroying... [id=rtb-00b4ffca032c65d1b][0m[0m
+[0m[1mmodule.networking.aws_route_table.app: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_route_table.db: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 00m10s elapsed][0m[0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Still destroying... [id=nat-054480a3bb2a128c5, 00m10s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 00m21s elapsed][0m[0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Still destroying... [id=nat-054480a3bb2a128c5, 00m22s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 00m31s elapsed][0m[0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Still destroying... [id=nat-054480a3bb2a128c5, 00m32s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 00m41s elapsed][0m[0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Still destroying... [id=nat-054480a3bb2a128c5, 00m42s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 00m53s elapsed][0m[0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Still destroying... [id=nat-054480a3bb2a128c5, 00m53s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 01m03s elapsed][0m[0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Still destroying... [id=nat-054480a3bb2a128c5, 01m03s elapsed][0m[0m
+[0m[1mmodule.networking.aws_nat_gateway.this: Destruction complete after 1m5s[0m
+[0m[1mmodule.networking.aws_subnet.public[1]: Destroying... [id=subnet-083ee87aadf02eecd][0m[0m
+[0m[1mmodule.networking.aws_subnet.public[0]: Destroying... [id=subnet-027e9f4810a9acf11][0m[0m
+[0m[1mmodule.networking.aws_internet_gateway.this: Destroying... [id=igw-00a180384e4cb4e5f][0m[0m
+[0m[1mmodule.networking.aws_eip.nat: Destroying... [id=eipalloc-08a3ae7060e2e8e08][0m[0m
+[0m[1mmodule.networking.aws_subnet.public[2]: Destroying... [id=subnet-0ba17389ed1531d8f][0m[0m
+[0m[1mmodule.networking.aws_subnet.public[0]: Destruction complete after 2s[0m
+[0m[1mmodule.networking.aws_subnet.public[1]: Destruction complete after 2s[0m
+[0m[1mmodule.networking.aws_subnet.public[2]: Destruction complete after 2s[0m
+[0m[1mmodule.networking.aws_internet_gateway.this: Destruction complete after 2s[0m
+[0m[1mmodule.networking.aws_eip.nat: Destruction complete after 3s[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 01m13s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 01m23s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 01m34s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 01m44s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 01m54s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Still destroying... [id=vpcbpa-exclude-0e8c038fb7d255f2c, 02m06s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_exclusion.public_ingress_tier: Destruction complete after 2m15s[0m
+[0m[1mmodule.networking.aws_vpc.this: Destroying... [id=vpc-0155b01cb79f28b39][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Destroying... [id=ap-southeast-2][0m[0m
+[0m[1mmodule.networking.aws_vpc.this: Destruction complete after 1s[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 00m10s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 00m21s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 00m31s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 00m41s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 00m53s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 01m03s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 01m13s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 01m23s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 01m34s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 01m44s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 01m54s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 02m06s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Still destroying... [id=ap-southeast-2, 02m16s elapsed][0m[0m
+[0m[1mmodule.networking.aws_vpc_block_public_access_options.this: Destruction complete after 2m23s[0m
+[0m[1m[32m
+Destroy complete! Resources: 43 destroyed.[0m
+
+======================================================
+N8 & ENTIRE TRACK 2 COMPLETED & CLEANLY TORN DOWN!
+======================================================

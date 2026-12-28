@@ -1,0 +1,78 @@
+======================================================================
+Rahbar Logistics - Track 2 / Task N6 VPC Block Public Access Proof
+Account: 036033293082 | Region: ap-southeast-2 | VPC ID: vpc-0155b01cb79f28b39
+Timestamp: 2026-12-28T12:11:26Z
+======================================================================
+
+1. Account-Level VPC Block Public Access Status:
+{
+    "VpcBlockPublicAccessOptions": {
+        "AwsAccountId": "036033293082",
+        "AwsRegion": "ap-southeast-2",
+        "State": "update-complete",
+        "InternetGatewayBlockMode": "block-bidirectional",
+        "Reason": "Customer Action",
+        "LastUpdateTimestamp": "2026-12-28T12:05:48.064000+00:00",
+        "ManagedBy": "account",
+        "ExclusionsAllowed": "allowed"
+    }
+}
+
+2. VPC Block Public Access Exclusions:
+{
+    "VpcBlockPublicAccessExclusions": [
+        {
+            "ExclusionId": "vpcbpa-exclude-0e8c038fb7d255f2c",
+            "InternetGatewayExclusionMode": "allow-bidirectional",
+            "ResourceArn": "arn:aws:ec2:ap-southeast-2:036033293082:vpc/vpc-0155b01cb79f28b39",
+            "State": "create-complete",
+            "Reason": "Customer Action",
+            "CreationTimestamp": "2026-12-28T12:06:09.550000+00:00",
+            "LastUpdateTimestamp": "2026-12-28T12:08:13.902000+00:00",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "aws-architect-project"
+                },
+                {
+                    "Key": "Task",
+                    "Value": "N1"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "lab"
+                },
+                {
+                    "Key": "Reason",
+                    "Value": "Permits Public ALB and NAT Gateway ingress/egress while blocking unapproved VPCs"
+                },
+                {
+                    "Key": "Track",
+                    "Value": "track-2"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "rahbar-vpc-bpa-exclusion"
+                }
+            ]
+        }
+    ]
+}
+
+3. Verification That Zero Private App / Isolated DB Subnets Map Public IPs:
+----------------------------------------------------------------------
+|                           DescribeSubnets                          |
++----------------------+------------------------------+--------------+
+|  MapPublicIpOnLaunch |            Name              |    Tier      |
++----------------------+------------------------------+--------------+
+|  False               |  rahbar-app-ap-southeast-2b  |  private-app |
+|  False               |  rahbar-db-ap-southeast-2a   |  isolated-db |
+|  False               |  rahbar-db-ap-southeast-2b   |  isolated-db |
+|  False               |  rahbar-app-ap-southeast-2a  |  private-app |
+|  False               |  rahbar-app-ap-southeast-2c  |  private-app |
+|  False               |  rahbar-db-ap-southeast-2c   |  isolated-db |
++----------------------+------------------------------+--------------+

@@ -1,0 +1,35 @@
+======================================================================
+Rahbar Logistics - Track 2 / Task N3 NAT Gateway Egress Verification
+Account: 036033293082 | Region: ap-southeast-2 | NAT ID: nat-054480a3bb2a128c5
+Timestamp: 2026-12-28T11:00:18Z
+======================================================================
+
+1. NAT Gateway State & Public Elastic IP:
+-------------------------------------------
+|           DescribeNatGateways           |
++------------+----------------------------+
+|  NatId     |  nat-054480a3bb2a128c5     |
+|  PrivateIp |  10.20.0.158               |
+|  PublicIp  |  13.210.160.189            |
+|  State     |  available                 |
+|  SubnetId  |  subnet-027e9f4810a9acf11  |
++------------+----------------------------+
+
+2. Private App Route Table (rtb-00b4ffca032c65d1b) — Must Have 0.0.0.0/0 -> NAT Gateway:
+-----------------------------------------------------
+|                DescribeRouteTables                |
++---------------+---------+-------------------------+
+|  Destination  |  State  |         Target          |
++---------------+---------+-------------------------+
+|  10.20.0.0/16 |  active |  local                  |
+|  0.0.0.0/0    |  active |  nat-054480a3bb2a128c5  |
++---------------+---------+-------------------------+
+
+3. Isolated DB Route Table (rtb-08e1fd5d2ac928c8f) — Must Have ZERO Internet/NAT Routes:
+--------------------------------------
+|         DescribeRouteTables        |
++--------------+----------+----------+
+|  Destination |  State   | Target   |
++--------------+----------+----------+
+|  10.20.0.0/16|  active  |  local   |
++--------------+----------+----------+

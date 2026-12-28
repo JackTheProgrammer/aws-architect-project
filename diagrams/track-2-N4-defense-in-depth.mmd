@@ -1,0 +1,8 @@
+flowchart LR
+    INET(("Internet")) -->|"80/443"| ALB["SG: rahbar-sg-alb"]
+    ALB -->|"8080 (SG Ref)"| APP["SG: rahbar-sg-app
+(10.20.10-12.0/24)"]
+    APP -->|"5432 (SG + NACL)"| DB["NACL + SG: rahbar-sg-db
+(10.20.20-22.0/24)"]
+    VPC["All VPC ENIs"] -.->|"Flow Logs (ALL)"| CW["CloudWatch Logs
+/aws/vpc/rahbar-flow-logs"]
