@@ -1,0 +1,51 @@
+--- /mnt/d/DevOps-Projects/aws-architect-project/evidence/track-1/I7/policy-before-broad.json	2026-12-28 10:04:38.624138000 +0500
++++ /mnt/d/DevOps-Projects/aws-architect-project/evidence/track-1/I7/policy-after-shrunk.json	2026-12-28 10:04:43.167066900 +0500
+@@ -1,14 +1,36 @@
+ {
+-  "Version": "2012-10-17",
+-  "Statement": [
+-    {
+-      "Sid": "OverlyBroadAccessBeforeReview",
+-      "Effect": "Allow",
+-      "Action": [
+-        "s3:*",
+-        "ec2:*"
+-      ],
+-      "Resource": "*"
+-    }
+-  ]
++    "Statement": [
++        {
++            "Action": [
++                "ec2:DescribeInstances"
++            ],
++            "Effect": "Allow",
++            "Resource": "*",
++            "Sid": "AllowDescribeInstancesOnly"
++        },
++        {
++            "Action": [
++                "s3:ListBucket"
++            ],
++            "Condition": {
++                "StringLike": {
++                    "s3:prefix": [
++                        "reports/*"
++                    ]
++                }
++            },
++            "Effect": "Allow",
++            "Resource": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2",
++            "Sid": "AllowListReportsPrefixOnly"
++        },
++        {
++            "Action": [
++                "s3:GetObject"
++            ],
++            "Effect": "Allow",
++            "Resource": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/reports/*",
++            "Sid": "AllowReadReportsObjectsOnly"
++        }
++    ],
++    "Version": "2012-10-17"
+ }

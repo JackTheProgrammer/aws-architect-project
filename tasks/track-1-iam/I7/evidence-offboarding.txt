@@ -1,0 +1,56 @@
+======================================================================
+Rahbar Logistics - Task I7 Offboarding & Workload Continuity Proof
+Account: 036033293082 | Timestamp: 2026-12-28T05:05:00Z
+======================================================================
+
+1. Contractor User Status & Tags (rahbar-contractor-01):
+------------------------------------------------
+|                 ListUserTags                 |
++----------------------------------------------+
+||                    Tags                    ||
+|+-----------------+--------------------------+|
+||       Key       |          Value           ||
+|+-----------------+--------------------------+|
+||  Status         |  Offboarded              ||
+||  OffboardedDate |  2026-12-28              ||
+||  Role           |  Rahbar-Contractor-Role  ||
+||  Owner          |  Fawad                   ||
+||  Project        |  bootcamp                ||
+||  Env            |  lab                     ||
+||  ManagedBy      |  Terraform               ||
+|+-----------------+--------------------------+|
+
+2. Contractor Role Trust Policy (Explicitly Revoked):
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "OffboardedContractorRevoked",
+            "Effect": "Deny",
+            "Principal": {
+                "AWS": "*"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
+3. Workload Roles Continuity Check (Must Remain Active & Untouched):
+------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                   ListRoles                                                                  |
++-----------------------------------------------------------------------+----------------------------+-----------------------------------------+
+|                                  Arn                                  |        CreateDate          |                RoleName                 |
++-----------------------------------------------------------------------+----------------------------+-----------------------------------------+
+|  arn:aws:iam::036033293082:role/Rahbar-I3-nightly-reconciliation-Role |  2026-12-26T20:55:50+00:00 |  Rahbar-I3-nightly-reconciliation-Role  |
+|  arn:aws:iam::036033293082:role/Rahbar-I3-notes-api-Role              |  2026-12-26T20:55:50+00:00 |  Rahbar-I3-notes-api-Role               |
+|  arn:aws:iam::036033293082:role/Rahbar-I3-tasks-api-Role              |  2026-12-26T20:55:50+00:00 |  Rahbar-I3-tasks-api-Role               |
++-----------------------------------------------------------------------+----------------------------+-----------------------------------------+
+
+4. Verify Workload Role S3 Read Access Still Works:
+-----------------------------------------------------------------------------------------------
+|                                   SimulatePrincipalPolicy                                   |
++----------+----------------------------------------------------------------------------------+
+|  Action  |  s3:GetObject                                                                    |
+|  Decision|  allowed                                                                         |
+|  Resource|  arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/photos/test.jpg   |
++----------+----------------------------------------------------------------------------------+

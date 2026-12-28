@@ -1,0 +1,13 @@
+=============================================================================================================
+Rahbar Logistics - Track 1 / Task I8 Live Access Incidents (Broken vs. Fixed Verification)
+Account: 036033293082 | Region: ap-southeast-2 | Timestamp: 2026-12-28T05:33:24Z
+=============================================================================================================
+Incident 1 (Missing iam:PassRole)         | Broken: implicitDeny -> Fixed: allowed
+Incident 2 (Missing s3:ListBucket ARN)    | Broken: implicitDeny -> Fixed: allowed
+Incident 3 (Global IAM Region Lockout)    | Broken: explicitDeny -> Fixed: allowed
+Incident 4 (Missing kms:Decrypt for S3)   | Broken: implicitDeny -> Fixed: allowed
+Incident 5 (Wrong Service Trust Principal)| Broken: amazonaws.com -> Fixed: lambda.amazonaws.com
+Incident 6 (Missing sts:ExternalId Guard) | Broken: none -> Fixed: rahbar-vendor-9941
+=============================================================================================================
+ALL 6 ACCESS INCIDENTS DIAGNOSED, FIXED IN TERRAFORM, AND VERIFIED!
+=============================================================================================================

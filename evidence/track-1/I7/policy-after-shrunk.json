@@ -1,0 +1,36 @@
+{
+    "Statement": [
+        {
+            "Action": [
+                "ec2:DescribeInstances"
+            ],
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": "AllowDescribeInstancesOnly"
+        },
+        {
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Condition": {
+                "StringLike": {
+                    "s3:prefix": [
+                        "reports/*"
+                    ]
+                }
+            },
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2",
+            "Sid": "AllowListReportsPrefixOnly"
+        },
+        {
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/reports/*",
+            "Sid": "AllowReadReportsObjectsOnly"
+        }
+    ],
+    "Version": "2012-10-17"
+}

@@ -1,0 +1,243 @@
+======================================================
+RAHBAR I7 — OFFBOARDING & ACCESS REVIEW IMPLEMENTATION
+======================================================
+Account: 036033293082 | Region: ap-southeast-2
+
+1. Deploying shrunk least-privilege IAM policy...
+[0m[1mInitializing the backend...[0m
+
+[0m[1mInitializing modules...[0m
+- access_review in ../../modules/access-review
+
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/aws versions matching "~> 5.0"...
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.access_review.aws_iam_policy.shrunk_reporting_policy[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_policy" "shrunk_reporting_policy" {
+      [32m+[0m[0m arn              = (known after apply)
+      [32m+[0m[0m attachment_count = (known after apply)
+      [32m+[0m[0m description      = "Least-privilege policy shrunk from broad s3:* and ec2:* down to observed CloudTrail usage."
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m name             = "Rahbar-I7-Shrunk-Reporting-LeastPrivilege"
+      [32m+[0m[0m name_prefix      = (known after apply)
+      [32m+[0m[0m path             = "/"
+      [32m+[0m[0m policy           = jsonencode(
+            {
+              [32m+[0m[0m Statement = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action   = [
+                          [32m+[0m[0m "ec2:DescribeInstances",
+                        ]
+                      [32m+[0m[0m Effect   = "Allow"
+                      [32m+[0m[0m Resource = "*"
+                      [32m+[0m[0m Sid      = "AllowDescribeInstancesOnly"
+                    },
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action    = [
+                          [32m+[0m[0m "s3:ListBucket",
+                        ]
+                      [32m+[0m[0m Condition = {
+                          [32m+[0m[0m StringLike = {
+                              [32m+[0m[0m "s3:prefix" = [
+                                  [32m+[0m[0m "reports/*",
+                                ]
+                            }
+                        }
+                      [32m+[0m[0m Effect    = "Allow"
+                      [32m+[0m[0m Resource  = "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2"
+                      [32m+[0m[0m Sid       = "AllowListReportsPrefixOnly"
+                    },
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action   = [
+                          [32m+[0m[0m "s3:GetObject",
+                        ]
+                      [32m+[0m[0m Effect   = "Allow"
+                      [32m+[0m[0m Resource = "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/reports/*"
+                      [32m+[0m[0m Sid      = "AllowReadReportsObjectsOnly"
+                    },
+                ]
+              [32m+[0m[0m Version   = "2012-10-17"
+            }
+        )
+      [32m+[0m[0m policy_id        = (known after apply)
+      [32m+[0m[0m tags             = {
+          [32m+[0m[0m "Project" = "aws-architect-project"
+          [32m+[0m[0m "Task"    = "I7"
+          [32m+[0m[0m "Track"   = "track-1"
+        }
+      [32m+[0m[0m tags_all         = {
+          [32m+[0m[0m "Environment" = "lab"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Project"     = "aws-architect-project"
+          [32m+[0m[0m "Task"        = "I7"
+          [32m+[0m[0m "Track"       = "track-1"
+        }
+    }
+
+[1mPlan:[0m [0m1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  [32m+[0m[0m shrunk_policy_arn = (known after apply)
+[0m[1mmodule.access_review.aws_iam_policy.shrunk_reporting_policy: Creating...[0m[0m
+[0m[1mmodule.access_review.aws_iam_policy.shrunk_reporting_policy: Creation complete after 3s [id=arn:aws:iam::036033293082:policy/Rahbar-I7-Shrunk-Reporting-LeastPrivilege][0m
+[0m[1m[32m
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mshrunk_policy_arn = "arn:aws:iam::036033293082:policy/Rahbar-I7-Shrunk-Reporting-LeastPrivilege"
+2. Generating Before vs. After Policy Diff...
+--- /mnt/d/DevOps-Projects/aws-architect-project/evidence/track-1/I7/policy-before-broad.json	2026-12-28 10:04:38.624138000 +0500
++++ /mnt/d/DevOps-Projects/aws-architect-project/evidence/track-1/I7/policy-after-shrunk.json	2026-12-28 10:04:43.167066900 +0500
+@@ -1,14 +1,36 @@
+ {
+-  "Version": "2012-10-17",
+-  "Statement": [
+-    {
+-      "Sid": "OverlyBroadAccessBeforeReview",
+-      "Effect": "Allow",
+-      "Action": [
+-        "s3:*",
+-        "ec2:*"
+-      ],
+-      "Resource": "*"
+-    }
+-  ]
++    "Statement": [
++        {
++            "Action": [
++                "ec2:DescribeInstances"
++            ],
++            "Effect": "Allow",
++            "Resource": "*",
++            "Sid": "AllowDescribeInstancesOnly"
++        },
++        {
++            "Action": [
++                "s3:ListBucket"
++            ],
++            "Condition": {
++                "StringLike": {
++                    "s3:prefix": [
++                        "reports/*"
++                    ]
++                }
++            },
++            "Effect": "Allow",
++            "Resource": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2",
++            "Sid": "AllowListReportsPrefixOnly"
++        },
++        {
++            "Action": [
++                "s3:GetObject"
++            ],
++            "Effect": "Allow",
++            "Resource": "arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/reports/*",
++            "Sid": "AllowReadReportsObjectsOnly"
++        }
++    ],
++    "Version": "2012-10-17"
+ }
+
+3. Generating IAM Credential Report...
+Credential Report saved to /mnt/d/DevOps-Projects/aws-architect-project/evidence/track-1/I7/iam-credential-report.csv
+user,arn,user_creation_time,password_enabled,password_last_used,password_last_changed,password_next_rotation,mfa_active,access_key_1_active,access_key_1_last_rotated,access_key_1_last_used_date,access_key_1_last_used_region,access_key_1_last_used_service,access_key_2_active,access_key_2_last_rotated,access_key_2_last_used_date,access_key_2_last_used_region,access_key_2_last_used_service,cert_1_active,cert_1_last_rotated,cert_2_active,cert_2_last_rotated
+<root_account>,arn:aws:iam::036033293082:root,2026-10-08T04:45:19Z,false,no_information,N/A,not_supported,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+devops-admin,arn:aws:iam::036033293082:user/devops-admin,2026-12-10T17:46:58Z,false,N/A,N/A,N/A,true,true,2026-12-10T17:48:57Z,2026-12-28T04:20:00Z,ap-southeast-2,sts,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-auditor-01,arn:aws:iam::036033293082:user/rahbar-auditor-01,2026-12-23T14:03:40Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-auditor-02,arn:aws:iam::036033293082:user/rahbar-auditor-02,2026-12-23T14:03:40Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-contractor-01,arn:aws:iam::036033293082:user/rahbar-contractor-01,2026-12-23T14:03:40Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-cto-01,arn:aws:iam::036033293082:user/rahbar-cto-01,2026-12-23T14:03:40Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-dev-01,arn:aws:iam::036033293082:user/rahbar-dev-01,2026-12-23T14:03:41Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-dev-02,arn:aws:iam::036033293082:user/rahbar-dev-02,2026-12-23T14:03:40Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-dev-03,arn:aws:iam::036033293082:user/rahbar-dev-03,2026-12-23T14:03:40Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-dev-04,arn:aws:iam::036033293082:user/rahbar-dev-04,2026-12-23T14:03:40Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+rahbar-finance-01,arn:aws:iam::036033293082:user/rahbar-finance-01,2026-12-23T14:03:40Z,false,N/A,N/A,N/A,false,false,N/A,N/A,N/A,N/A,false,N/A,N/A,N/A,N/A,false,N/A,false,N/A
+4. Executing Safe Offboarding for rahbar-contractor-01...
+No console login profile active on rahbar-contractor-01.
+Revoked AssumeRole trust on Rahbar-Contractor-Role.
+======================================================================
+Rahbar Logistics - Task I7 Offboarding & Workload Continuity Proof
+Account: 036033293082 | Timestamp: 2026-12-28T05:05:00Z
+======================================================================
+
+1. Contractor User Status & Tags (rahbar-contractor-01):
+------------------------------------------------
+|                 ListUserTags                 |
++----------------------------------------------+
+||                    Tags                    ||
+|+-----------------+--------------------------+|
+||       Key       |          Value           ||
+|+-----------------+--------------------------+|
+||  Status         |  Offboarded              ||
+||  OffboardedDate |  2026-12-28              ||
+||  Role           |  Rahbar-Contractor-Role  ||
+||  Owner          |  Fawad                   ||
+||  Project        |  bootcamp                ||
+||  Env            |  lab                     ||
+||  ManagedBy      |  Terraform               ||
+|+-----------------+--------------------------+|
+
+2. Contractor Role Trust Policy (Explicitly Revoked):
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "OffboardedContractorRevoked",
+            "Effect": "Deny",
+            "Principal": {
+                "AWS": "*"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
+3. Workload Roles Continuity Check (Must Remain Active & Untouched):
+------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                   ListRoles                                                                  |
++-----------------------------------------------------------------------+----------------------------+-----------------------------------------+
+|                                  Arn                                  |        CreateDate          |                RoleName                 |
++-----------------------------------------------------------------------+----------------------------+-----------------------------------------+
+|  arn:aws:iam::036033293082:role/Rahbar-I3-nightly-reconciliation-Role |  2026-12-26T20:55:50+00:00 |  Rahbar-I3-nightly-reconciliation-Role  |
+|  arn:aws:iam::036033293082:role/Rahbar-I3-notes-api-Role              |  2026-12-26T20:55:50+00:00 |  Rahbar-I3-notes-api-Role               |
+|  arn:aws:iam::036033293082:role/Rahbar-I3-tasks-api-Role              |  2026-12-26T20:55:50+00:00 |  Rahbar-I3-tasks-api-Role               |
++-----------------------------------------------------------------------+----------------------------+-----------------------------------------+
+
+4. Verify Workload Role S3 Read Access Still Works:
+-----------------------------------------------------------------------------------------------
+|                                   SimulatePrincipalPolicy                                   |
++----------+----------------------------------------------------------------------------------+
+|  Action  |  s3:GetObject                                                                    |
+|  Decision|  allowed                                                                         |
+|  Resource|  arn:aws:s3:::rahbar-workload-data-036033293082-ap-southeast-2/photos/test.jpg   |
++----------+----------------------------------------------------------------------------------+
+
+======================================================
+I7 ONE-SHOT WORKFLOW COMPLETED SUCCESSFULLY!
+======================================================

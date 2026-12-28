@@ -1,0 +1,7 @@
+flowchart TD
+    AUDIT["1. Generate IAM Credential Report"] --> SHRINK["2. Shrink Wildcard Policy (s3:*, ec2:*)
+to Scoped Least-Privilege"]
+    SHRINK --> REVOKE["3. Offboard rahbar-contractor-01
+(Delete Keys/Login + Deny AssumeRole)"]
+    REVOKE --> VERIFY["4. Verify Workload Continuity
+(Rahbar-I3-*-Role Still Active)"]

@@ -1,0 +1,7 @@
+flowchart LR
+    I1["Inc 1: RunInstances"] --> F1["Add iam:PassRole (PassedToService=ec2)"]
+    I2["Inc 2: S3 List"] --> F2["Add s3:ListBucket on Bucket ARN"]
+    I3["Inc 3: Region Lock"] --> F3["Exempt Global IAM/STS via NotAction"]
+    I4["Inc 4: KMS S3 Read"] --> F4["Add kms:Decrypt (ViaService=s3)"]
+    I5["Inc 5: Lambda Role"] --> F5["Fix Trust Principal to amazonaws.com"]
+    I6["Inc 6: Partner Trust"] --> F6["Enforce sts:ExternalId Condition"]
