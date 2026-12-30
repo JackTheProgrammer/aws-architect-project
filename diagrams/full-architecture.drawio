@@ -1,0 +1,331 @@
+<mxfile host="app.diagrams.net" modified="2026-12-30T21:30:00.000Z" agent="Rahbar AWS Architect Console" version="24.7.17" type="device">
+  <diagram id="page-overview" name="Overview">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="ov-0" />
+        <mxCell id="ov-1" parent="ov-0" />
+
+        <!-- Title Banner -->
+        <mxCell id="ov-title" value="&lt;b&gt;Rahbar Logistics — Complete AWS Architecture (Overview)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;Account: 036033293082  |  Region: ap-southeast-2 (Sydney)  |  VPC: vpc-0155b01cb79f28b39 (10.20.0.0/16 &amp;amp; 2406:da1c:1431:eb00::/56)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=15;fontColor=#0f172a;align=left;spacingLeft=18;" vertex="1" parent="ov-1">
+          <mxGeometry x="40" y="24" width="1520" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- External / Internet -->
+        <mxCell id="ov-inet" value="&lt;b&gt;Internet &amp;amp; Users&lt;/b&gt;&lt;br&gt;HTTPS / HTTP (443, 80)&lt;br&gt;Zero SSH (22)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontColor=#0c4a6e;fontSize=12;" vertex="1" parent="ov-1">
+          <mxGeometry x="40" y="340" width="160" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Account Boundary -->
+        <mxCell id="ov-acct" value="&lt;b&gt;AWS Account 036033293082 — Region: ap-southeast-2&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=13;fontColor=#0f172a;" vertex="1" parent="ov-1">
+          <mxGeometry x="250" y="120" width="1310" height="720" as="geometry" />
+        </mxCell>
+
+        <!-- SCP Guardrail -->
+        <mxCell id="ov-scp" value="&lt;b&gt;Upstream AWS Free Plan SCP (p-1ok9f07m)&lt;/b&gt;  —  Restricts iam:CreateGroup, access-analyzer:*, legacy billing:GetBillingData  |  Permits iam:CreateRole, ec2:*, s3:* (adapted via Roles + ce:GetCostForecast)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;fontSize=11;align=center;" vertex="1" parent="ov-acct">
+          <mxGeometry x="30" y="42" width="1250" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Track 1 IAM Box -->
+        <mxCell id="ov-t1" value="&lt;b&gt;Track 1 — IAM &amp;amp; Access Control (I1–I8)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontSize=12;fontColor=#1e3a8a;" vertex="1" parent="ov-acct">
+          <mxGeometry x="30" y="100" width="400" height="390" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ov-t1-i2" value="&lt;b&gt;I2 — Workforce RBAC&lt;/b&gt;&lt;br&gt;9 IAM Users → 5 Scoped Roles&lt;br&gt;Zero direct user policies&lt;br&gt;&lt;font color=&quot;#b45309&quot;&gt;120/120 revised matrix PASS&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontSize=11;fontColor=#0f172a;" vertex="1" parent="ov-t1">
+          <mxGeometry x="24" y="42" width="352" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-t1-i5" value="&lt;b&gt;I5 — ABAC Squad Isolation&lt;/b&gt;&lt;br&gt;PrincipalTag/Squad == ResourceTag/Squad&lt;br&gt;Tag tamper blocked via explicitDeny (8/8 PASS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontSize=11;fontColor=#0f172a;" vertex="1" parent="ov-t1">
+          <mxGeometry x="24" y="130" width="352" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-t1-i3" value="&lt;b&gt;I3 — Workload Identity Profiles&lt;/b&gt;&lt;br&gt;notes-api · tasks-api · nightly-reconciliation&lt;br&gt;EC2 Instance Profiles (30/30 S3 sim PASS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontSize=11;fontColor=#0f172a;" vertex="1" parent="ov-t1">
+          <mxGeometry x="24" y="214" width="352" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-t1-i78" value="&lt;b&gt;I7 Offboarding &amp;amp; I8 Incident Fixes&lt;/b&gt;&lt;br&gt;Contractor revoked (Deny AssumeRole)&lt;br&gt;Policy shrunk · 6/6 IAM incidents fixed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;fontColor=#064e3b;" vertex="1" parent="ov-t1">
+          <mxGeometry x="24" y="298" width="352" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- S3 Workload Bucket -->
+        <mxCell id="ov-s3" value="&lt;b&gt;Private S3 Workload Data Bucket&lt;/b&gt;&lt;br&gt;rahbar-workload-data-036033293082-ap-southeast-2&lt;br&gt;Public Access Blocked · AES256 · Versioned&lt;br&gt;Prefixes: photos/  |  pod/  |  reports/" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=1.5;fontSize=11;fontColor=#064e3b;" vertex="1" parent="ov-acct">
+          <mxGeometry x="30" y="518" width="400" height="106" as="geometry" />
+        </mxCell>
+
+        <!-- Account BPA -->
+        <mxCell id="ov-bpa" value="&lt;b&gt;N6 — Account VPC Block Public Access&lt;/b&gt;&lt;br&gt;block-bidirectional (default deny all unapproved VPCs)&lt;br&gt;Exclusion: allow-bidirectional → rahbar-vpc-main" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;" vertex="1" parent="ov-acct">
+          <mxGeometry x="30" y="642" width="400" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Track 2 VPC Box -->
+        <mxCell id="ov-vpc" value="&lt;b&gt;Track 2 — rahbar-vpc-main (vpc-0155b01cb79f28b39)  |  10.20.0.0/16  |  2406:da1c:1431:eb00::/56&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#4f46e5;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontSize=12;fontColor=#312e81;" vertex="1" parent="ov-acct">
+          <mxGeometry x="470" y="100" width="810" height="470" as="geometry" />
+        </mxCell>
+
+        <!-- Gateways strip -->
+        <mxCell id="ov-igw" value="&lt;b&gt;IGW (N1)&lt;/b&gt;&lt;br&gt;igw-00a180384e4cb4e5f" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=10;fontColor=#0c4a6e;" vertex="1" parent="ov-vpc">
+          <mxGeometry x="24" y="42" width="180" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-nat" value="&lt;b&gt;NAT Gateway (N3)&lt;/b&gt;&lt;br&gt;nat-054480a3bb2a128c5 · 13.210.160.189" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=10;fontColor=#0c4a6e;" vertex="1" parent="ov-vpc">
+          <mxGeometry x="220" y="42" width="210" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-eigw" value="&lt;b&gt;Egress-Only IGW (N8)&lt;/b&gt;&lt;br&gt;eigw-06d05b43689813c1d (IPv6)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontSize=10;fontColor=#312e81;" vertex="1" parent="ov-vpc">
+          <mxGeometry x="446" y="42" width="175" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-vpce" value="&lt;b&gt;S3 Gateway VPCE (N5)&lt;/b&gt;&lt;br&gt;vpce-0c49214804567802d · pl-6ca54005" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=10;fontColor=#14532d;" vertex="1" parent="ov-vpc">
+          <mxGeometry x="636" y="42" width="150" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- Tier bands -->
+        <mxCell id="ov-pub" value="&lt;b&gt;Public Tier (3 AZs: a / b / c)&lt;/b&gt; — 10.20.0.0/24 · 10.20.1.0/24 · 10.20.2.0/24&lt;br&gt;Route: 0.0.0.0/0 → IGW  |  SG: rahbar-sg-alb (80, 443)  |  &lt;i&gt;Planned: ALB&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="ov-vpc">
+          <mxGeometry x="24" y="110" width="762" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-app" value="&lt;b&gt;Private App Tier (3 AZs: a / b / c)&lt;/b&gt; — 10.20.10.0/24 · 10.20.11.0/24 · 10.20.12.0/24&lt;br&gt;Routes: 0.0.0.0/0 → NAT · ::/0 → EIGW · pl-6ca54005 → S3 VPCE  |  SG: rahbar-sg-app (:8080 from sg-alb)&lt;br&gt;SSM Session Manager (zero SSH 22)  |  &lt;i&gt;Planned Track 3: EC2 ASG (notes-api, tasks-api, reconciliation)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontSize=11;fontColor=#1e1b4b;" vertex="1" parent="ov-vpc">
+          <mxGeometry x="24" y="218" width="762" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-db" value="&lt;b&gt;Isolated DB Tier (3 AZs: a / b / c)&lt;/b&gt; — 10.20.20.0/24 · 10.20.21.0/24 · 10.20.22.0/24&lt;br&gt;Routes: local + S3 VPCE only (NO internet / NO NAT / NO EIGW)  |  SG: rahbar-sg-db (:5432 from sg-app)&lt;br&gt;Stateless NACL acl-09fb297c8ceddd174 (allows 10.20.8.0/21 only)  |  &lt;i&gt;Planned Track 3: Multi-AZ RDS&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontColor=#14532d;" vertex="1" parent="ov-vpc">
+          <mxGeometry x="24" y="348" width="762" height="98" as="geometry" />
+        </mxCell>
+
+        <!-- Flow Logs & Planned Track 3 -->
+        <mxCell id="ov-flow" value="&lt;b&gt;VPC Flow Logs (N4)&lt;/b&gt;&lt;br&gt;fl-0694d8e31efe3f4d1 · ACTIVE (ALL)&lt;br&gt;CloudWatch: /aws/vpc/rahbar-flow-logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontSize=11;fontColor=#0f172a;" vertex="1" parent="ov-acct">
+          <mxGeometry x="470" y="596" width="380" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-t3" value="&lt;b&gt;Planned Track 3 — Compute &amp;amp; DR Scaffolds&lt;/b&gt;&lt;br&gt;Modules: compute · autoscaling · load-balancing · storage · backup&lt;br&gt;Environments: dev · staging · prod · disaster-recovery&lt;br&gt;(Empty .tf placeholders — not yet deployed)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#f8fafc;strokeColor=#64748b;fontSize=11;fontColor=#475569;" vertex="1" parent="ov-acct">
+          <mxGeometry x="870" y="596" width="410" height="106" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="ov-e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284c7;strokeWidth=2;endArrow=block;" edge="1" parent="ov-1" source="ov-inet" target="ov-igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284c7;strokeWidth=1.5;endArrow=block;" edge="1" parent="ov-vpc" source="ov-pub" target="ov-app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#15803d;strokeWidth=1.5;endArrow=block;" edge="1" parent="ov-vpc" source="ov-app" target="ov-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-e4" value="AssumeRole" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563eb;strokeWidth=1.5;endArrow=block;fontSize=10;" edge="1" parent="ov-acct" source="ov-t1-i3" target="ov-s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-e5" value="Private S3 Backbone (VPCE)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=1.5;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="ov-acct" source="ov-vpce" target="ov-s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ov-e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=1.5;dashed=1;endArrow=block;" edge="1" parent="ov-acct" source="ov-vpc" target="ov-flow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-iam" name="IAM">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="iam-0" />
+        <mxCell id="iam-1" parent="iam-0" />
+
+        <!-- Title -->
+        <mxCell id="iam-title" value="&lt;b&gt;Track 1 — IAM Access Model, Workload Identity, ABAC &amp;amp; Incident Fixes&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;Account: 036033293082  |  Zero direct user policies  |  Roles adapted around SCP p-1ok9f07m  |  Human &amp;amp; workload identities strictly separated&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=15;fontColor=#0f172a;align=left;spacingLeft=18;" vertex="1" parent="iam-1">
+          <mxGeometry x="40" y="24" width="1520" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Human Personas Column -->
+        <mxCell id="iam-grp-users" value="&lt;b&gt;I2 — 9 Workforce IAM Users (Zero Direct Policies)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=12;fontColor=#1e3a8a;" vertex="1" parent="iam-1">
+          <mxGeometry x="40" y="120" width="330" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-u1" value="&lt;b&gt;rahbar-cto-01&lt;/b&gt; (1 user)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontSize=11;" vertex="1" parent="iam-grp-users">
+          <mxGeometry x="25" y="45" width="280" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-u2" value="&lt;b&gt;rahbar-dev-01..04&lt;/b&gt; (4 users)&lt;br&gt;Tags: Squad=tracking / pickups" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontSize=11;" vertex="1" parent="iam-grp-users">
+          <mxGeometry x="25" y="112" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-u3" value="&lt;b&gt;rahbar-contractor-01&lt;/b&gt; (1 user)&lt;br&gt;&lt;font color=&quot;#b91c1c&quot;&gt;&lt;b&gt;Status: Offboarded (2026-12-28)&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontSize=11;" vertex="1" parent="iam-grp-users">
+          <mxGeometry x="25" y="185" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-u4" value="&lt;b&gt;rahbar-finance-01&lt;/b&gt; (1 user)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontSize=11;" vertex="1" parent="iam-grp-users">
+          <mxGeometry x="25" y="258" width="280" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-u5" value="&lt;b&gt;rahbar-auditor-01..02&lt;/b&gt; (2 users)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontSize=11;" vertex="1" parent="iam-grp-users">
+          <mxGeometry x="25" y="325" width="280" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Persona Roles Column -->
+        <mxCell id="iam-grp-roles" value="&lt;b&gt;I2 — 5 Assumed Persona Roles (sts:AssumeRole)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=12;fontColor=#0f172a;" vertex="1" parent="iam-1">
+          <mxGeometry x="430" y="120" width="380" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-r1" value="&lt;b&gt;Rahbar-CTO-Role&lt;/b&gt;&lt;br&gt;AdministratorAccess + Billing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="iam-grp-roles">
+          <mxGeometry x="25" y="45" width="330" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-r2" value="&lt;b&gt;Rahbar-Developer-Role&lt;/b&gt;&lt;br&gt;EC2 dev/staging · explicitDeny on prod" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="iam-grp-roles">
+          <mxGeometry x="25" y="112" width="330" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-r3" value="&lt;b&gt;Rahbar-Contractor-Role (I7 Revoked)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b91c1c&quot;&gt;Trust Policy: Deny sts:AssumeRole (AWS: *)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;fontSize=11;" vertex="1" parent="iam-grp-roles">
+          <mxGeometry x="25" y="185" width="330" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-r4" value="&lt;b&gt;Rahbar-Finance-Role&lt;/b&gt;&lt;br&gt;Cost Explorer / Budgets read (ce:GetCostForecast)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="iam-grp-roles">
+          <mxGeometry x="25" y="258" width="330" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-r5" value="&lt;b&gt;Rahbar-Auditor-Role&lt;/b&gt;&lt;br&gt;SecurityAudit + S3 config read (no GetObject)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4f46e5;fontSize=11;" vertex="1" parent="iam-grp-roles">
+          <mxGeometry x="25" y="325" width="330" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows users -> roles -->
+        <mxCell id="iam-eu1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3b82f6;strokeWidth=1.5;endArrow=block;" edge="1" parent="iam-1" source="iam-u1" target="iam-r1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="iam-eu2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3b82f6;strokeWidth=1.5;endArrow=block;" edge="1" parent="iam-1" source="iam-u2" target="iam-r2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="iam-eu3" value="Revoked" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;strokeWidth=1.5;dashed=1;endArrow=cross;fontSize=10;fontColor=#b91c1c;" edge="1" parent="iam-1" source="iam-u3" target="iam-r3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="iam-eu4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3b82f6;strokeWidth=1.5;endArrow=block;" edge="1" parent="iam-1" source="iam-u4" target="iam-r4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="iam-eu5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3b82f6;strokeWidth=1.5;endArrow=block;" edge="1" parent="iam-1" source="iam-u5" target="iam-r5"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Workload Identities Column (I3) -->
+        <mxCell id="iam-grp-wk" value="&lt;b&gt;I3 — Workload Identities (EC2 Instance Profiles · IMDSv2)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=12;fontColor=#064e3b;" vertex="1" parent="iam-1">
+          <mxGeometry x="870" y="120" width="690" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-w1" value="&lt;b&gt;Rahbar-I3-notes-api-Role&lt;/b&gt;&lt;br&gt;Instance Profile: notes-api&lt;br&gt;Read / Write / List: photos/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;fontSize=11;" vertex="1" parent="iam-grp-wk">
+          <mxGeometry x="25" y="55" width="280" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-w2" value="&lt;b&gt;Rahbar-I3-tasks-api-Role&lt;/b&gt;&lt;br&gt;Instance Profile: tasks-api&lt;br&gt;Read / Write / List: pod/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;fontSize=11;" vertex="1" parent="iam-grp-wk">
+          <mxGeometry x="25" y="164" width="280" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-w3" value="&lt;b&gt;Rahbar-I3-nightly-reconciliation-Role&lt;/b&gt;&lt;br&gt;Instance Profile: reconciliation&lt;br&gt;Read: photos/, pod/  |  Write: reports/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;fontSize=11;" vertex="1" parent="iam-grp-wk">
+          <mxGeometry x="25" y="273" width="280" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-s3" value="&lt;b&gt;Private S3 Bucket&lt;/b&gt;&lt;br&gt;rahbar-workload-data-&lt;br&gt;036033293082-ap-southeast-2&lt;br&gt;&lt;br&gt;• photos/&lt;br&gt;• pod/&lt;br&gt;• reports/&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#065f46&quot;&gt;AES256 · Versioned&lt;br&gt;Public Access Blocked&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#d1fae5;strokeColor=#047857;strokeWidth=2;fontSize=11;fontColor=#064e3b;" vertex="1" parent="iam-grp-wk">
+          <mxGeometry x="420" y="95" width="240" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="iam-ew1" value="photos/*" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=1.5;endArrow=block;fontSize=10;" edge="1" parent="iam-grp-wk" source="iam-w1" target="iam-s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="iam-ew2" value="pod/*" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=1.5;endArrow=block;fontSize=10;" edge="1" parent="iam-grp-wk" source="iam-w2" target="iam-s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="iam-ew3" value="R: photos/ pod/ · W: reports/" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=1.5;endArrow=block;fontSize=10;" edge="1" parent="iam-grp-wk" source="iam-w3" target="iam-s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Bottom Strip: I5 ABAC, I7 Policy Shrink, I8 Incidents, Deviations -->
+        <mxCell id="iam-i5" value="&lt;b&gt;I5 — ABAC Squad Isolation (8/8 PASS)&lt;/b&gt;&lt;br&gt;Rule: ${aws:PrincipalTag/Squad} == ${aws:ResourceTag/Squad}&lt;br&gt;• tracking dev → tracking EC2: &lt;b&gt;allowed&lt;/b&gt;&lt;br&gt;• tracking dev → pickups EC2: &lt;b&gt;implicitDeny&lt;/b&gt;&lt;br&gt;• iam:TagUser / ec2:CreateTags: &lt;b&gt;explicitDeny&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="iam-1">
+          <mxGeometry x="40" y="560" width="480" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-i7" value="&lt;b&gt;I7 — Least-Privilege Policy Shrink&lt;/b&gt;&lt;br&gt;Before: Allow s3:*, ec2:* on *&lt;br&gt;After:&lt;br&gt;• ec2:DescribeInstances only&lt;br&gt;• s3:ListBucket (prefix reports/*) + s3:GetObject (reports/*)&lt;br&gt;Workload roles verified uninterrupted." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="iam-1">
+          <mxGeometry x="550" y="560" width="480" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-i8" value="&lt;b&gt;I8 — 6 Live IAM Incident Fixes (6/6 Verified)&lt;/b&gt;&lt;br&gt;1. Missing iam:PassRole → allowed&lt;br&gt;2. Missing s3:ListBucket ARN → allowed&lt;br&gt;3. Global IAM Region Lockout → allowed&lt;br&gt;4. Missing kms:Decrypt → allowed&lt;br&gt;5. Trust Principal: amazonaws.com → lambda.amazonaws.com&lt;br&gt;6. Missing sts:ExternalId → rahbar-vendor-9941" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="iam-1">
+          <mxGeometry x="1060" y="560" width="500" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Honest Deviation Footer -->
+        <mxCell id="iam-dev" value="&lt;b&gt;Documented Lab Deviations &amp;amp; Pending Checks:&lt;/b&gt;  I2 original billing:GetBillingData blocked by SCP p-1ok9f07m (substituted ce:GetCostForecast; 120/120 applies to revised matrix)  |  I2 per-user MFA &amp;amp; IAM Identity Center not deployed in lab  |  I1 root AccountMFAEnabled: 0 noted  |  I3 live EC2 IMDSv2 runtime checks pending Track 3 compute attachment." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;fontSize=11;align=center;" vertex="1" parent="iam-1">
+          <mxGeometry x="40" y="730" width="1520" height="54" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-vpc" name="VPC">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="vpc-0" />
+        <mxCell id="vpc-1" parent="vpc-0" />
+
+        <!-- Title -->
+        <mxCell id="vpc-title" value="&lt;b&gt;Track 2 — 3-AZ Dual-Stack VPC Architecture &amp;amp; Defense-in-Depth (N1–N8)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;rahbar-vpc-main (vpc-0155b01cb79f28b39)  |  IPv4: 10.20.0.0/16  |  IPv6: 2406:da1c:1431:eb00::/56  |  Zero SSH Port 22 Rules&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=15;fontColor=#0f172a;align=left;spacingLeft=18;" vertex="1" parent="vpc-1">
+          <mxGeometry x="40" y="24" width="1520" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Perimeter Gateways Row -->
+        <mxCell id="vpc-bpa" value="&lt;b&gt;N6 — VPC Block Public Access&lt;/b&gt;&lt;br&gt;Account: block-bidirectional&lt;br&gt;Exclusion: allow-bidirectional (main VPC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;" vertex="1" parent="vpc-1">
+          <mxGeometry x="40" y="110" width="310" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-igw" value="&lt;b&gt;Internet Gateway (N1)&lt;/b&gt;&lt;br&gt;igw-00a180384e4cb4e5f&lt;br&gt;Attached to main VPC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="vpc-1">
+          <mxGeometry x="380" y="110" width="260" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-nat" value="&lt;b&gt;NAT Gateway (N3)&lt;/b&gt;&lt;br&gt;nat-054480a3bb2a128c5 · EIP 13.210.160.189&lt;br&gt;Private IP 10.20.0.158 (public AZ-a)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="vpc-1">
+          <mxGeometry x="670" y="110" width="300" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-eigw" value="&lt;b&gt;Egress-Only IGW (N8)&lt;/b&gt;&lt;br&gt;eigw-06d05b43689813c1d&lt;br&gt;Free outbound IPv6 (::/0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontSize=11;fontColor=#312e81;" vertex="1" parent="vpc-1">
+          <mxGeometry x="1000" y="110" width="260" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-vpce" value="&lt;b&gt;S3 Gateway Endpoint (N5)&lt;/b&gt;&lt;br&gt;vpce-0c49214804567802d&lt;br&gt;Prefix List: pl-6ca54005 (free)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;" vertex="1" parent="vpc-1">
+          <mxGeometry x="1290" y="110" width="270" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- 3-AZ Subnet Grid Container -->
+        <mxCell id="vpc-grid" value="&lt;b&gt;9 Subnets Across 3 Availability Zones (251 available IPv4 addresses per /24 subnet)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontSize=12;fontColor=#0f172a;" vertex="1" parent="vpc-1">
+          <mxGeometry x="40" y="196" width="1120" height="430" as="geometry" />
+        </mxCell>
+
+        <!-- AZ Column Headers -->
+        <mxCell id="vpc-az-a" value="&lt;b&gt;ap-southeast-2a&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#0f172a;fontColor=#ffffff;fontSize=12;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="210" y="40" width="280" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-az-b" value="&lt;b&gt;ap-southeast-2b&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#0f172a;fontColor=#ffffff;fontSize=12;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="510" y="40" width="280" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-az-c" value="&lt;b&gt;ap-southeast-2c&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#0f172a;fontColor=#ffffff;fontSize=12;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="810" y="40" width="280" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Tier Labels -->
+        <mxCell id="vpc-lbl-pub" value="&lt;b&gt;Public Tier&lt;/b&gt;&lt;br&gt;rtb-0586b770f66fea053&lt;br&gt;0.0.0.0/0 → IGW&lt;br&gt;Public IP on launch: True" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#7dd3fc;fontSize=10;fontColor=#0c4a6e;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="20" y="92" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-lbl-app" value="&lt;b&gt;Private App Tier&lt;/b&gt;&lt;br&gt;rtb-00b4ffca032c65d1b&lt;br&gt;0.0.0.0/0 → NAT · ::/0 → EIGW&lt;br&gt;pl-6ca54005 → S3 VPCE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#a5b4fc;fontSize=10;fontColor=#1e1b4b;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="20" y="202" width="175" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-lbl-db" value="&lt;b&gt;Isolated DB Tier&lt;/b&gt;&lt;br&gt;rtb-08e1fd5d2ac928c8f&lt;br&gt;local + S3 VPCE ONLY&lt;br&gt;NACL acl-09fb297c8ceddd174" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontSize=10;fontColor=#14532d;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="20" y="316" width="175" height="94" as="geometry" />
+        </mxCell>
+
+        <!-- 9 Subnet Cells -->
+        <mxCell id="vpc-p-a" value="&lt;b&gt;10.20.0.0/24&lt;/b&gt;&lt;br&gt;rahbar-public-ap-southeast-2a&lt;br&gt;NAT Gateway Host" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="210" y="92" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-p-b" value="&lt;b&gt;10.20.1.0/24&lt;/b&gt;&lt;br&gt;rahbar-public-ap-southeast-2b&lt;br&gt;Public ALB Tier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="510" y="92" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-p-c" value="&lt;b&gt;10.20.2.0/24&lt;/b&gt;&lt;br&gt;rahbar-public-ap-southeast-2c&lt;br&gt;Public ALB Tier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="810" y="92" width="280" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vpc-a-a" value="&lt;b&gt;10.20.10.0/24&lt;/b&gt;&lt;br&gt;rahbar-app-ap-southeast-2a&lt;br&gt;Private IP = False · SSM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontSize=11;fontColor=#1e1b4b;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="210" y="202" width="280" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-a-b" value="&lt;b&gt;10.20.11.0/24&lt;/b&gt;&lt;br&gt;rahbar-app-ap-southeast-2b&lt;br&gt;Private IP = False · SSM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontSize=11;fontColor=#1e1b4b;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="510" y="202" width="280" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-a-c" value="&lt;b&gt;10.20.12.0/24&lt;/b&gt;&lt;br&gt;rahbar-app-ap-southeast-2c&lt;br&gt;Private IP = False · SSM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontSize=11;fontColor=#1e1b4b;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="810" y="202" width="280" height="94" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vpc-d-a" value="&lt;b&gt;10.20.20.0/24&lt;/b&gt;&lt;br&gt;rahbar-db-ap-southeast-2a&lt;br&gt;Isolated (NO internet route)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontColor=#14532d;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="210" y="316" width="280" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-d-b" value="&lt;b&gt;10.20.21.0/24&lt;/b&gt;&lt;br&gt;rahbar-db-ap-southeast-2b&lt;br&gt;Isolated (NO internet route)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontColor=#14532d;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="510" y="316" width="280" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-d-c" value="&lt;b&gt;10.20.22.0/24&lt;/b&gt;&lt;br&gt;rahbar-db-ap-southeast-2c&lt;br&gt;Isolated (NO internet route)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontColor=#14532d;" vertex="1" parent="vpc-grid">
+          <mxGeometry x="810" y="316" width="280" height="94" as="geometry" />
+        </mxCell>
+
+        <!-- Right Sidebar: Chained Security Groups (N4) -->
+        <mxCell id="vpc-sg-box" value="&lt;b&gt;N4 — Chained Security Groups&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=12;fontColor=#0f172a;" vertex="1" parent="vpc-1">
+          <mxGeometry x="1190" y="196" width="370" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-sg1" value="&lt;b&gt;rahbar-sg-alb&lt;/b&gt; (sg-008e0293f4a9421f3)&lt;br&gt;Ingress: TCP 80 &amp;amp; 443 from 0.0.0.0/0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;" vertex="1" parent="vpc-sg-box">
+          <mxGeometry x="25" y="48" width="320" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-sg2" value="&lt;b&gt;rahbar-sg-app&lt;/b&gt; (sg-0b8f1fc0a5c529100)&lt;br&gt;Ingress: TCP 8080 from sg-alb ONLY&lt;br&gt;Zero SSH (port 22) rules" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontSize=11;" vertex="1" parent="vpc-sg-box">
+          <mxGeometry x="25" y="156" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-sg3" value="&lt;b&gt;rahbar-sg-db&lt;/b&gt; (sg-0b539c32905248a74)&lt;br&gt;Ingress: TCP 5432 from sg-app ONLY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;" vertex="1" parent="vpc-sg-box">
+          <mxGeometry x="25" y="272" width="320" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-ssm" value="&lt;b&gt;SSM Session Manager (N5)&lt;/b&gt;&lt;br&gt;AmazonSSMManagedInstanceCore (zero bastion)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontSize=10;" vertex="1" parent="vpc-sg-box">
+          <mxGeometry x="25" y="362" width="320" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vpc-esg1" value=":8080" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#4338ca;strokeWidth=2;endArrow=block;fontSize=10;" edge="1" parent="vpc-sg-box" source="vpc-sg1" target="vpc-sg2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="vpc-esg2" value=":5432" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#15803d;strokeWidth=2;endArrow=block;fontSize=10;" edge="1" parent="vpc-sg-box" source="vpc-sg2" target="vpc-sg3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Bottom Row: NACL & Flow Logs -->
+        <mxCell id="vpc-nacl" value="&lt;b&gt;N4 — Stateless Isolated DB NACL (acl-09fb297c8ceddd174)&lt;/b&gt;&lt;br&gt;Ingress Rule 100: ALLOW TCP 5432 from 10.20.8.0/21   |   Ingress Rule 110: ALLOW TCP 1024-65535 from 10.20.8.0/21   |   Rule 200: DENY ALL 0.0.0.0/0&lt;br&gt;Egress Rule 100: ALLOW TCP 1024-65535 to 10.20.8.0/21   |   Egress Rule 200: DENY ALL 0.0.0.0/0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;" vertex="1" parent="vpc-1">
+          <mxGeometry x="40" y="654" width="1120" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc-flow" value="&lt;b&gt;N4 — VPC Flow Logs&lt;/b&gt;&lt;br&gt;ID: fl-0694d8e31efe3f4d1&lt;br&gt;Status: &lt;b&gt;ACTIVE&lt;/b&gt; (ALL traffic)&lt;br&gt;/aws/vpc/rahbar-flow-logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontSize=11;fontColor=#0f172a;" vertex="1" parent="vpc-1">
+          <mxGeometry x="1190" y="654" width="370" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

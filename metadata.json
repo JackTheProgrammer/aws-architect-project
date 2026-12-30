@@ -1,0 +1,5 @@
+{
+  "name": "Rahbar AWS Architect Console",
+  "description": "Interactive architecture explorer, IAM verification workbench, VPC topology inspector, and Terraform artifact viewer for Rahbar Logistics (aws-architect-project).",
+  "requestFramePermissions": []
+}
