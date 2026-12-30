@@ -1,0 +1,2 @@
+module.compute.aws_ebs_encryption_by_default.this
+module.compute.aws_ec2_instance_metadata_defaults.this

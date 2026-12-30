@@ -1,0 +1,20 @@
+======================================================================
+Rahbar Logistics - Track 3 / Task C3 PostgreSQL gp3 EBS Volume Proof
+Account: 036033293082 | Region: ap-southeast-2 | Volume ID: vol-0e2c42f300c2b9dd6
+Timestamp: 2026-12-30T05:44:11Z
+======================================================================
+
+1. Dedicated PostgreSQL EBS Volume Specs (Type, IOPS, Throughput, Encryption):
+-------------------------------------------------------------------------------------------------------
+|                                           DescribeVolumes                                           |
++---------------+-------------------------------------------------------------------------------------+
+|  AZ           |  ap-southeast-2a                                                                    |
+|  Encrypted    |  True                                                                               |
+|  IOPS         |  3000                                                                               |
+|  KmsKeyId     |  arn:aws:kms:ap-southeast-2:036033293082:key/f3d29760-6adc-4826-bf32-513a2cc5a65f   |
+|  SizeGiB      |  50                                                                                 |
+|  State        |  available                                                                          |
+|  ThroughputMBs|  250                                                                                |
+|  Type         |  gp3                                                                                |
+|  VolumeId     |  vol-0e2c42f300c2b9dd6                                                              |
++---------------+-------------------------------------------------------------------------------------+

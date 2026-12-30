@@ -1,0 +1,25 @@
+======================================================================
+Rahbar Logistics - Track 3 / Task C1 Compute Hardening Baseline Proof
+Account: 036033293082 | Region: ap-southeast-2
+Timestamp: 2026-12-29T04:14:55Z
+======================================================================
+
+1. Default EBS Encryption Status:
+{
+    "EbsEncryptionByDefault": true
+}
+
+2. Default EBS KMS Key:
+{
+    "KmsKeyId": "alias/aws/ebs"
+}
+
+3. Account-Level EC2 IMDSv2 Metadata Defaults:
+{
+    "AccountLevel": {
+        "HttpTokens": "required",
+        "HttpPutResponseHopLimit": 1,
+        "HttpEndpoint": "enabled",
+        "ManagedBy": "account"
+    }
+}

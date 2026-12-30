@@ -1,0 +1,14 @@
+module.compute.data.aws_ami.al2023_ami
+module.compute.data.aws_availability_zones.available
+module.compute.aws_backup_plan.daily_dr
+module.compute.aws_backup_selection.postgres_selection
+module.compute.aws_backup_vault.dr
+module.compute.aws_backup_vault.primary
+module.compute.aws_ebs_encryption_by_default.this
+module.compute.aws_ebs_volume.postgres_data
+module.compute.aws_ec2_instance_metadata_defaults.this
+module.compute.aws_iam_role.backup_role
+module.compute.aws_iam_role_policy_attachment.backup_policy
+module.compute.aws_iam_role_policy_attachment.restore_policy
+module.compute.aws_launch_template.app
+module.compute.aws_rbin_rule.ebs_snapshots

@@ -1,0 +1,3 @@
+flowchart LR
+    EC2["Any New EC2 Launch"] --> IMDS["IMDSv2 Enforced\n(http_tokens=required, hop=1)"]
+    EC2 --> EBS["EBS Volume Created"] --> KMS["Encrypted at Rest\n(Default Regional KMS Key)"]

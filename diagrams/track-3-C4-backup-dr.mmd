@@ -1,0 +1,4 @@
+flowchart LR
+    EBS["PostgreSQL gp3 Volume\n(Tag: Workload=postgresql-primary)"] -->|"Daily 02:00 UTC"| PV["Primary Backup Vault\n(ap-southeast-2)"]
+    PV -->|"Automated Cross-Region Copy"| DRV["DR Backup Vault\n(ap-southeast-1)"]
+    SNAP["Deleted EBS Snapshots"] -->|"7-Day Soft Delete Guardrail"| RBIN["AWS Recycle Bin\n(EBS_SNAPSHOT)"]

@@ -1,0 +1,118 @@
+======================================================
+RAHBAR C7 — ZERO-DOWNTIME ROLLING UPDATES (ASG REFRESH)
+======================================================
+Account: 036033293082 | Region: ap-southeast-2
+
+1. Applying ASG Rolling Instance Refresh Policy...
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+[0m[1mmodule.compute.data.aws_vpc.default: Reading...[0m[0m
+[0m[1mmodule.compute.data.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mmodule.compute.aws_backup_vault.dr: Refreshing state... [id=rahbar-dr-secondary-vault][0m
+[0m[1mmodule.compute.aws_rbin_rule.ebs_snapshots: Refreshing state... [id=pwxfIOxSBi7][0m
+[0m[1mmodule.compute.aws_ebs_encryption_by_default.this: Refreshing state... [id=terraform-20261229041436539900000001][0m
+[0m[1mmodule.compute.aws_backup_vault.primary: Refreshing state... [id=rahbar-primary-backup-vault][0m
+[0m[1mmodule.compute.aws_iam_role.backup_role: Refreshing state... [id=Rahbar-C4-AWSBackup-Service-Role][0m
+[0m[1mmodule.compute.data.aws_ami.al2023_ami: Reading...[0m[0m
+[0m[1mmodule.compute.aws_ec2_instance_metadata_defaults.this: Refreshing state... [id=036033293082][0m
+[0m[1mmodule.compute.data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2][0m
+[0m[1mmodule.compute.aws_ebs_volume.postgres_data: Refreshing state... [id=vol-0e2c42f300c2b9dd6][0m
+[0m[1mmodule.compute.aws_backup_plan.daily_dr: Refreshing state... [id=afc2a54a-912e-43dd-a442-f644e91799ca][0m
+[0m[1mmodule.compute.data.aws_ami.al2023_ami: Read complete after 2s [id=ami-0c4276ccfad786f09][0m
+[0m[1mmodule.compute.aws_launch_template.app: Refreshing state... [id=lt-0de912a497fbe7122][0m
+[0m[1mmodule.compute.aws_iam_role_policy_attachment.backup_policy: Refreshing state... [id=Rahbar-C4-AWSBackup-Service-Role-20261230182730373300000002][0m
+[0m[1mmodule.compute.aws_iam_role_policy_attachment.restore_policy: Refreshing state... [id=Rahbar-C4-AWSBackup-Service-Role-20261230182730059700000001][0m
+[0m[1mmodule.compute.aws_backup_selection.postgres_selection: Refreshing state... [id=c8298c37-7ea6-4b1c-9f31-4117c3bdd86f][0m
+[0m[1mmodule.compute.data.aws_vpc.default: Read complete after 2s [id=vpc-092af976df257288d][0m
+[0m[1mmodule.compute.data.aws_subnets.default: Reading...[0m[0m
+[0m[1mmodule.compute.data.aws_subnets.default: Read complete after 0s [id=ap-southeast-2][0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Refreshing state... [id=rahbar-app-asg][0m
+[0m[1mmodule.compute.aws_autoscaling_schedule.morning_peak: Refreshing state... [id=rahbar-morning-dispatch-scale-up][0m
+[0m[1mmodule.compute.aws_autoscaling_policy.cpu_target: Refreshing state... [id=rahbar-cpu-70-target-tracking][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [33m~[0m update in-place[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.compute.aws_autoscaling_group.app[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_autoscaling_group" "app" {
+        id                               = "rahbar-app-asg"
+        name                             = "rahbar-app-asg"
+        [90m# (31 unchanged attributes hidden)[0m[0m
+
+      [32m+[0m[0m instance_refresh {
+          [32m+[0m[0m strategy = "Rolling"
+          [32m+[0m[0m triggers = [
+              [32m+[0m[0m "tag",
+            ]
+
+          [32m+[0m[0m preferences {
+              [32m+[0m[0m auto_rollback                = true
+              [32m+[0m[0m instance_warmup              = "60"
+              [32m+[0m[0m max_healthy_percentage       = 100
+              [32m+[0m[0m min_healthy_percentage       = 90
+              [32m+[0m[0m scale_in_protected_instances = "Ignore"
+              [32m+[0m[0m skip_matching                = false
+              [32m+[0m[0m standby_instances            = "Ignore"
+            }
+        }
+
+        [90m# (5 unchanged blocks hidden)[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 1 to change, 0 to destroy.
+[0m[1mmodule.compute.aws_autoscaling_group.app: Modifying... [id=rahbar-app-asg][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Modifications complete after 2s [id=rahbar-app-asg][0m
+[0m[1m[32m
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0masg_name = "rahbar-app-asg"
+backup_plan_id = "afc2a54a-912e-43dd-a442-f644e91799ca"
+cpu_scaling_policy_arn = "arn:aws:autoscaling:ap-southeast-2:036033293082:scalingPolicy:c2940470-4908-46ad-9430-3d6e1af342b6:autoScalingGroupName/rahbar-app-asg:policyName/rahbar-cpu-70-target-tracking"
+dr_vault_arn = "arn:aws:backup:ap-southeast-2:036033293082:backup-vault:rahbar-dr-secondary-vault"
+ebs_encryption_by_default = true
+golden_ami_id = "ami-0c4276ccfad786f09"
+imds_v2_default_tokens = "required"
+launch_template_id = "lt-0de912a497fbe7122"
+launch_template_latest_version = 1
+postgres_volume_id = "vol-0e2c42f300c2b9dd6"
+rbin_rule_id = "pwxfIOxSBi7"
+======================================================================
+Rahbar Logistics - Track 3 / Task C7 Rolling Instance Refresh Proof
+Account: 036033293082 | Region: ap-southeast-2 | ASG: rahbar-app-asg
+Timestamp: 2026-12-30T20:10:16Z
+======================================================================
+
+1. ASG Instance Refresh & Auto-Rollback Configuration:
+{
+    "ASG": "rahbar-app-asg",
+    "LaunchTemplate": {
+        "LaunchTemplateId": "lt-0de912a497fbe7122",
+        "LaunchTemplateName": "rahbar-app-lt-20261230053937265800000001",
+        "Version": "$Latest"
+    },
+    "HealthCheckGracePeriod": 120
+}
+
+2. Terraform State Inspection of instance_refresh Preferences:
+    instance_refresh {
+        strategy = "Rolling"
+        triggers = [
+            "tag",
+        ]
+
+        preferences {
+            auto_rollback                = true
+            checkpoint_delay             = [90mnull[0m[0m
+            instance_warmup              = "60"
+            max_healthy_percentage       = 100
+            min_healthy_percentage       = 90
+            scale_in_protected_instances = "Ignore"
+
+======================================================
+C7 ONE-SHOT WORKFLOW COMPLETED SUCCESSFULLY!
+======================================================

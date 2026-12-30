@@ -1,0 +1,34 @@
+======================================================================
+Rahbar Logistics - Track 3 / Task C4 Backup, DR & Recycle Bin Proof
+Account: 036033293082 | Primary: ap-southeast-2 | DR: ap-southeast-1
+Plan ID: afc2a54a-912e-43dd-a442-f644e91799ca | RBin Rule: pwxfIOxSBi7
+Timestamp: 2026-12-30T19:21:08Z
+======================================================================
+
+1. AWS Backup Plan & Cross-Region Copy Configuration:
+{
+    "Name": "rahbar-daily-postgres-dr-plan",
+    "Rule": "daily-snapshot-and-dr-copy",
+    "Schedule": "cron(0 2 * * ? *)",
+    "PrimaryVault": "rahbar-primary-backup-vault",
+    "DRCopyTarget": "arn:aws:backup:ap-southeast-2:036033293082:backup-vault:rahbar-dr-secondary-vault",
+    "RetentionDays": 7
+}
+
+2. DR Backup Vault Verification in ap-southeast-2:
+--------------------------------------------------------------------------------------------------------
+|                                          DescribeBackupVault                                         |
++---------------+--------------------------------------------------------------------------------------+
+|  Arn          |  arn:aws:backup:ap-southeast-2:036033293082:backup-vault:rahbar-dr-secondary-vault   |
+|  EncryptionKey|  arn:aws:kms:ap-southeast-2:036033293082:key/1c8338d7-3230-4696-b93f-f52feeb8e0ae    |
+|  VaultName    |  rahbar-dr-secondary-vault                                                           |
++---------------+--------------------------------------------------------------------------------------+
+
+3. EBS Recycle Bin Retention Rule (pwxfIOxSBi7):
+---------------------------------------------------------------
+|                           GetRule                           |
++-------------+----------------+-----------------+------------+
+| Identifier  | ResourceType   |  RetentionDays  |  Status    |
++-------------+----------------+-----------------+------------+
+|  pwxfIOxSBi7|  EBS_SNAPSHOT  |  7              |  available |
++-------------+----------------+-----------------+------------+

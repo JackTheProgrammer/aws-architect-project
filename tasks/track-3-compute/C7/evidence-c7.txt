@@ -1,0 +1,31 @@
+======================================================================
+Rahbar Logistics - Track 3 / Task C7 Rolling Instance Refresh Proof
+Account: 036033293082 | Region: ap-southeast-2 | ASG: rahbar-app-asg
+Timestamp: 2026-12-30T20:10:16Z
+======================================================================
+
+1. ASG Instance Refresh & Auto-Rollback Configuration:
+{
+    "ASG": "rahbar-app-asg",
+    "LaunchTemplate": {
+        "LaunchTemplateId": "lt-0de912a497fbe7122",
+        "LaunchTemplateName": "rahbar-app-lt-20261230053937265800000001",
+        "Version": "$Latest"
+    },
+    "HealthCheckGracePeriod": 120
+}
+
+2. Terraform State Inspection of instance_refresh Preferences:
+    instance_refresh {
+        strategy = "Rolling"
+        triggers = [
+            "tag",
+        ]
+
+        preferences {
+            auto_rollback                = true
+            checkpoint_delay             = [90mnull[0m[0m
+            instance_warmup              = "60"
+            max_healthy_percentage       = 100
+            min_healthy_percentage       = 90
+            scale_in_protected_instances = "Ignore"

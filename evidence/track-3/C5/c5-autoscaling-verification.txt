@@ -1,0 +1,51 @@
+======================================================================
+Rahbar Logistics - Track 3 / Task C5 Auto Scaling & Spot Mix Proof
+Account: 036033293082 | Region: ap-southeast-2 | ASG: rahbar-app-asg
+Timestamp: 2026-12-30T19:53:57Z
+======================================================================
+
+1. ASG Mixed Instances Policy & Spot Allocation Strategy:
+{
+    "Name": "rahbar-app-asg",
+    "Min": 0,
+    "Max": 4,
+    "Desired": 0,
+    "HealthCheck": "EC2",
+    "MixedPolicy": {
+        "OnDemandAllocationStrategy": "prioritized",
+        "OnDemandBaseCapacity": 1,
+        "OnDemandPercentageAboveBaseCapacity": 25,
+        "SpotAllocationStrategy": "price-capacity-optimized"
+    },
+    "Overrides": [
+        {
+            "InstanceType": "t3.micro",
+            "WeightedCapacity": "1"
+        },
+        {
+            "InstanceType": "t3a.micro",
+            "WeightedCapacity": "1"
+        }
+    ]
+}
+
+2. Target Tracking Scaling Policies:
+--------------------------------------------------
+|                DescribePolicies                |
++--------------+---------------------------------+
+|  Metric      |  ASGAverageCPUUtilization       |
+|  PolicyName  |  rahbar-cpu-70-target-tracking  |
+|  TargetValue |  70.0                           |
+|  Type        |  TargetTrackingScaling          |
++--------------+---------------------------------+
+
+3. Scheduled Scaling Actions:
+----------------------------------------------------
+|             DescribeScheduledActions             |
++-------------+------------------------------------+
+|  Desired    |  0                                 |
+|  Max        |  4                                 |
+|  Min        |  0                                 |
+|  Name       |  rahbar-morning-dispatch-scale-up  |
+|  Recurrence |  0 1 * * MON-FRI                   |
++-------------+------------------------------------+

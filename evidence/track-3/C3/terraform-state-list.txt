@@ -1,0 +1,6 @@
+module.compute.data.aws_ami.al2023_ami
+module.compute.data.aws_availability_zones.available
+module.compute.aws_ebs_encryption_by_default.this
+module.compute.aws_ebs_volume.postgres_data
+module.compute.aws_ec2_instance_metadata_defaults.this
+module.compute.aws_launch_template.app

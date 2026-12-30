@@ -1,0 +1,2 @@
+ebs_encryption_by_default = true
+imds_v2_default_tokens = "required"

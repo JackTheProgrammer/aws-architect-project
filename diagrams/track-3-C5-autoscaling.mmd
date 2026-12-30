@@ -1,0 +1,6 @@
+flowchart TB
+    ASG["Auto Scaling Group\n(rahbar-app-asg | Multi-AZ)"]
+    ASG -->|"Base: 1 Instance (100% On-Demand)"| OD["On-Demand Baseline\n(Guaranteed Availability)"]
+    ASG -->|"Above Base: 75% Spot / 25% OD"| SPOT["Spot Pool (t3.micro, t3a.micro)\n(price-capacity-optimized)"]
+    TT["Target Tracking (CPU 70%)"] --> ASG
+    SCHED["Scheduled Action (Weekday Peak)"] --> ASG

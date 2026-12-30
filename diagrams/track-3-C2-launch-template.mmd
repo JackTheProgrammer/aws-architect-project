@@ -1,0 +1,4 @@
+flowchart LR
+    SSM["SSM Parameter Store\n(Latest AL2023 Golden AMI)"] --> LT["EC2 Launch Template\n(t3.micro | IMDSv2 | 20GB gp3 Encrypted)"]
+    IAM["Instance Profile\n(Rahbar-I3-notes-api-Profile)"] --> LT
+    UD["User Data Bootstrap\n(HTTP :8080 /health)"] --> LT

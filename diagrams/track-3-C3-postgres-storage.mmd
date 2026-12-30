@@ -1,0 +1,3 @@
+flowchart LR
+    PG["PostgreSQL Node\n(r6i.large Prod / t3.micro Lab)"] -->|"EBS-Optimized Attachment"| VOL["Dedicated gp3 Volume\n(50 GiB | 3,000 IOPS | 250 MB/s | KMS Encrypted)"]
+    VOL -.->|"Outperforms gp2 & saves ~70% vs io2"| COST["Cost-Optimized Predictable IOPS"]

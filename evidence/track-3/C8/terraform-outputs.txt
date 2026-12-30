@@ -1,0 +1,14 @@
+alb_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:036033293082:loadbalancer/app/rahbar-app-alb/110ace24cc4175ce"
+alb_dns_name = "rahbar-app-alb-1158749853.ap-southeast-2.elb.amazonaws.com"
+asg_name = "rahbar-app-asg"
+backup_plan_id = "afc2a54a-912e-43dd-a442-f644e91799ca"
+cpu_scaling_policy_arn = "arn:aws:autoscaling:ap-southeast-2:036033293082:scalingPolicy:c2940470-4908-46ad-9430-3d6e1af342b6:autoScalingGroupName/rahbar-app-asg:policyName/rahbar-cpu-70-target-tracking"
+dr_vault_arn = "arn:aws:backup:ap-southeast-2:036033293082:backup-vault:rahbar-dr-secondary-vault"
+ebs_encryption_by_default = true
+golden_ami_id = "ami-0c4276ccfad786f09"
+imds_v2_default_tokens = "required"
+launch_template_id = "lt-0de912a497fbe7122"
+launch_template_latest_version = 1
+listener_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:036033293082:listener/app/rahbar-app-alb/110ace24cc4175ce/9c5d2533bf9a4c29"
+postgres_volume_id = "vol-0e2c42f300c2b9dd6"
+rbin_rule_id = "pwxfIOxSBi7"

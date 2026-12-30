@@ -1,0 +1,39 @@
+======================================================================
+Rahbar Logistics - Track 3 / Task C8 ALB Weighted Canary Routing Proof
+Account: 036033293082 | Region: ap-southeast-2
+ALB ARN: arn:aws:elasticloadbalancing:ap-southeast-2:036033293082:loadbalancer/app/rahbar-app-alb/110ace24cc4175ce
+Timestamp: 2026-12-30T20:50:16Z
+======================================================================
+
+1. Application Load Balancer Details:
+{
+    "Name": "rahbar-app-alb",
+    "DNS": "rahbar-app-alb-1158749853.ap-southeast-2.elb.amazonaws.com",
+    "Scheme": "internet-facing",
+    "State": "active",
+    "AZs": [
+        "ap-southeast-2a",
+        "ap-southeast-2b",
+        "ap-southeast-2c"
+    ]
+}
+
+2. Weighted Listener Rule (90% v1-stable / 10% v2-canary):
+-------------------------------------------------------------------------------------------------------------------------
+|                                                   DescribeListeners                                                   |
++-------------------------------------------------------------------------------------------------------------+---------+
+|                                               TargetGroupArn                                                | Weight  |
++-------------------------------------------------------------------------------------------------------------+---------+
+|  arn:aws:elasticloadbalancing:ap-southeast-2:036033293082:targetgroup/rahbar-tg-v1-stable/17f6be86affa8f18  |  90     |
+|  arn:aws:elasticloadbalancing:ap-southeast-2:036033293082:targetgroup/rahbar-tg-v2-canary/647b2242e8125b47  |  10     |
++-------------------------------------------------------------------------------------------------------------+---------+
+
+3. Target Group Health Check Configuration:
+----------------------------------------------------------------------
+|                        DescribeTargetGroups                        |
++------------+-----------+----------+-----------------------+--------+
+| HealthPath | Interval  | Matcher  |         Name          | Port   |
++------------+-----------+----------+-----------------------+--------+
+|  /health   |  15       |  200     |  rahbar-tg-v1-stable  |  8080  |
+|  /health   |  15       |  200     |  rahbar-tg-v2-canary  |  8080  |
++------------+-----------+----------+-----------------------+--------+

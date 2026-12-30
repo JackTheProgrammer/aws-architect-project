@@ -1,0 +1,9 @@
+backup_plan_id = "afc2a54a-912e-43dd-a442-f644e91799ca"
+dr_vault_arn = "arn:aws:backup:ap-southeast-2:036033293082:backup-vault:rahbar-dr-secondary-vault"
+ebs_encryption_by_default = true
+golden_ami_id = "ami-0c4276ccfad786f09"
+imds_v2_default_tokens = "required"
+launch_template_id = "lt-0de912a497fbe7122"
+launch_template_latest_version = 1
+postgres_volume_id = "vol-0e2c42f300c2b9dd6"
+rbin_rule_id = "pwxfIOxSBi7"

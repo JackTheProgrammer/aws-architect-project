@@ -1,0 +1,4 @@
+flowchart TB
+    DRILL1["Drill 1: v2-canary 5xx Spike"] --> ALM1["Alarm: rahbar-c9-canary-5xx-spike"] --> ACT1["Shift ALB Weight -> 100% v1 / 0% v2"]
+    DRILL2["Drill 2: Node /health Timeout"] --> ALM2["Alarm: rahbar-c9-unhealthy-targets"] --> ACT2["ALB Drains Node + ASG Replaces in Healthy AZ"]
+    DRILL3["Drill 3: Spot Reclamation"] --> MIX["1 On-Demand Base + Multi-Family Spot Pool"] --> ACT3["Zero Service Interruption"]

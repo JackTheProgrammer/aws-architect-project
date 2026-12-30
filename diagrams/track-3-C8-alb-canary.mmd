@@ -1,0 +1,4 @@
+flowchart LR
+    CLIENT(("Client Traffic")) --> ALB["Application Load Balancer\n(rahbar-app-alb)"]
+    ALB -->|"Weight: 90%"| TG1["Target Group: v1-stable\n(Health: GET /health -> 200)"]
+    ALB -->|"Weight: 10%"| TG2["Target Group: v2-canary\n(Health: GET /health -> 200)"]

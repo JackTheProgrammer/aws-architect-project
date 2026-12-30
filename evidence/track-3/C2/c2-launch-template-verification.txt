@@ -1,0 +1,37 @@
+======================================================================
+Rahbar Logistics - Track 3 / Task C2 Golden AMI & Launch Template Proof
+Account: 036033293082 | Region: ap-southeast-2 | LT ID: lt-0de912a497fbe7122
+Resolved Golden AMI ID: ami-0c4276ccfad786f09
+Timestamp: 2026-12-30T05:40:26Z
+======================================================================
+
+1. Resolved Amazon Linux 2023 Golden AMI Details:
+-----------------------------------------------------------------------
+|                           DescribeImages                            |
++-----------------+---------------------------------------------------+
+|  Architecture   |  x86_64                                           |
+|  CreationDate   |  2026-12-19T06:05:23.000Z                         |
+|  ImageId        |  ami-0c4276ccfad786f09                            |
+|  Name           |  al2023-ami-2023.12.20261219.0-kernel-6.1-x86_64  |
+|  RootDeviceType |  ebs                                              |
++-----------------+---------------------------------------------------+
+
+2. Launch Template Version & Hardening Inspection:
+{
+    "Id": "lt-0de912a497fbe7122",
+    "Version": 1,
+    "InstanceType": "t3.micro",
+    "ImageId": "ami-0c4276ccfad786f09",
+    "Profile": "Rahbar-I3-notes-api-Profile",
+    "IMDS": {
+        "HttpTokens": "required",
+        "HttpPutResponseHopLimit": 1,
+        "HttpEndpoint": "enabled"
+    },
+    "RootDisk": {
+        "Encrypted": true,
+        "DeleteOnTermination": true,
+        "VolumeSize": 20,
+        "VolumeType": "gp3"
+    }
+}

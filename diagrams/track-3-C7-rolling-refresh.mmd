@@ -1,0 +1,5 @@
+flowchart LR
+    LT2["New Launch Template Version\n(v2 AMI / App Release)"] --> IR["ASG Instance Refresh\n(Strategy: Rolling)"]
+    IR -->|"MinHealthy = 90% | Warmup = 60s"| BATCH["Batch Replace Nodes\n(Zero Downtime)"]
+    BATCH -->|"Health Check Pass"| DONE["Fleet Updated to v2"]
+    BATCH -.->|"Health Check Fail"| RB["Auto-Rollback to v1"]

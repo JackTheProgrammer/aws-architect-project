@@ -1,0 +1,5 @@
+ebs_encryption_by_default = true
+golden_ami_id = "ami-0c4276ccfad786f09"
+imds_v2_default_tokens = "required"
+launch_template_id = "lt-0de912a497fbe7122"
+launch_template_latest_version = 1
