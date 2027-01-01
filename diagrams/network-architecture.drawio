@@ -1,0 +1,15 @@
+<mxfile host="app.diagrams.net" version="24.0.0"><diagram id="Network-Architecture" name="Network-Architecture"><mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" page="1" pageWidth="1169" pageHeight="827"><root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Clients (IPv4 &amp; IPv6)&#xa;+ Regional VPC Block Public Access" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="200" width="220" height="80" as="geometry"/></mxCell>
+        <mxCell id="3" value="Public Tier (3 AZs: 10.20.0-2.0/24)&#xa;ALB + NAT Gateway + IGW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="330" y="80" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="4" value="Private App Tier (3 AZs: 10.20.10-12.0/24)&#xa;SG: rahbar-sg-app (:8080 from ALB SG)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="330" y="220" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="5" value="Isolated DB Tier (3 AZs: 10.20.20-22.0/24)&#xa;SG: rahbar-sg-db (:5432) + DB NACL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="330" y="360" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="6" value="Egress &amp; AWS Backbone&#xa;NAT (0.0.0.0/0) | EIGW (::/0) | S3 VPCE ($0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="660" y="220" width="260" height="90" as="geometry"/></mxCell>
+        <mxCell id="7" value="CloudWatch VPC Flow Logs&#xa;(/aws/vpc/rahbar-flow-logs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="660" y="360" width="260" height="80" as="geometry"/></mxCell>
+        <mxCell id="8" value="HTTPS / HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="2" target="3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="9" value="SG :8080" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="3" target="4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="10" value="SG+NACL :5432" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="11" value="Outbound + S3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="12" value="ALL Traffic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="7"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root></mxGraphModel></diagram></mxfile>
