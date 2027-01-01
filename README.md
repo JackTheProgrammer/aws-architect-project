@@ -70,7 +70,7 @@ flowchart TB
 ## Project Snapshot
 
 | Area | Implemented scope |
-|---|---|
+| --- | --- |
 | AWS region | `ap-southeast-2` (Sydney) |
 | Track 1 | Workforce IAM, workload identity, ABAC, access review/offboarding, IAM incident remediations |
 | Track 2 | Three-AZ VPC, nine subnets, tiered routing, NAT, security groups, NACL, Flow Logs, SSM, S3 endpoint, VPC BPA, IPv6 egress |
@@ -88,7 +88,7 @@ The task lists below describe the work completed in the repository. Tasks delibe
 ### Track 1 — Identity and Access Management
 
 | Task | Scope and implementation | Evidence / qualification |
-|---|---|---|
+| --- | --- | --- |
 | **I1** | Account baseline checks, `devops-admin` MFA status, and root access-key audit. | Saved evidence records MFA active for `devops-admin`, zero root access keys, and root MFA not enabled. |
 | **I2** | Nine workforce IAM users and five persona roles: CTO, Developer, Contractor, Finance, and Auditor. Role permissions and policy simulations were revised around account restrictions. | Revised permission simulation matrix: **120/120 PASS**. MFA enforcement for the persona roles and IAM Identity Center federation were not implemented. The original billing permission test was adapted after an explicit denial. |
 | **I3** | Private shared S3 bucket and three workload roles / instance profiles: `notes-api`, `tasks-api`, and `nightly-reconciliation`. Policies scope S3 access to workload prefixes. | IAM policy and Access Analyzer checks were performed. Historical matrix output reported 30/30, but later diagnostics recorded Organizations-level explicit denials for the workload roles. Do not interpret the historical matrix as proof of effective live access. Live EC2 credential and prefix-isolation tests remain unproven. |
@@ -101,7 +101,7 @@ The task lists below describe the work completed in the repository. Tasks delibe
 ### Track 2 — VPC Networking and Perimeter Security
 
 | Task | Scope and implementation | Evidence |
-|---|---|---|
+| --- | --- | --- |
 | **N1** | Rahbar VPC `10.20.0.0/16`, IPv6 `/56`, and nine non-overlapping `/24` subnets across three AZs. | VPC, subnet, and gateway inspection. |
 | **N2** | Separate public, private-app, and isolated-db route tables. | Route-table and subnet-association inspection. |
 | **N3** | NAT Gateway and Elastic IP for private IPv4 outbound access; database subnets have no default internet route. | NAT, EIP, and route-table evidence. |
@@ -115,7 +115,7 @@ N7 and N9 were skipped and are not included as completed work.
 ### Track 3 — Compute, Storage, Scaling, and Load Balancing
 
 | Task | Scope and implementation | Evidence / qualification |
-|---|---|---|
+| --- | --- | --- |
 | **C1** | Account-level EBS encryption-by-default and EC2 IMDSv2 metadata defaults. | Evidence records EBS encryption enabled with `alias/aws/ebs`, IMDSv2 required, and hop limit 1. |
 | **C2** | EC2 Launch Template using a dynamically resolved Amazon Linux 2023 AMI, `t3.micro`, IMDSv2, encrypted 20 GiB gp3 root disk, and an instance profile. | Launch Template and AMI inspection. |
 | **C3** | Dedicated encrypted 50 GiB gp3 EBS volume configured for 3,000 IOPS and 250 MB/s. | Volume inspection records state `available`; it was not attached to a running PostgreSQL instance in the saved evidence. |
