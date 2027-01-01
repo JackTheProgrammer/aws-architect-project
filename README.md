@@ -217,6 +217,8 @@ chmod +x scripts/*.sh
 ./scripts/teardown.sh track-3 C2
 ```
 
+---
+
 ## Security, Cost, and Operational Notes
 
 - **IAM:** Workforce roles and workload roles are separate. The I2 persona-role MFA deviation and I3 Organizations-level denial diagnostics are documented rather than represented as solved.
