@@ -1,114 +1,231 @@
-# Rahbar Logistics — AWS Architecture & Terraform Project
+# Rahbar Logistics — AWS Cloud Architecture & Infrastructure-as-Code Portfolio
 
-A modular, multi-track AWS architecture lab built with **Terraform HCL** for **Rahbar Logistics** (`ap-southeast-2`, Sydney). It implements least-privilege **IAM & workload identity** (Track 1) and a **3-AZ dual-stack VPC with defense-in-depth perimeter controls** (Track 2), backed by reproducible verification scripts, saved AWS CLI evidence, Mermaid diagrams, and a multi-page Draw.io architecture diagram.
+![Terraform](https://img.shields.io/badge/Terraform-Infrastructure_as_Code-7B42BC?logo=terraform&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-Cloud_Infrastructure-FF9900?logo=amazonaws&logoColor=white)
+![Security](https://img.shields.io/badge/Security-IAM_%26_Cloud_Security-DC3545?logo=letsencrypt&logoColor=white)
+![FinOps](https://img.shields.io/badge/FinOps-Cost_Optimization-00A86B?logo=googlecloud&logoColor=white)
 
-> **Interactive Console:** This workspace also includes a read-only React + Express **Rahbar AWS Architect Console** that parses the Terraform modules, HCL concepts, IAM matrices, VPC topology, diagrams, and evidence directly from disk.
+A multi-track **AWS cloud architecture and Terraform portfolio** for Rahbar Logistics. The project covers workforce and workload IAM, a three-AZ dual-stack VPC, and compute, storage, backup, scaling, and load-balancing configurations. Implementations are supported by task-level automation, saved AWS CLI evidence, Terraform configuration, and design notes.
+
+> **Scope and evidence:** This is an AWS learning and architecture project, not a claim of a fully integrated production deployment. The sections below distinguish implemented configurations and control-plane evidence from live workload behaviour that was not demonstrated.
 
 ---
 
-## Architecture Snapshot
+## Architecture Overview
 
-| Property | Value |
+The repository contains three implementation areas. They are related design tracks, but the current Terraform does **not** deploy them as one fully integrated application stack.
+
+```mermaid
+flowchart TB
+    subgraph T1["Track 1 — Identity and Access"]
+        HUMAN["Workforce IAM users"]
+        ROLES["Five persona roles"]
+        WORKLOAD["Three workload roles and instance profiles"]
+        BUCKET["Private S3 workload bucket"]
+        ABAC["Squad ABAC policy"]
+        HUMAN --> ROLES
+        WORKLOAD --> BUCKET
+        ROLES --> ABAC
+    end
+
+    subgraph T2["Track 2 — Rahbar VPC Networking"]
+        VPC["rahbar-vpc-main\n10.20.0.0/16 + IPv6 /56"]
+        PUB["Public subnets — 3 AZs"]
+        APP["Private app subnets — 3 AZs"]
+        DB["Isolated DB subnets — 3 AZs"]
+        NAT["NAT Gateway"]
+        EIGW["Egress-Only Internet Gateway"]
+        VPCE["S3 Gateway Endpoint"]
+        VPC --> PUB
+        VPC --> APP
+        VPC --> DB
+        APP --> NAT
+        APP --> EIGW
+        APP --> VPCE
+    end
+
+    subgraph T3["Track 3 — Compute and Resilience Configuration"]
+        DEFAULT["Default VPC data source"]
+        LT["EC2 Launch Template"]
+        ASG["Auto Scaling Group configuration"]
+        ALB["Application Load Balancer\n90/10 weighted listener"]
+        EBS["Encrypted gp3 EBS volume"]
+        BACKUP["AWS Backup plan and secondary vault"]
+        CW["CloudWatch game-day alarms"]
+        DEFAULT --> LT
+        DEFAULT --> ASG
+        DEFAULT --> ALB
+        EBS --> BACKUP
+        ASG -.-> CW
+    end
+
+    T1 -. "separate Terraform environment" .- T2
+    T2 -. "not currently integrated into the same VPC" .- T3
+```
+
+**Important topology note:** Track 2 provisions the Rahbar VPC. Track 3's compute and ALB configuration currently selects the AWS **default VPC**. The diagram therefore separates these areas instead of implying that the ASG, ALB, database volume, NAT Gateway, Egress-Only IGW, and S3 endpoint are all connected inside one deployed VPC.
+
+---
+
+## Project Snapshot
+
+| Area | Implemented scope |
 |---|---|
-| **AWS Account** | `036033293082` |
-| **Region** | `ap-southeast-2` (`ap-southeast-2a`, `2b`, `2c`) |
-| **VPC** | `vpc-0155b01cb79f28b39` (`rahbar-vpc-main`) |
-| **IPv4 CIDR** | `10.20.0.0/16` (9 × `/24` subnets: 3 public, 3 private-app, 3 isolated-db) |
-| **IPv6 CIDR** | `2406:da1c:1431:eb00::/56` (with Egress-Only IGW `eigw-06d05b43689813c1d`) |
-| **Workload Data Bucket** | `rahbar-workload-data-036033293082-ap-southeast-2` (private, AES256, versioned) |
-| **Bastion / SSH Posture** | Zero inbound port 22 rules — SSM Session Manager (`AmazonSSMManagedInstanceCore`) |
-| **Full Diagram** | [`diagrams/full-architecture.drawio`](./diagrams/full-architecture.drawio) (3 tabs: **Overview**, **IAM**, **VPC**) |
+| AWS region | `ap-southeast-2` (Sydney) |
+| Track 1 | Workforce IAM, workload identity, ABAC, access review/offboarding, IAM incident remediations |
+| Track 2 | Three-AZ VPC, nine subnets, tiered routing, NAT, security groups, NACL, Flow Logs, SSM, S3 endpoint, VPC BPA, IPv6 egress |
+| Track 3 | EC2 hardening defaults, launch template, gp3 EBS volume, AWS Backup, ASG, instance refresh, ALB weighted listener, CloudWatch game-day alarms |
+| Infrastructure as Code | Terraform modules and separate environment root configurations |
+| Verification | AWS CLI evidence, policy simulations, configuration inspection, task-specific scripts |
+| Capstone | X1 is outside the scope of this portfolio summary |
 
 ---
 
-## Verified Results Summary
+## Completed Task Scope
 
-| Track / Task | Scope | Verified Result | Status |
-|---|---|---|---|
-| **I1** | Account baseline & admin MFA | `devops-admin` MFA active; `AccountAccessKeysPresent: 0` | Documented (root MFA `0` noted) |
-| **I2** | Workforce RBAC (9 users, 5 roles) | **120/120 PASS** on revised policy simulation matrix | Implemented with deviations |
-| **I3** | Workload identity & S3 prefix isolation | **30/30 PASS** across `photos/`, `pod/`, `reports/` | Simulated PASS (live EC2 pending) |
-| **I5** | ABAC squad isolation (`Squad` tag) | **8/8 PASS** incl. `explicitDeny` on tag-tampering | Verified |
-| **I7** | Offboarding & least-privilege shrink | Contractor trust revoked; broad `s3:*`/`ec2:*` narrowed; workload roles active | Verified |
-| **I8** | Live IAM incident troubleshooting | **6/6 fixed** (`PassRole`, `ListBucket` ARN, region lockout, KMS, trust principal, `ExternalId`) | Verified |
-| **N1** | VPC & 9-subnet 3-AZ layout | `vpc-0155b01cb79f28b39`, `igw-00a180384e4cb4e5f`, 9 subnets (251 avail IPs each) | Verified |
-| **N2** | Tiered route tables | Separate `public`, `private-app`, `isolated-db` tables (3 subnets each) | Verified |
-| **N3** | Private IPv4 NAT egress | `nat-054480a3bb2a128c5` (`13.210.160.189`); DB tier remains isolated | Verified |
-| **N4** | Chained SGs, DB NACL & Flow Logs | `sg-alb → sg-app:8080 → sg-db:5432`; NACL `10.20.8.0/21`; Flow Logs `ACTIVE` | Verified |
-| **N5** | Bastion-free SSM & S3 Gateway VPCE | `vpce-0c49214804567802d` (`pl-6ca54005`); **0 SSH port 22 rules** | Verified |
-| **N6** | VPC Block Public Access | Account `block-bidirectional` + scoped VPC exclusion `allow-bidirectional` | Verified |
-| **N8** | Dual-stack IPv6 & EIGW | `::/0 → eigw-06d05b43689813c1d` on private-app; zero DB internet routes | Verified |
+The task lists below describe the work completed in the repository. Tasks deliberately skipped are listed separately; they are not presented as completed.
 
----
+### Track 1 — Identity and Access Management
 
-## Architecture Highlights
+| Task | Scope and implementation | Evidence / qualification |
+|---|---|---|
+| **I1** | Account baseline checks, `devops-admin` MFA status, and root access-key audit. | Saved evidence records MFA active for `devops-admin`, zero root access keys, and root MFA not enabled. |
+| **I2** | Nine workforce IAM users and five persona roles: CTO, Developer, Contractor, Finance, and Auditor. Role permissions and policy simulations were revised around account restrictions. | Revised permission simulation matrix: **120/120 PASS**. MFA enforcement for the persona roles and IAM Identity Center federation were not implemented. The original billing permission test was adapted after an explicit denial. |
+| **I3** | Private shared S3 bucket and three workload roles / instance profiles: `notes-api`, `tasks-api`, and `nightly-reconciliation`. Policies scope S3 access to workload prefixes. | IAM policy and Access Analyzer checks were performed. Historical matrix output reported 30/30, but later diagnostics recorded Organizations-level explicit denials for the workload roles. Do not interpret the historical matrix as proof of effective live access. Live EC2 credential and prefix-isolation tests remain unproven. |
+| **I5** | Squad-based ABAC using principal and resource `Squad` tags, with anti-tampering deny conditions. | **8/8 PASS** saved ABAC matrix. |
+| **I7** | Contractor offboarding and reduction of broad permissions, including removal of contractor trust while retaining workload-role configuration. | Saved task evidence and policy-diff records. |
+| **I8** | Six IAM incident scenarios remediated, including PassRole, ListBucket resource scope, region restrictions, KMS decrypt, service trust principal, and ExternalId. | Six incident remediation scenarios documented and tested. |
 
-### Track 1 — Identity & Access Control
-- **Role-Based Workforce Access (I2):** Nine IAM users hold zero direct policies and assume five scoped roles (`Rahbar-CTO-Role`, `Rahbar-Developer-Role`, `Rahbar-Contractor-Role`, `Rahbar-Finance-Role`, `Rahbar-Auditor-Role`) adapted around AWS Free Plan SCP `p-1ok9f07m`.
-- **Workload Identity Without Static Keys (I3):** Separate EC2-trusted roles and instance profiles (`notes-api`, `tasks-api`, `nightly-reconciliation`) generated via `for_each` over `locals` with `jsonencode()` prefix-scoped S3 policies (`s3:ListBucket` separated from object-level `GetObject`/`PutObject`).
-- **ABAC Squad Isolation (I5):** Single policy enforces `${aws:PrincipalTag/Squad} == ${aws:ResourceTag/Squad}` backed by explicit `Deny` statements on `iam:TagUser` and `ec2:CreateTags`.
-- **Zero-Downtime Offboarding & Hardening (I7/I8):** Contractor revocation is isolated to human trust policies, keeping running workload identities uninterrupted.
+**Track 1 limitations:** I2 does not implement MFA-conditioned persona-role enforcement or IAM Identity Center. I3's later simulator diagnostics show an Organizations-level denial; the exact governing organization policy was not established by those diagnostics. Live workload credential retrieval and runtime S3 isolation were not demonstrated.
 
-### Track 2 — VPC Networking & Perimeter Security
-- **Multi-AZ Tiered Layout (N1–N2):** `10.20.0.0/16` segmented into `public` (`10.20.0–2.0/24`), `private-app` (`10.20.10–12.0/24`), and `isolated-db` (`10.20.20–22.0/24`) across three AZs.
-- **Defense-in-Depth (N3–N5):** Stateful SG-to-SG chaining (`alb → app:8080 → db:5432`), stateless DB NACL restricting port `5432` and ephemeral ports to `10.20.8.0/21`, CloudWatch VPC Flow Logs (`/aws/vpc/rahbar-flow-logs`), SSM Session Manager replacing SSH bastions, and a free S3 Gateway Endpoint avoiding NAT data fees.
-- **Guardrails & IPv6 Egress (N6, N8):** Account-level VPC Block Public Access (`block-bidirectional`) with a scoped exclusion strictly for `rahbar-vpc-main`, paired with a free Egress-Only Internet Gateway for outbound IPv6 from private app subnets.
+### Track 2 — VPC Networking and Perimeter Security
 
----
+| Task | Scope and implementation | Evidence |
+|---|---|---|
+| **N1** | Rahbar VPC `10.20.0.0/16`, IPv6 `/56`, and nine non-overlapping `/24` subnets across three AZs. | VPC, subnet, and gateway inspection. |
+| **N2** | Separate public, private-app, and isolated-db route tables. | Route-table and subnet-association inspection. |
+| **N3** | NAT Gateway and Elastic IP for private IPv4 outbound access; database subnets have no default internet route. | NAT, EIP, and route-table evidence. |
+| **N4** | Security-group chain for ALB-to-app port 8080 and app-to-DB port 5432, database subnet NACL, and VPC Flow Logs. | Security-group, NACL, and Flow Logs evidence. |
+| **N5** | SSM Session Manager administration, no inbound SSH rules in the inspected security groups, and an S3 Gateway VPC Endpoint. | SSM and endpoint inspection; no inbound TCP/22 rules found in the inspected groups. |
+| **N6** | Account-level VPC Block Public Access set to `block-bidirectional`, with a scoped exclusion for the Rahbar VPC. | BPA and exclusion configuration evidence. |
+| **N8** | Dual-stack VPC with Egress-Only Internet Gateway for private-app IPv6 outbound routing; no default IPv6 internet route on DB subnets. | IPv6 association and route-table evidence. |
 
-## Known Deviations & Pending Live Checks
+N7 and N9 were skipped and are not included as completed work.
 
-For full transparency, this lab distinguishes simulated/verified results from items restricted by the student account or awaiting Track 3 compute:
+### Track 3 — Compute, Storage, Scaling, and Load Balancing
 
-- **I2 Billing Test:** Original `billing:GetBillingData` returned `explicitDeny` under organization SCP `p-1ok9f07m`; matrix substituted `ce:GetCostForecast`. Original Billing console criterion remains unverified.
-- **I2 MFA & Federation:** Per-user MFA enrollment, no-MFA CLI key denial test, and IAM Identity Center directory federation are documented as **not implemented** in this lab (see [`docs/track-1-I2-deviation-record.md`](./docs/track-1-I2-deviation-record.md)).
-- **I1 Root MFA:** Saved evidence (`I1-evidence.md`) records `AccountMFAEnabled: 0` on the root account and `AccountAccessKeysPresent: 0`.
-- **I3 Live EC2 Checks:** On-host IMDSv2 credential retrieval, expiration timestamps, cross-prefix denial from live EC2, and static credentials file audits remain pending until Track 3 EC2 workloads attach.
+| Task | Scope and implementation | Evidence / qualification |
+|---|---|---|
+| **C1** | Account-level EBS encryption-by-default and EC2 IMDSv2 metadata defaults. | Evidence records EBS encryption enabled with `alias/aws/ebs`, IMDSv2 required, and hop limit 1. |
+| **C2** | EC2 Launch Template using a dynamically resolved Amazon Linux 2023 AMI, `t3.micro`, IMDSv2, encrypted 20 GiB gp3 root disk, and an instance profile. | Launch Template and AMI inspection. |
+| **C3** | Dedicated encrypted 50 GiB gp3 EBS volume configured for 3,000 IOPS and 250 MB/s. | Volume inspection records state `available`; it was not attached to a running PostgreSQL instance in the saved evidence. |
+| **C4** | Daily AWS Backup plan and seven-day EBS snapshot Recycle Bin retention. | Backup plan schedule is `cron(0 2 * * ? *)`. The configured secondary vault and copy destination are in `ap-southeast-2`; cross-region DR is not demonstrated. |
+| **C5** | Mixed-instances ASG configuration, On-Demand base capacity, Spot allocation strategy, CPU target-tracking policy, and scheduled scaling configuration. | ASG evidence records min 0, max 4, desired 0. The configuration exists, but live fleet scaling and Spot interruption behaviour were not demonstrated. |
+| **C7** | ASG rolling instance-refresh preferences, including 90% minimum healthy percentage, 60-second warmup, and auto rollback. | Terraform state/configuration evidence; a live rolling refresh was not demonstrated. |
+| **C8** | Internet-facing ALB across three AZs, two target groups, `/health` checks, and weighted listener configuration of 90% stable / 10% canary. | Listener and target-group configuration evidence. ASG target-group attachment, healthy registered application targets, live traffic distribution, and HTTPS listener were not demonstrated. |
+| **C9** | CloudWatch alarms for canary 5xx and unhealthy-target game-day scenarios. | Saved game-day evidence uses manually injected alarm states with `set-alarm-state`. It does not demonstrate automatic canary rollback or target self-healing. |
+
+C6 was skipped and is not included as completed work.
 
 ---
 
 ## Repository Structure
 
-| Path | Status | Contents |
-|---|---|---|
-| `modules/` | 6 active, 5 planned | Active: `iam`, `workload-identity`, `squad-abac`, `access-review`, `iam-incidents`, `networking`. Planned Track 3: `compute`, `autoscaling`, `load-balancing`, `storage`, `backup`. |
-| `environments/` | 6 active, 4 planned | Active: `identity`, `workload-identity`, `squad-abac`, `access-review`, `iam-incidents`, `networking`. Planned: `dev`, `staging`, `prod`, `disaster-recovery`. |
-| `diagrams/` | 11 Mermaid + Draw.io | Multi-page [`full-architecture.drawio`](./diagrams/full-architecture.drawio) plus 11 task-level `.mmd` diagrams. |
-| `evidence/` | Populated | Saved AWS CLI outputs, policy JSONs, CSV matrices, and Terraform state snapshots for I1–I8 and N1–N8. |
-| `tasks/` | Populated (T1/T2) | Per-task design docs, build/test/teardown scripts, and master interview Q&A. |
-| `docs/` | Partial | I2 design decisions & deviation record; additional design docs planned. |
-| `dev-notes.md` | Populated | Evidence-derived engineering lab log, SCP notes, and Track 3 checklist. |
+The active implementation is organized around reusable modules and separate Terraform environments. Track 3's implemented resources are consolidated under `modules/compute`.
+
+```text
+aws-architect-project/
+├── modules/
+│   ├── iam/
+│   ├── workload-identity/
+│   ├── squad-abac/
+│   ├── access-review/
+│   ├── iam-incidents/
+│   ├── networking/
+│   ├── compute/
+│   ├── autoscaling/          # scaffold
+│   ├── load-balancing/       # scaffold
+│   ├── storage/              # scaffold
+│   └── backup/               # scaffold
+├── environments/
+│   ├── identity/
+│   ├── workload-identity/
+│   ├── squad-abac/
+│   ├── access-review/
+│   ├── iam-incidents/
+│   ├── networking/
+│   └── compute/
+├── tasks/
+│   ├── track-1-iam/
+│   ├── track-2-networking/
+│   └── track-3-compute/
+├── evidence/
+│   ├── track-1/
+│   ├── track-2/
+│   └── track-3/
+├── diagrams/
+└── docs/
+```
+
+The `autoscaling`, `load-balancing`, `storage`, and `backup` module directories are scaffolds; the implemented Track 3 Terraform is in `modules/compute`. The repository also contains task-specific design material, verification scripts, evidence, and documentation. Some general documentation files and the Track 3 master design-questions file remain empty or incomplete.
 
 ---
 
-## Quick Start
+## Reproducibility and Verification
 
-### View the Architecture Diagram
-Open [`diagrams/full-architecture.drawio`](./diagrams/full-architecture.drawio) in [diagrams.net](https://app.diagrams.net/) or the VS Code **Draw.io Integration** extension to switch across the **Overview**, **IAM**, and **VPC** tabs.
-
-### Inspect & Run Terraform (Read-Only / Lab Account)
-Each active module is applied from its corresponding directory under `environments/`:
+Terraform environments can be inspected independently. For example:
 
 ```bash
-# Example: inspect networking plan
-cd environments/networking
-terraform init
-terraform plan
+# Initialize and inspect the networking environment
+terraform -chdir=environments/networking init
+terraform -chdir=environments/networking validate
+terraform -chdir=environments/networking plan
 
-# Run task verification matrices (requires configured AWS CLI profile)
-bash tasks/track-1-iam/I2/test-matrix.sh
-bash tasks/track-1-iam/I3/test-policy-matrix.sh
-bash tasks/track-1-iam/I5/test-abac-matrix.sh
+# Inspect the compute environment without applying changes
+terraform -chdir=environments/compute init
+terraform -chdir=environments/compute validate
+terraform -chdir=environments/compute plan
 ```
 
-### Run the Interactive Console Locally
-```bash
-npm install
-npm run dev
-# Opens http://localhost:3000 with HCL Analyzer, Concept Guide, Diagrams & Evidence Explorer
-```
+Task-level scripts under `tasks/` provide build, verification, and teardown workflows where implemented. Review each task's script and variables before execution. The saved `evidence/` files are records of checks performed at the time they were collected; they are not a guarantee that resources remain deployed or that live application traffic was exercised.
+
+**No automatic deployment is implied by this README.** Running `terraform apply` or teardown scripts can create billable resources or change existing infrastructure. Inspect the plan and account context before applying changes.
 
 ---
 
-## License & Notes
-Lab notes and chronological milestones derived from saved AWS CLI evidence are maintained in [`dev-notes.md`](./dev-notes.md). All IAM roles and VPC resources reflect a single-account AWS learning lab in `ap-southeast-2` and should be reviewed with MFA enforcement and Identity Center before production adoption.
+## Security, Cost, and Operational Notes
+
+- **IAM:** Workforce roles and workload roles are separate. The I2 persona-role MFA deviation and I3 Organizations-level denial diagnostics are documented rather than represented as solved.
+- **Network access:** Track 2 uses SSM Session Manager rather than inbound SSH for the inspected environment. The S3 Gateway Endpoint is a gateway endpoint; it does not incur an hourly endpoint charge.
+- **Compute topology:** Track 3 currently selects the default VPC. It is not yet integrated into the Rahbar VPC created by Track 2.
+- **Backups:** The C4 secondary backup vault is in the same AWS region in the saved configuration and evidence. Do not treat it as cross-region disaster recovery.
+- **Cost hygiene:** Task teardown scripts are provided where implemented. NAT Gateways, public IPv4 addresses, load balancers, and EBS volumes can incur charges while provisioned. Verify cleanup and current AWS pricing rather than assuming the lab has zero idle cost.
+- **Account restrictions:** Some IAM and regional operations were adapted around AWS Organizations restrictions. A denial should not be attributed to a specific SCP unless the relevant policy evaluation establishes that cause.
+
+---
+
+## Skipped Tasks and Scope
+
+The following tasks were intentionally not completed and are not claimed as deliverables:
+
+- **Track 1:** I4
+- **Track 2:** N7, N9
+- **Track 3:** C6
+- **Capstone:** X1 is outside this README's scope.
+
+---
+
+## Documentation
+
+- [Track 1 I2 design decisions](./docs/track-1-I2-design-decisions.md)
+- [Track 1 I2 deviation record](./docs/track-1-I2-deviation-record.md)
+- [IP address plan](./docs/ip-address-plan.md)
+- [Engineering notes](./dev-notes.md)
+
+Other files under `docs/` provide locations for additional project documentation; check their contents before treating them as completed design documents.
+
+---
+
+## License and Project Context
+
+This repository documents an AWS learning and architecture project for Rahbar Logistics. Resource identifiers and evidence reflect a particular lab account and collection period. They should not be treated as reusable production defaults. Before production adoption, address the documented IAM, workload integration, backup, HTTPS, and operational validation gaps.
