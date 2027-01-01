@@ -31,4 +31,4 @@ set -euo pipefail
       aws iam get-role-policy --role-name "$role" --policy-name "$pname" --query 'PolicyDocument' --output json
     done
   done
-} 2>&1 | tee evidence/track-1/I2/rahbar_iam_policies.txt
+} 2>&1 | tee evidence/track-1/I2/rahbar_iam_roles_policies.txt
