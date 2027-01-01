@@ -193,6 +193,30 @@ Task-level scripts under `tasks/` provide build, verification, and teardown work
 
 ---
 
+## Execution, validation and teardown
+
+The repository contains task-level scripts for building, validating, and tearing down the implemented resources. The scripts are intended to work with the same project directory structure, and a cloud account that has the same permissions and service availability as the lab account used to collect the saved evidence. The scripts are not guaranteed to work in other accounts or regions.
+
+```bash
+chmod +x scripts/*.sh
+
+# Validate without applying infrastructure changes.
+./scripts/validate.sh track-1 I3
+./scripts/validate.sh track-2 N4
+./scripts/validate.sh track-3 C8
+
+# Build examples: these require typed confirmation.
+./scripts/build.sh track-1 I3
+./scripts/build.sh track-2 N1
+./scripts/build.sh track-3 C2
+
+# Teardown examples: these require typed confirmation.
+# Be particularly careful: N tasks share one environment,
+# and C tasks share another.
+./scripts/teardown.sh track-2 N1
+./scripts/teardown.sh track-3 C2
+```
+
 ## Security, Cost, and Operational Notes
 
 - **IAM:** Workforce roles and workload roles are separate. The I2 persona-role MFA deviation and I3 Organizations-level denial diagnostics are documented rather than represented as solved.
