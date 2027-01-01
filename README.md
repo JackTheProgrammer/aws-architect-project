@@ -77,7 +77,9 @@ flowchart TB
 | Track 3 | EC2 hardening defaults, launch template, gp3 EBS volume, AWS Backup, ASG, instance refresh, ALB weighted listener, CloudWatch game-day alarms |
 | Infrastructure as Code | Terraform modules and separate environment root configurations |
 | Verification | AWS CLI evidence, policy simulations, configuration inspection, task-specific scripts |
-| Capstone | X1 is outside the scope of this portfolio summary |
+| Diagrams | VPC topology and resource relationships, IAM access control matrices, entire infrastructure, inter-task dependencies, flow and workflow diagrams |
+| Documentation | Design decisions, deviation records, IP address plan, engineering notes, task-level README files |
+| Track level design questions | To demonstrate, explain and justify the design choices made at the track level |
 
 ---
 
